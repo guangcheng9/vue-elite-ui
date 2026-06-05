@@ -18,8 +18,8 @@
 
 <script>
 import { computed, toRefs } from "vue";
-import EliButton from "../eli-button/eli-button.vue";
-import { useConfig } from "../../composables/useConfig.js";
+import EliButton from "../../eli-button/eli-button.vue";
+import { useConfig } from "../../../composables/useConfig.js";
 import {
   RMB_BUTTON_PRESETS,
   RMB_BUTTON_VARIANTS,

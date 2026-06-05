@@ -7,6 +7,7 @@ Use this checklist while implementing or reviewing a `荣煤宝` / `RMB` compone
 - Confirm there is a corresponding base component in `packages/vue-elite-ui/components`.
 - Keep the base component generic and reusable.
 - Keep the RongMeiBao component inside `packages/vue-elite-ui/components/rongmeibao`.
+- If there are multiple RongMeiBao components, give each one its own child directory and keep its preset/helper files in that same directory.
 - Wrap the base component instead of recreating the raw DOM logic.
 
 ## API

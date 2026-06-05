@@ -37,13 +37,19 @@
 
 ## 目录建议
 
+荣煤宝目录下如果存在多个业务组件，必须继续按“一个组件一个子目录”拆分，组件文件和它的 preset、常量、局部辅助文件放在同一个目录里，不再平铺在 `rongmeibao/` 根下。
+
 ```text
 packages/vue-elite-ui/components/
   eli-button/
     eli-button.vue
   rongmeibao/
-    eli-rmb-button.vue
-    rmb-button-presets.js
+    eli-rmb-button/
+      eli-rmb-button.vue
+      rmb-button-presets.js
+    eli-rmb-backtop/
+      eli-rmb-backtop.vue
+      rmb-backtop-presets.js
 ```
 
 推荐关系：

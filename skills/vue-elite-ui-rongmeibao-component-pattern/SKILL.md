@@ -39,19 +39,20 @@ Every RongMeiBao component must satisfy all of these rules:
 
 1. Create or reuse a generic base component first.
 2. Implement the RongMeiBao component as a wrapper around that base component, not as a parallel raw DOM reimplementation.
-3. Put generic behavior in the base component:
+3. If `packages/vue-elite-ui/components/rongmeibao` contains multiple business components, each component must live in its own child directory, and its preset/helper files must stay beside it.
+4. Put generic behavior in the base component:
    - accessibility
    - interaction logic
    - loading / disabled / open-close states
    - common props and events
    - theme token integration
-4. Put business semantics in the RongMeiBao wrapper:
+5. Put business semantics in the RongMeiBao wrapper:
    - `variant` or business preset mapping
    - business copy defaults
    - RongMeiBao-specific class names or CSS variables
    - business layout shortcuts
-5. Do not make docs depend on long `custom-style` objects as the main usage story.
-6. Keep override escape hatches:
+6. Do not make docs depend on long `custom-style` objects as the main usage story.
+7. Keep override escape hatches:
    - props that intentionally override presets
    - `class`
    - `style` / `customStyle`

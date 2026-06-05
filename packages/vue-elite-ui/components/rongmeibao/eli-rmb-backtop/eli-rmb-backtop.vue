@@ -31,8 +31,8 @@
 
 <script>
 import { computed } from "vue";
-import EliBacktop from "../eli-backtop/eli-backtop.vue";
-import { useConfig } from "../../composables/useConfig.js";
+import EliBacktop from "../../eli-backtop/eli-backtop.vue";
+import { useConfig } from "../../../composables/useConfig.js";
 import {
   RMB_BACKTOP_PRESETS,
   RMB_BACKTOP_VARIANTS,

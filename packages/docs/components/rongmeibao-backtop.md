@@ -127,6 +127,10 @@
 
 ## 组件实现源码
 
+当前源码路径：
+
+- `packages/vue-elite-ui/components/rongmeibao/eli-rmb-backtop/eli-rmb-backtop.vue`
+
 ```vue
 <template>
   <EliBacktop
@@ -158,8 +162,8 @@
 
 <script>
 import { computed } from "vue";
-import EliBacktop from "../eli-backtop/eli-backtop.vue";
-import { useConfig } from "../../composables/useConfig.js";
+import EliBacktop from "../../eli-backtop/eli-backtop.vue";
+import { useConfig } from "../../../composables/useConfig.js";
 import { RMB_BACKTOP_PRESETS } from "./rmb-backtop-presets.js";
 
 export default {

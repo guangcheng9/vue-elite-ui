@@ -44,6 +44,7 @@ Use this skill as the entry point for component work in this repository. It is i
 - Reuse `createNamespace()`, `useConfig()`, `defaultConfig`, theme variables, and existing validator patterns before inventing new abstractions.
 - Keep docs examples and public API tables aligned with the actual component code in the same turn.
 - If a component participates in PhonePreview, keep the preview controls and generated source examples aligned with the actual API in the same turn.
+- If `components/rongmeibao` contains multiple business components, organize them as one child directory per component instead of flattening multiple component files at the same level.
 - PhonePreview is now configuration-driven. When adding preview support for a new component, extend the appropriate preview registry group under `previewRegistry/` plus `phonePreviewSource.js` first; keep `previewRegistry.js` as the aggregation entry, and avoid adding new type-specific branches directly in `PhonePreview.vue` unless the shared preview shell itself must change.
 - Prefer narrow edits that match current repository style over broad refactors.
 - Treat `rem` as the default sizing unit across the component library. Use `%` for fill/layout relationships and keep `px` for fine-detail rendering only.

@@ -103,6 +103,10 @@
 
 ## 组件实现源码
 
+当前源码路径：
+
+- `packages/vue-elite-ui/components/rongmeibao/eli-rmb-button/eli-rmb-button.vue`
+
 ```vue
 <template>
   <EliButton
@@ -125,8 +129,8 @@
 
 <script>
 import { computed, toRefs } from "vue";
-import EliButton from "../eli-button/eli-button.vue";
-import { useConfig } from "../../composables/useConfig.js";
+import EliButton from "../../eli-button/eli-button.vue";
+import { useConfig } from "../../../composables/useConfig.js";
 import { RMB_BUTTON_PRESETS } from "./rmb-button-presets.js";
 
 export default {
