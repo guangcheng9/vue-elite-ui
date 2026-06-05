@@ -1,0 +1,20 @@
+{
+  "name": "vue-elite-ui-monorepo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Vue 3 Web 组件库 monorepo",
+  "scripts": {
+    "dev:docs": "pnpm -F @vue-elite-ui/docs dev --host",
+    "build:docs": "pnpm -F @vue-elite-ui/docs build",
+    "dev:demo": "pnpm -F @vue-elite-ui/demo dev",
+    "build:demo": "pnpm -F @vue-elite-ui/demo build",
+    "build:lib": "pnpm -F vue-elite-ui build",
+    "lint": "eslint packages --ext .js,.vue",
+    "clean": "rimraf packages/*/node_modules node_modules"
+  },
+  "engines": {
+    "node": ">=18.0.0",
+    "pnpm": ">=8.0.0"
+  },
+  "packageManager": "pnpm@9.15.0"
+}

@@ -1,0 +1,15 @@
+node_modules
+dist
+.DS_Store
+*.log
+.idea
+.vscode
+*.local
+.env
+.env.*
+!.env.example
+# Vue Web
+unpackage/
+# VitePress
+packages/docs/.vitepress/cache
+packages/docs/.vitepress/dist

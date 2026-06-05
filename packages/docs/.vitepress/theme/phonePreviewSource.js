@@ -1,0 +1,251 @@
+function indent(text, spaces = 2) {
+  return text
+    .split("\n")
+    .map((line) => `${" ".repeat(spaces)}${line}`)
+    .join("\n");
+}
+
+function formatObjectLiteral(objectValue) {
+  const entries = Object.entries(objectValue);
+  if (!entries.length) return "{}";
+  const lines = entries.map(([key, value]) => `  ${key}: ${value},`);
+  return `{\n${lines.join("\n")}\n}`;
+}
+
+function wrapSfc(template, scriptLines = []) {
+  const scriptContent = scriptLines.length
+    ? scriptLines.join("\n")
+    : "// 当前示例无需额外脚本逻辑";
+
+  return `<template>
+${template}
+</template>
+
+<script setup>
+${scriptContent}
+</script>`;
+}
+
+function buildAttrs(attrs) {
+  return attrs.filter(Boolean).join("\n");
+}
+
+function buildButtonSource(state) {
+  const attrs = buildAttrs([
+    state.type !== "default" ? `type="${state.type}"` : "",
+    state.size !== "medium" ? `size="${state.size}"` : "",
+    state.plain ? "plain" : "",
+    state.round ? "round" : "",
+    state.square ? "square" : "",
+    state.disabled ? "disabled" : "",
+    state.loading ? "loading" : "",
+    state.block ? "block" : "",
+    state.customColor ? `color="#7c3aed"` : "",
+    state.customStyle
+      ? `:custom-style="${formatObjectLiteral({
+          boxShadow: `'0 8px 18px rgba(67, 97, 238, 0.22)'`,
+        })}"`
+      : "",
+    `@click="handleClick"`,
+  ]);
+
+  const template = `<eli-button
+${indent(attrs, 2)}
+>
+  按钮内容
+</eli-button>`;
+
+  return wrapSfc(template, [
+    "function handleClick(event) {",
+    "  console.log('button click', event);",
+    "}",
+  ]);
+}
+
+function buildTagSource(state) {
+  const attrs = buildAttrs([
+    state.type !== "default" ? `type="${state.type}"` : "",
+    state.size !== "medium" ? `size="${state.size}"` : "",
+    state.plain ? "plain" : "",
+    state.round ? "round" : "",
+    state.mark ? "mark" : "",
+    state.closeable ? "closeable" : "",
+    state.useText ? `text="text 属性"` : "",
+    state.customColor ? `color="#f0abfc"` : "",
+    state.textColor ? `text-color="#7c3aed"` : "",
+    state.customStyle
+      ? `:custom-style="${formatObjectLiteral({
+          boxShadow: `'0 6px 14px rgba(124, 58, 237, 0.22)'`,
+        })}"`
+      : "",
+    `@click="handleClick"`,
+    state.closeable ? `@close="handleClose"` : "",
+  ]);
+
+  const content = state.useText ? "" : "\n  标签内容\n";
+  const template = `<eli-tag
+${indent(attrs, 2)}
+>${content}</eli-tag>`;
+
+  const scriptLines = [
+    "function handleClick(event) {",
+    "  console.log('tag click', event);",
+    "}",
+  ];
+
+  if (state.closeable) {
+    scriptLines.push(
+      "",
+      "function handleClose(event) {",
+      "  console.log('tag close', event);",
+      "}",
+    );
+  }
+
+  return wrapSfc(template, scriptLines);
+}
+
+function buildLoadingSource(state) {
+  const attrs = buildAttrs([
+    state.type !== "circular" ? `type="${state.type}"` : "",
+    state.size !== "30" ? `:size="${state.size}"` : "",
+    state.color ? `color="#2ec4b6"` : "",
+    state.text ? `text="加载中..."` : "",
+    state.textSize ? `:text-size="18"` : "",
+    state.textColor ? `text-color="#e63946"` : "",
+    state.vertical ? "vertical" : "",
+    state.customStyle
+      ? `:custom-style="${formatObjectLiteral({
+          padding: `'14px'`,
+          background: `'rgba(67, 97, 238, 0.08)'`,
+          borderRadius: `'12px'`,
+        })}"`
+      : "",
+  ]);
+
+  const slotBlock = state.slot ? "\n  <strong>slot</strong>\n" : "\n";
+  const template = `<eli-loading
+${indent(attrs, 2)}
+>${slotBlock}</eli-loading>`;
+
+  return wrapSfc(template);
+}
+
+function buildToastSource(state) {
+  const attrs = buildAttrs([
+    `v-model:show="showToast"`,
+    `message="${state.longMessage ? "这是一条较长的提示内容" : state.type}"`,
+    state.type !== "text" ? `type="${state.type}"` : "",
+    state.position !== "center" ? `position="${state.position}"` : "",
+    state.noDuration ? `:duration="0"` : "",
+    state.overlay ? "overlay" : "",
+    state.customStyle
+      ? `:custom-style="${formatObjectLiteral({
+          backgroundColor: `'#7c3aed'`,
+          borderRadius: `'18px'`,
+        })}"`
+      : "",
+  ]);
+
+  const closeButton = state.noDuration
+    ? `\n\n<button type="button" @click="showToast = false">关闭 Toast</button>`
+    : "";
+
+  const template = `<div>
+  <eli-button type="primary" @click="showToast = true">显示 Toast</eli-button>${closeButton}
+
+  <eli-toast
+${indent(attrs, 4)}
+  />
+</div>`;
+
+  return wrapSfc(template, ["import { ref } from 'vue';", "", "const showToast = ref(false);"]);
+}
+
+function buildPopupSource(state) {
+  const dimensionAttrs = [];
+  if (state.useHeight && ["top", "bottom"].includes(state.position)) {
+    dimensionAttrs.push(`height="16rem"`);
+  }
+  if (state.useWidth && ["left", "right"].includes(state.position)) {
+    dimensionAttrs.push(`width="18rem"`);
+  }
+
+  const attrs = buildAttrs([
+    `v-model:show="showPopup"`,
+    state.position !== "bottom" ? `position="${state.position}"` : "",
+    state.round ? "round" : "",
+    state.closeable ? "closeable" : "",
+    state.closeOnOverlay ? "" : `:close-on-click-overlay="false"`,
+    state.slow ? `:duration="650"` : "",
+    state.highZIndex ? `:z-index="3000"` : "",
+    state.safeArea ? "" : `:safe-area-inset-bottom="false"`,
+    state.overlayStyleOn
+      ? `:overlay-style="${formatObjectLiteral({
+          backgroundColor: `'rgba(67, 97, 238, 0.28)'`,
+        })}"`
+      : "",
+    state.customStyle
+      ? `:custom-style="${formatObjectLiteral({
+          backgroundColor: `'#f8fafc'`,
+          border: `'2px solid #4361ee'`,
+        })}"`
+      : "",
+    ...dimensionAttrs,
+    `@open="handleOpen"`,
+    `@close="handleClose"`,
+    `@click-overlay="handleOverlayClick"`,
+  ]);
+
+  const template = `<div>
+  <eli-button type="primary" @click="showPopup = true">显示弹出层</eli-button>
+
+  <eli-popup
+${indent(attrs, 4)}
+  >
+    <div style="padding: 24px 18px 28px;">
+      <strong>{{ popupTitle }}</strong>
+      <p>{{ popupDescription }}</p>
+      <eli-button block type="primary" @click="showPopup = false">确认</eli-button>
+    </div>
+  </eli-popup>
+</div>`;
+
+  return wrapSfc(template, [
+    "import { computed, ref } from 'vue';",
+    "",
+    "const showPopup = ref(false);",
+    "const popupTitle = computed(() => `${popupPositionLabel.value} 弹出层`);",
+    `const popupDescription = ${state.closeOnOverlay ? "'点击遮罩会关闭'" : "'遮罩点击只触发事件'"};`,
+    `const popupPositionLabel = ref('${state.position}');`,
+    "",
+    "function handleOpen() {",
+    "  console.log('popup open');",
+    "}",
+    "",
+    "function handleClose() {",
+    "  console.log('popup close');",
+    "}",
+    "",
+    "function handleOverlayClick() {",
+    "  console.log('popup overlay click');",
+    "}",
+  ]);
+}
+
+export function buildPhonePreviewSource(type, state) {
+  switch (type) {
+    case "button":
+      return buildButtonSource(state);
+    case "tag":
+      return buildTagSource(state);
+    case "toast":
+      return buildToastSource(state);
+    case "loading":
+      return buildLoadingSource(state);
+    case "popup":
+      return buildPopupSource(state);
+    default:
+      return wrapSfc("<div />");
+  }
+}

@@ -1,0 +1,47 @@
+/**
+ * vue-elite-ui 深色模式
+ * 使用 CSS 变量覆盖实现暗色主题
+ */
+[data-theme="dark"],
+.eli-theme-dark {
+  --eli-color-primary: #6b83f2;
+  --eli-color-primary-light: #8fa0f5;
+  --eli-color-primary-dark: #4361ee;
+
+  --eli-color-success: #5dd5c9;
+  --eli-color-success-light: #7ee0d7;
+  --eli-color-success-dark: #2ec4b6;
+
+  --eli-color-warning: #ffb74d;
+  --eli-color-warning-light: #ffcc80;
+  --eli-color-warning-dark: #ff9f1c;
+
+  --eli-color-danger: #eb6270;
+  --eli-color-danger-light: #f08c96;
+  --eli-color-danger-dark: #e63946;
+
+  --eli-color-info: #a8b2c1;
+  --eli-color-info-light: #bfc7d4;
+  --eli-color-info-dark: #8d99ae;
+
+  /* 中性色 - 深色模式 */
+  --eli-color-text-primary: #f0f0f5;
+  --eli-color-text-regular: #c8c8d8;
+  --eli-color-text-secondary: #8e8ea0;
+  --eli-color-text-placeholder: #5a5a6e;
+  --eli-color-text-disabled: #4a4a5c;
+
+  --eli-color-bg: #1a1a2e;
+  --eli-color-bg-page: #12121e;
+  --eli-color-bg-card: #22223a;
+  --eli-color-bg-overlay: rgba(0, 0, 0, 0.65);
+
+  --eli-color-border: #2e2e48;
+  --eli-color-border-light: #3a3a58;
+  --eli-color-divider: #2a2a42;
+
+  /* 阴影 - 深色模式 */
+  --eli-shadow-sm: 0 1px 4px rgba(0, 0, 0, 0.2);
+  --eli-shadow-md: 0 2px 8px rgba(0, 0, 0, 0.3);
+  --eli-shadow-lg: 0 4px 16px rgba(0, 0, 0, 0.4);
+}

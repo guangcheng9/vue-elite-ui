@@ -1,0 +1,67 @@
+/**
+ * vue-elite-ui 默认全局配置
+ */
+export const defaultConfig = {
+  // 主题: 'light' | 'dark' | 'auto'
+  theme: "light",
+
+  // 国际化
+  locale: "zh-CN",
+
+  // z-index 基准值
+  zIndex: 1000,
+
+  // 组件默认配置
+  button: {
+    type: "default",
+    size: "medium",
+    round: false,
+    plain: false,
+    disabled: false,
+    loading: false,
+  },
+
+  rmbButton: {
+    variant: "secondary",
+    type: "",
+    size: "",
+    plain: undefined,
+    round: undefined,
+    block: undefined,
+    text: undefined,
+    disabled: false,
+    loading: false,
+  },
+
+  tag: {
+    type: "default",
+    size: "medium",
+    plain: false,
+    round: false,
+    closeable: false,
+  },
+
+  toast: {
+    duration: 2000,
+    position: "center",
+    overlay: false,
+  },
+
+  loading: {
+    type: "circular",
+    size: "var(--eli-loading-size)",
+    color: "",
+    text: "",
+    vertical: false,
+  },
+
+  popup: {
+    position: "bottom",
+    round: false,
+    closeable: false,
+    closeOnClickOverlay: true,
+    duration: 300,
+    height: undefined,
+    width: undefined,
+  },
+};

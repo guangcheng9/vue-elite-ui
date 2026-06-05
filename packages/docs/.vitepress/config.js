@@ -1,0 +1,97 @@
+import { defineConfig } from 'vitepress'
+import { containerPreview, componentPreview } from '@vitepress-demo-preview/plugin'
+
+export default defineConfig({
+  title: 'vue-elite-ui',
+  description: '一个精致的 Vue 3 Web 组件库',
+  lang: 'zh-CN',
+
+  head: [
+    ['link', { rel: 'icon', type: 'image/svg+xml', href: '/logo.svg' }],
+  ],
+
+  themeConfig: {
+    logo: '/logo.svg',
+
+    nav: [
+      { text: '指南', link: '/guide/', activeMatch: '/guide/' },
+      { text: '组件', link: '/components/button', activeMatch: '/components/' },
+    ],
+
+    sidebar: {
+      '/guide/': [
+        {
+          text: '开始使用',
+          items: [
+            { text: '介绍', link: '/guide/' },
+            { text: '安装', link: '/guide/install' },
+            { text: '快速开始', link: '/guide/quickstart' },
+            { text: '荣煤宝组件模式', link: '/guide/rongmeibao' },
+          ],
+        },
+        {
+          text: '进阶',
+          items: [
+            { text: '项目规则', link: '/guide/rules' },
+            { text: '全局配置', link: '/guide/config' },
+            { text: '尺寸规范', link: '/guide/unit' },
+            { text: '主题定制', link: '/guide/theme' },
+          ],
+        },
+      ],
+
+      '/components/': [
+        {
+          text: '基础组件',
+          items: [
+            { text: 'Button 按钮', link: '/components/button' },
+            { text: 'Tag 标签', link: '/components/tag' },
+          ],
+        },
+        {
+          text: '反馈组件',
+          items: [
+            { text: 'Toast 轻提示', link: '/components/toast' },
+            { text: 'Loading 加载', link: '/components/loading' },
+            { text: 'Popup 弹出层', link: '/components/popup' },
+          ],
+        },
+        {
+          text: '荣煤宝组件',
+          items: [
+            { text: 'RMB Button 按钮', link: '/components/rongmeibao-button' },
+          ],
+        },
+      ],
+    },
+
+    socialLinks: [
+      { icon: 'github', link: 'https://github.com' },
+    ],
+
+    footer: {
+      message: '基于 MIT 许可发布',
+      copyright: 'Copyright © 2024-present vue-elite-ui',
+    },
+
+    search: {
+      provider: 'local',
+    },
+
+    outline: {
+      label: '页面导航',
+    },
+
+    docFooter: {
+      prev: '上一页',
+      next: '下一页',
+    },
+  },
+
+  markdown: {
+    config(md) {
+      md.use(containerPreview)
+      md.use(componentPreview)
+    },
+  },
+})

@@ -1,0 +1,44 @@
+{
+  "name": "vue-elite-ui",
+  "version": "0.1.0",
+  "description": "一个精致的 Vue 3 Web 组件库",
+  "type": "module",
+  "main": "index.js",
+  "module": "index.js",
+  "exports": {
+    ".": {
+      "import": "./index.js",
+      "default": "./index.js"
+    },
+    "./style.css": "./style.css"
+  },
+  "keywords": [
+    "vue",
+    "vue3",
+    "web",
+    "component-library",
+    "ui"
+  ],
+  "author": "",
+  "license": "MIT",
+  "scripts": {
+    "build": "vite build"
+  },
+  "peerDependencies": {
+    "vue": "^3.2.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^5.2.1",
+    "vite": "^5.4.21"
+  },
+  "files": [
+    "components",
+    "composables",
+    "config",
+    "dist",
+    "index.js",
+    "style.css",
+    "theme",
+    "utils"
+  ]
+}

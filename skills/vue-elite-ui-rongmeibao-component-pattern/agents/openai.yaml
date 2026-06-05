@@ -1,0 +1,4 @@
+interface:
+  display_name: "Vue Elite UI RMB Pattern"
+  short_description: "Layer RongMeiBao wrappers over base components."
+  default_prompt: "Create or update a RongMeiBao business component on top of a base Vue Elite UI component and keep docs aligned."

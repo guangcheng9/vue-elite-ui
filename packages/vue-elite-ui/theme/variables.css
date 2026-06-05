@@ -1,0 +1,107 @@
+/**
+ * vue-elite-ui 主题变量
+ * 通过 CSS 自定义属性实现主题定制
+ */
+:root {
+  /* ========== 品牌色 ========== */
+  --eli-color-primary: #4361ee;
+  --eli-color-primary-light: #6b83f2;
+  --eli-color-primary-dark: #2b45d6;
+
+  --eli-color-success: #2ec4b6;
+  --eli-color-success-light: #5dd5c9;
+  --eli-color-success-dark: #1fa899;
+
+  --eli-color-warning: #ff9f1c;
+  --eli-color-warning-light: #ffb74d;
+  --eli-color-warning-dark: #e68a00;
+
+  --eli-color-danger: #e63946;
+  --eli-color-danger-light: #eb6270;
+  --eli-color-danger-dark: #c5232f;
+
+  --eli-color-info: #8d99ae;
+  --eli-color-info-light: #a8b2c1;
+  --eli-color-info-dark: #6b7a94;
+
+  /* ========== 中性色 ========== */
+  --eli-color-text-primary: #1a1a2e;
+  --eli-color-text-regular: #4a4a68;
+  --eli-color-text-secondary: #8e8ea0;
+  --eli-color-text-placeholder: #c0c0cc;
+  --eli-color-text-disabled: #d1d1db;
+
+  --eli-color-bg: #ffffff;
+  --eli-color-bg-page: #f5f5f7;
+  --eli-color-bg-card: #ffffff;
+  --eli-color-bg-overlay: rgba(0, 0, 0, 0.45);
+
+  --eli-color-border: #e8e8ed;
+  --eli-color-border-light: #f0f0f5;
+  --eli-color-divider: #efefef;
+
+  /* ========== 圆角 ========== */
+  --eli-radius-xs: 0.125rem;
+  --eli-radius-sm: 0.25rem;
+  --eli-radius-md: 0.375rem;
+  --eli-radius-lg: 0.5rem;
+  --eli-radius-xl: 0.75rem;
+  --eli-radius-round: 999rem;
+
+  /* ========== 间距 ========== */
+  --eli-spacing-xs: 0.25rem;
+  --eli-spacing-sm: 0.5rem;
+  --eli-spacing-md: 0.75rem;
+  --eli-spacing-lg: 1rem;
+  --eli-spacing-xl: 1.5rem;
+
+  /* ========== 字体 ========== */
+  --eli-font-size-xs: 0.625rem;
+  --eli-font-size-sm: 0.75rem;
+  --eli-font-size-md: 0.875rem;
+  --eli-font-size-lg: 1rem;
+  --eli-font-size-xl: 1.125rem;
+  --eli-font-size-xxl: 1.375rem;
+
+  /* ========== 组件尺寸 ========== */
+  --eli-button-height-mini: 1.5rem;
+  --eli-button-height-small: 2rem;
+  --eli-button-height-medium: 2.5rem;
+  --eli-button-height-large: 3rem;
+
+  --eli-tag-height-small: 1.125rem;
+  --eli-tag-height-medium: 1.375rem;
+  --eli-tag-height-large: 1.75rem;
+
+  --eli-loading-size: 1.875rem;
+  --eli-popup-center-min-width: 17.5rem;
+  --eli-popup-close-size: 1.5rem;
+  --eli-toast-icon-size: 2.5rem;
+  --eli-toast-card-min-size: 7.5rem;
+
+  --eli-font-weight-normal: 400;
+  --eli-font-weight-medium: 500;
+  --eli-font-weight-bold: 600;
+
+  --eli-line-height-xs: 1.2;
+  --eli-line-height-sm: 1.4;
+  --eli-line-height-md: 1.5;
+  --eli-line-height-lg: 1.7;
+
+  /* ========== 阴影 ========== */
+  --eli-shadow-sm: 0 1px 4px rgba(0, 0, 0, 0.06);
+  --eli-shadow-md: 0 2px 8px rgba(0, 0, 0, 0.08);
+  --eli-shadow-lg: 0 4px 16px rgba(0, 0, 0, 0.12);
+
+  /* ========== 动画 ========== */
+  --eli-duration-fast: 150ms;
+  --eli-duration-normal: 300ms;
+  --eli-duration-slow: 450ms;
+  --eli-easing: cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* ========== z-index ========== */
+  --eli-z-index-popup: 1000;
+  --eli-z-index-overlay: 999;
+  --eli-z-index-loading: 1100;
+  --eli-z-index-toast: 1200;
+}
