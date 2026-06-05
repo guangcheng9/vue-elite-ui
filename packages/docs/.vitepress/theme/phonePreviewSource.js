@@ -233,19 +233,102 @@ ${indent(attrs, 4)}
   ]);
 }
 
-export function buildPhonePreviewSource(type, state) {
-  switch (type) {
-    case "button":
-      return buildButtonSource(state);
-    case "tag":
-      return buildTagSource(state);
-    case "toast":
-      return buildToastSource(state);
-    case "loading":
-      return buildLoadingSource(state);
-    case "popup":
-      return buildPopupSource(state);
-    default:
-      return wrapSfc("<div />");
+function buildBacktopSource(state) {
+  const attrs = buildAttrs([
+    state.positionMode === "container" ? `target=".demo-scroll-box__body"` : "",
+    state.positionMode === "container" ? `container=".demo-scroll-box"` : "",
+    state.positionMode === "container" ? `position-mode="container"` : "",
+    state.offset !== 200 ? `:offset="${state.offset}"` : "",
+    state.duration !== 300 ? `:duration="${state.duration}"` : "",
+    state.immediate ? "immediate" : "",
+    state.right !== "1rem" ? `right="${state.right}"` : "",
+    state.bottom !== "1rem" ? `bottom="${state.bottom}"` : "",
+    state.manualVisible ? `:visible="${state.visible}"` : "",
+    state.customStyle
+      ? `:custom-style="${formatObjectLiteral({
+          background: `'linear-gradient(135deg, #4361ee, #7c3aed)'`,
+          boxShadow: `'0 10px 24px rgba(67, 97, 238, 0.24)'`,
+        })}"`
+      : "",
+    `@click="handleClick"`,
+    state.manualVisible ? `@show="handleShow"` : "",
+    state.manualVisible ? `@hide="handleHide"` : "",
+  ]);
+
+  const demoScrollBox = state.positionMode === "container"
+    ? `<div
+  class="demo-scroll-box"
+  style="
+    position: relative;
+    height: 20rem;
+    border: 1px solid #e8e8ed;
+    border-radius: 0.75rem;
+    overflow: hidden;
+  "
+>
+  <div
+    class="demo-scroll-box__body"
+    style="height: 100%; overflow: auto; padding: 1rem;"
+  >
+    <div style="height: 62.5rem;">容器内滚动内容</div>
+  </div>
+</div>
+
+`
+    : `<div style="height: 87.5rem; padding: 1rem;">
+  向下滚动页面后查看返回顶部按钮
+</div>
+
+`;
+
+  const slotLines = [];
+  if (state.prefix) {
+    slotLines.push("  <template #prefix>↑</template>");
   }
+  slotLines.push("  顶部");
+  if (state.suffix) {
+    slotLines.push("  <template #suffix>TOP</template>");
+  }
+  const slotContent = `\n${slotLines.join("\n")}\n`;
+
+  const template = `<div>
+  ${demoScrollBox}<eli-backtop
+${indent(attrs, 4)}
+  >${slotContent}  </eli-backtop>
+</div>`;
+
+  const scriptLines = [
+    "function handleClick(event) {",
+    "  console.log('backtop click', event);",
+    "}",
+  ];
+
+  if (state.manualVisible) {
+    scriptLines.push(
+      "",
+      "function handleShow() {",
+      "  console.log('backtop show');",
+      "}",
+      "",
+      "function handleHide() {",
+      "  console.log('backtop hide');",
+      "}",
+    );
+  }
+
+  return wrapSfc(template, scriptLines);
+}
+
+const sourceBuilders = {
+  button: buildButtonSource,
+  tag: buildTagSource,
+  toast: buildToastSource,
+  loading: buildLoadingSource,
+  popup: buildPopupSource,
+  backtop: buildBacktopSource,
+};
+
+export function buildPhonePreviewSource(type, state) {
+  const builder = sourceBuilders[type];
+  return builder ? builder(state) : wrapSfc("<div />");
 }

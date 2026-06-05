@@ -20,6 +20,7 @@ Inspect all affected files before editing:
 - The target docs page in `packages/docs/components`
 - `packages/docs/.vitepress/config.js`
 - `packages/docs/.vitepress/theme/PhonePreview.vue` if the docs page uses `<PhonePreview />`
+- `packages/docs/.vitepress/theme/previewRegistry.js` if the docs page uses `<PhonePreview />`
 - `packages/docs/.vitepress/theme/phonePreviewSource.js` if the docs page uses `<PhonePreview />` and generated source must stay aligned
 
 ## Required Updates
@@ -38,6 +39,7 @@ For a new or changed component, update all relevant items in the same turn:
 - Keep Chinese prose concise and practical.
 - Prefer examples that demonstrate the component's main state changes, not ornamental variations.
 - When PhonePreview supports `查看源码`, keep the generated SFC examples consistent with the real public API and current control state.
+- PhonePreview is configuration-driven. Prefer extending `previewRegistry.js` and `phonePreviewSource.js` for new component preview support; only edit `PhonePreview.vue` when the shared shell, control renderer, or preview infrastructure itself needs to change.
 - If the component behavior changed, update the API table, examples, and preview together.
 - If the implementation contains a limitation or inconsistency, mention it instead of hiding it.
 - Keep unit guidance consistent with the repository convention: default to `rem`, use `%` for layout relationships, and avoid showing raw `rpx` in public usage examples unless the page is explicitly teaching build-stage conversion.

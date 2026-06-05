@@ -76,6 +76,10 @@
   --eli-loading-size: 1.875rem;
   --eli-popup-center-min-width: 17.5rem;
   --eli-popup-close-size: 1.5rem;
+  --eli-backtop-size: 2.75rem;
+  --eli-backtop-bg: rgba(26, 26, 46, 0.88);
+  --eli-backtop-color: #ffffff;
+  --eli-backtop-shadow: 0 0.5rem 1.5rem rgba(26, 26, 46, 0.18);
   --eli-toast-icon-size: 2.5rem;
   --eli-toast-card-min-size: 7.5rem;
 

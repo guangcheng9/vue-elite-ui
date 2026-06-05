@@ -16,6 +16,7 @@ import EliTag from './components/eli-tag/eli-tag.vue'
 import EliToast from './components/eli-toast/eli-toast.vue'
 import EliLoading from './components/eli-loading/eli-loading.vue'
 import EliPopup from './components/eli-popup/eli-popup.vue'
+import EliBacktop from './components/eli-backtop/eli-backtop.vue'
 
 // 组件列表
 const components = [
@@ -25,6 +26,7 @@ const components = [
   EliToast,
   EliLoading,
   EliPopup,
+  EliBacktop,
 ]
 
 /**
@@ -64,6 +66,7 @@ export {
   EliToast,
   EliLoading,
   EliPopup,
+  EliBacktop,
 }
 
 // 导出工具和 composables

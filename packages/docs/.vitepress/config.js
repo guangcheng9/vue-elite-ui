@@ -54,6 +54,7 @@ export default defineConfig({
             { text: 'Toast 轻提示', link: '/components/toast' },
             { text: 'Loading 加载', link: '/components/loading' },
             { text: 'Popup 弹出层', link: '/components/popup' },
+            { text: 'Backtop 返回顶部', link: '/components/backtop' },
           ],
         },
         {

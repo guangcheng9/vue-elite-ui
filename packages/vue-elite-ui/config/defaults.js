@@ -64,4 +64,14 @@ export const defaultConfig = {
     height: undefined,
     width: undefined,
   },
+
+  backtop: {
+    positionMode: "viewport",
+    right: "1rem",
+    bottom: "5rem",
+    offset: 200,
+    duration: 300,
+    immediate: false,
+    zIndex: 1400,
+  },
 };
