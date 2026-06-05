@@ -1,5 +1,5 @@
 <template>
-  <Teleport :to="teleportTarget" :disabled="!teleportTarget">
+  <Teleport :to="teleportTarget || 'body'" :disabled="!teleportTarget">
     <Transition name="eli-backtop-fade">
       <button
         v-if="shouldShow"
@@ -150,7 +150,7 @@ export default {
         return currentContainer.value;
       }
 
-      return props.teleportTo || "";
+      return props.teleportTo || null;
     });
 
     const rootClass = computed(() =>

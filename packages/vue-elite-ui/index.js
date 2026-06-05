@@ -12,6 +12,7 @@ import './theme/dark.css'
 // 导入组件
 import EliButton from './components/eli-button/eli-button.vue'
 import EliRmbButton from './components/rongmeibao/eli-rmb-button.vue'
+import EliRmbBacktop from './components/rongmeibao/eli-rmb-backtop.vue'
 import EliTag from './components/eli-tag/eli-tag.vue'
 import EliToast from './components/eli-toast/eli-toast.vue'
 import EliLoading from './components/eli-loading/eli-loading.vue'
@@ -22,6 +23,7 @@ import EliBacktop from './components/eli-backtop/eli-backtop.vue'
 const components = [
   EliButton,
   EliRmbButton,
+  EliRmbBacktop,
   EliTag,
   EliToast,
   EliLoading,
@@ -62,6 +64,7 @@ export function createEliteUI(options = {}) {
 export {
   EliButton,
   EliRmbButton,
+  EliRmbBacktop,
   EliTag,
   EliToast,
   EliLoading,

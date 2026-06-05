@@ -1186,13 +1186,17 @@
 
 .rmb-preview__body {
   position: relative;
-  min-height: calc(100% - 5.4rem);
+  flex: 1;
+  min-height: 0;
   padding: 1rem 0.8533rem 0.8533rem;
+  overflow: hidden;
 }
 
 .rmb-preview__section {
   display: grid;
   gap: 14px;
+  height: 100%;
+  min-height: 0;
 }
 
 .rmb-preview__section h3 {
@@ -1263,6 +1267,104 @@
   margin: 0 auto;
   border-radius: 999px;
   background: #111111;
+}
+
+.rmb-backtop-page {
+  position: relative;
+  height: 25rem;
+  overflow: hidden;
+  border-radius: 1rem;
+  background: linear-gradient(180deg, #fff 0%, #fff7ed 100%);
+  box-shadow: inset 0 0 0 1px rgba(226, 75, 29, 0.08);
+}
+
+.rmb-backtop-page--full {
+  height: 100%;
+  min-height: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.rmb-backtop-page__body {
+  height: 100%;
+  min-height: 0;
+  overflow: auto;
+  padding: 1rem;
+  font-size: 0.8125rem;
+  line-height: 1.65;
+}
+
+.rmb-backtop-page--full .rmb-backtop-page__body {
+  padding: 0;
+}
+
+.rmb-backtop-page__hero,
+.rmb-backtop-panel__inner {
+  display: grid;
+  gap: 0.375rem;
+}
+
+.rmb-backtop-page__hero {
+  margin-bottom: 0.75rem;
+  padding: 1rem 1rem 0;
+}
+
+.rmb-backtop-page__hero--compact {
+  padding: 0.875rem 1rem;
+  border-radius: 1rem;
+  background: rgba(255, 255, 255, 0.78);
+  box-shadow: inset 0 0 0 1px rgba(226, 75, 29, 0.08);
+}
+
+.rmb-backtop-page__hero strong,
+.rmb-backtop-panel__inner strong {
+  color: #262626;
+  font-size: 0.9375rem;
+  font-weight: 700;
+}
+
+.rmb-backtop-page__hero p,
+.rmb-backtop-panel__inner p {
+  margin: 0;
+  color: #7a6e68;
+  font-size: 0.75rem;
+}
+
+.rmb-backtop-preview__card {
+  margin-top: 0.75rem;
+  padding: 0.875rem 1rem;
+  border-radius: 0.875rem;
+  background: rgba(255, 255, 255, 0.82);
+  color: #3f3a37;
+  font-size: 0.8125rem;
+  box-shadow: inset 0 0 0 1px rgba(226, 75, 29, 0.08);
+}
+
+.rmb-backtop-page--full .rmb-backtop-preview__card {
+  margin-right: 1rem;
+  margin-left: 1rem;
+}
+
+.rmb-backtop-panel {
+  position: relative;
+  height: 15rem;
+  overflow: hidden;
+  border-radius: 1rem;
+  background: linear-gradient(180deg, #fff 0%, #fff7ed 100%);
+  box-shadow: inset 0 0 0 1px rgba(226, 75, 29, 0.08);
+}
+
+.rmb-backtop-panel__scroll {
+  height: 100%;
+  overflow: auto;
+  padding: 1rem;
+  font-size: 0.8125rem;
+  line-height: 1.65;
+}
+
+.rmb-backtop-panel__inner {
+  min-height: 42rem;
 }
 
 @media (max-width: 820px) {

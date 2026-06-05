@@ -418,6 +418,187 @@ function buildRongmeibaoButtonSource(state) {
 </template>`);
 }
 
+function buildRongmeibaoBacktopSource(state) {
+  if (state.activeScene === "icon") {
+    return wrapSfc(`<template>
+  <div
+    class="demo-backtop-page"
+    style="
+      position: relative;
+      height: 100%;
+      overflow: hidden;
+      background: transparent;
+    "
+  >
+    <div
+      class="demo-backtop-page__body"
+      style="height: 100%; overflow: auto;"
+    >
+      <div style="display: grid; gap: 0.75rem; min-height: 56rem; background: linear-gradient(180deg, #fff 0%, #fff7ed 100%);">
+      <div>
+        <strong style="display: block; padding: 1rem 1rem 0;">整页滚动效果</strong>
+        <p style="margin: 0; padding: 0 1rem;">使用 variant='icon' 切换为纯箭头图片，并展示整页滚动场景。</p>
+      </div>
+      <div style="margin: 0.75rem 1rem 0; padding: 0.875rem 1rem; border-radius: 0.875rem; background: rgba(255,255,255,0.82);">内容区块 1</div>
+      <div style="margin: 0.75rem 1rem 0; padding: 0.875rem 1rem; border-radius: 0.875rem; background: rgba(255,255,255,0.82);">内容区块 2</div>
+      <div style="margin: 0.75rem 1rem 0; padding: 0.875rem 1rem; border-radius: 0.875rem; background: rgba(255,255,255,0.82);">内容区块 3</div>
+      <div style="margin: 0.75rem 1rem 0; padding: 0.875rem 1rem; border-radius: 0.875rem; background: rgba(255,255,255,0.82);">内容区块 4</div>
+      <div style="margin: 0.75rem 1rem 0; padding: 0.875rem 1rem; border-radius: 0.875rem; background: rgba(255,255,255,0.82);">内容区块 5</div>
+      <div style="margin: 0.75rem 1rem 0; padding: 0.875rem 1rem; border-radius: 0.875rem; background: rgba(255,255,255,0.82);">内容区块 6</div>
+      <div style="margin: 0.75rem 1rem 0; padding: 0.875rem 1rem; border-radius: 0.875rem; background: rgba(255,255,255,0.82);">内容区块 7</div>
+      <div style="margin: 0.75rem 1rem 0; padding: 0.875rem 1rem; border-radius: 0.875rem; background: rgba(255,255,255,0.82);">内容区块 8</div>
+    </div>
+    </div>
+
+    <eli-rmb-backtop
+      target=".demo-backtop-page__body"
+      container=".demo-backtop-page"
+      position-mode="container"
+      variant="icon"
+      :offset="120"
+    />
+  </div>
+</template>`);
+  }
+
+  if (state.activeScene === "container") {
+    return wrapSfc(`<template>
+  <div style="display: grid; gap: 0.875rem;">
+    <div
+      style="
+        padding: 0.875rem 1rem;
+        border-radius: 1rem;
+        background: linear-gradient(180deg, #fff 0%, #fff7ed 100%);
+      "
+    >
+      <strong>容器滚动效果</strong>
+      <p>按钮固定在局部滚动容器右下角，更适合卡片区或长列表模块。</p>
+    </div>
+
+    <div
+      class="demo-scroll-box"
+      style="
+        position: relative;
+        height: 15rem;
+        border-radius: 1rem;
+        overflow: hidden;
+        background: linear-gradient(180deg, #fff 0%, #fff7ed 100%);
+      "
+    >
+      <div
+        class="demo-scroll-box__body"
+        style="height: 100%; overflow: auto; padding: 1rem;"
+      >
+        <div style="display: grid; gap: 0.75rem; min-height: 42rem;">
+          <div>
+            <strong>滚动这个内容容器</strong>
+            <p>这是局部内容区域，更接近列表、卡片流或弹层内的滚动场景。</p>
+          </div>
+          <div style="margin-top: 0.75rem; padding: 0.875rem 1rem; border-radius: 0.875rem; background: rgba(255,255,255,0.82);">内容区块 1</div>
+          <div style="margin-top: 0.75rem; padding: 0.875rem 1rem; border-radius: 0.875rem; background: rgba(255,255,255,0.82);">内容区块 2</div>
+          <div style="margin-top: 0.75rem; padding: 0.875rem 1rem; border-radius: 0.875rem; background: rgba(255,255,255,0.82);">内容区块 3</div>
+          <div style="margin-top: 0.75rem; padding: 0.875rem 1rem; border-radius: 0.875rem; background: rgba(255,255,255,0.82);">内容区块 4</div>
+          <div style="margin-top: 0.75rem; padding: 0.875rem 1rem; border-radius: 0.875rem; background: rgba(255,255,255,0.82);">内容区块 5</div>
+          <div style="margin-top: 0.75rem; padding: 0.875rem 1rem; border-radius: 0.875rem; background: rgba(255,255,255,0.82);">内容区块 6</div>
+        </div>
+      </div>
+
+      <eli-rmb-backtop
+        target=".demo-scroll-box__body"
+        container=".demo-scroll-box"
+        position-mode="container"
+        variant="label"
+        :offset="120"
+      />
+    </div>
+  </div>
+</template>`);
+  }
+
+  if (state.activeScene === "custom") {
+    return wrapSfc(`<template>
+  <div
+    class="demo-backtop-page"
+    style="
+      position: relative;
+      height: 100%;
+      overflow: hidden;
+      background: transparent;
+    "
+  >
+    <div
+      class="demo-backtop-page__body"
+      style="height: 100%; overflow: auto;"
+    >
+      <div style="display: grid; gap: 0.75rem; min-height: 56rem; background: linear-gradient(180deg, #fff 0%, #fff7ed 100%);">
+      <div>
+        <strong style="display: block; padding: 1rem 1rem 0;">整页滚动效果</strong>
+        <p style="margin: 0; padding: 0 1rem;">通过 image 传入自定义图片地址，仍然保持整页滚动回顶能力。</p>
+      </div>
+      <div style="margin: 0.75rem 1rem 0; padding: 0.875rem 1rem; border-radius: 0.875rem; background: rgba(255,255,255,0.82);">内容区块 1</div>
+      <div style="margin: 0.75rem 1rem 0; padding: 0.875rem 1rem; border-radius: 0.875rem; background: rgba(255,255,255,0.82);">内容区块 2</div>
+      <div style="margin: 0.75rem 1rem 0; padding: 0.875rem 1rem; border-radius: 0.875rem; background: rgba(255,255,255,0.82);">内容区块 3</div>
+      <div style="margin: 0.75rem 1rem 0; padding: 0.875rem 1rem; border-radius: 0.875rem; background: rgba(255,255,255,0.82);">内容区块 4</div>
+      <div style="margin: 0.75rem 1rem 0; padding: 0.875rem 1rem; border-radius: 0.875rem; background: rgba(255,255,255,0.82);">内容区块 5</div>
+      <div style="margin: 0.75rem 1rem 0; padding: 0.875rem 1rem; border-radius: 0.875rem; background: rgba(255,255,255,0.82);">内容区块 6</div>
+      <div style="margin: 0.75rem 1rem 0; padding: 0.875rem 1rem; border-radius: 0.875rem; background: rgba(255,255,255,0.82);">内容区块 7</div>
+      <div style="margin: 0.75rem 1rem 0; padding: 0.875rem 1rem; border-radius: 0.875rem; background: rgba(255,255,255,0.82);">内容区块 8</div>
+    </div>
+    </div>
+
+    <eli-rmb-backtop
+      target=".demo-backtop-page__body"
+      container=".demo-backtop-page"
+      position-mode="container"
+      :offset="120"
+      image="data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2280%22%20height%3D%2280%22%20viewBox%3D%220%200%2080%2080%22%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%3E%3Ccircle%20cx%3D%2240%22%20cy%3D%2240%22%20r%3D%2239%22%20fill%3D%22%23FFE8D9%22%20stroke%3D%22%23F59E0B%22%20stroke-width%3D%222%22/%3E%3Cpath%20d%3D%22M24%2020H56%22%20stroke%3D%22%23C2410C%22%20stroke-width%3D%224%22%20stroke-linecap%3D%22round%22/%3E%3Cpath%20d%3D%22M40%2050V28%22%20stroke%3D%22%23C2410C%22%20stroke-width%3D%224%22%20stroke-linecap%3D%22round%22/%3E%3Cpath%20d%3D%22M30%2038L40%2028L50%2038%22%20fill%3D%22none%22%20stroke%3D%22%23C2410C%22%20stroke-width%3D%224%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3Ctext%20x%3D%2240%22%20y%3D%2265%22%20text-anchor%3D%22middle%22%20font-size%3D%2218%22%20fill%3D%22%23C2410C%22%20font-family%3D%22PingFang%20SC%2C%20Microsoft%20YaHei%2C%20sans-serif%22%3ETOP%3C/text%3E%3C/svg%3E"
+      image-alt="自定义返回顶部"
+    />
+  </div>
+</template>`);
+  }
+
+  return wrapSfc(`<template>
+  <div
+    class="demo-backtop-page"
+    style="
+      position: relative;
+      height: 100%;
+      overflow: hidden;
+      background: transparent;
+    "
+  >
+    <div
+      class="demo-backtop-page__body"
+      style="height: 100%; overflow: auto;"
+    >
+      <div style="display: grid; gap: 0.75rem; min-height: 56rem; background: linear-gradient(180deg, #fff 0%, #fff7ed 100%);">
+      <div>
+        <strong style="display: block; padding: 1rem 1rem 0;">整页滚动效果</strong>
+        <p style="margin: 0; padding: 0 1rem;">默认使用带“顶部”文案的图片样式，并展示整页滚动效果。</p>
+      </div>
+      <div style="margin: 0.75rem 1rem 0; padding: 0.875rem 1rem; border-radius: 0.875rem; background: rgba(255,255,255,0.82);">内容区块 1</div>
+      <div style="margin: 0.75rem 1rem 0; padding: 0.875rem 1rem; border-radius: 0.875rem; background: rgba(255,255,255,0.82);">内容区块 2</div>
+      <div style="margin: 0.75rem 1rem 0; padding: 0.875rem 1rem; border-radius: 0.875rem; background: rgba(255,255,255,0.82);">内容区块 3</div>
+      <div style="margin: 0.75rem 1rem 0; padding: 0.875rem 1rem; border-radius: 0.875rem; background: rgba(255,255,255,0.82);">内容区块 4</div>
+      <div style="margin: 0.75rem 1rem 0; padding: 0.875rem 1rem; border-radius: 0.875rem; background: rgba(255,255,255,0.82);">内容区块 5</div>
+      <div style="margin: 0.75rem 1rem 0; padding: 0.875rem 1rem; border-radius: 0.875rem; background: rgba(255,255,255,0.82);">内容区块 6</div>
+      <div style="margin: 0.75rem 1rem 0; padding: 0.875rem 1rem; border-radius: 0.875rem; background: rgba(255,255,255,0.82);">内容区块 7</div>
+      <div style="margin: 0.75rem 1rem 0; padding: 0.875rem 1rem; border-radius: 0.875rem; background: rgba(255,255,255,0.82);">内容区块 8</div>
+    </div>
+    </div>
+
+    <eli-rmb-backtop
+      target=".demo-backtop-page__body"
+      container=".demo-backtop-page"
+      position-mode="container"
+      variant="label"
+      :offset="120"
+    />
+  </div>
+</template>`);
+}
+
 const sourceBuilders = {
   button: buildButtonSource,
   tag: buildTagSource,
@@ -426,6 +607,7 @@ const sourceBuilders = {
   popup: buildPopupSource,
   backtop: buildBacktopSource,
   "rongmeibao-button": buildRongmeibaoButtonSource,
+  "rongmeibao-backtop": buildRongmeibaoBacktopSource,
 };
 
 export function buildPhonePreviewSource(type, state) {

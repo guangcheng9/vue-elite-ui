@@ -61,6 +61,7 @@ export default defineConfig({
           text: '荣煤宝组件',
           items: [
             { text: 'RMB Button 按钮', link: '/components/rongmeibao-button' },
+            { text: 'RMB Backtop 返回顶部', link: '/components/rongmeibao-backtop' },
           ],
         },
       ],

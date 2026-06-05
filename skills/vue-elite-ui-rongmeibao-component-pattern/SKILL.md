@@ -82,6 +82,7 @@ Preferred implementation shape:
   `explicit wrapper props > pass-through business overrides > preset > global config`
 - Prefer CSS variables and preset objects over duplicated inline style blocks.
 - Preserve event forwarding from the base component.
+- Keep pass-through objects such as `buttonProps` / `backtopProps` intentionally scoped to the base component's supported public props; do not rely on broad fragment-attribute forwarding as a hidden API.
 
 ### 4. Update docs in the same turn
 
@@ -94,6 +95,8 @@ For every RongMeiBao component update:
   - component implementation source
 - keep preview/demo examples aligned with the wrapper API, not the low-level base API
 - explain the supported override path when users need to customize appearance
+- if the component has distinct usage contexts, such as full-page scroll versus inner-container scroll, preview and docs should present them as separate scenarios
+- if a preview depends on scrolling, loading, or overflow thresholds, make the mock content long enough to prove the component state actually changes inside the preview shell
 
 ### 5. Verify the contract
 

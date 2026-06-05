@@ -33,6 +33,16 @@ export const defaultConfig = {
     loading: false,
   },
 
+  rmbBacktop: {
+    variant: "label",
+    right: "1.25rem",
+    bottom: "6.4375rem",
+    offset: 200,
+    duration: 300,
+    immediate: false,
+    zIndex: 1400,
+  },
+
   tag: {
     type: "default",
     size: "medium",

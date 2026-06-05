@@ -47,6 +47,10 @@ For a new or changed component, update all relevant items in the same turn:
 - Keep unit guidance consistent with the repository convention: default to `rem`, use `%` for layout relationships, and avoid showing raw `rpx` in public usage examples unless the page is explicitly teaching build-stage conversion.
 - If incoming examples or design notes use `px` or `rpx`, convert them to `rem` in docs-facing code unless the page is explicitly documenting a source-stage conversion workflow.
 - Do not add `px`, `vw`, `vh`, or shipped `rpx` examples to public docs without first explaining why the exception exists and keeping it aligned with the repository rule page.
+- When a wrapper component exposes a `*Props` pass-through object, document it as a bounded override channel for supported base-component props, not as an unrestricted bag of arbitrary attributes unless the implementation truly guarantees that behavior.
+- For visual previews with multiple usage contexts, keep each context visually distinct. Example: a Backtop preview should separate full-page scroll and inner-container scroll instead of reusing one ambiguous shell.
+- For stateful visual previews, ensure mock data is long enough and spaced clearly enough to trigger the relevant interaction state in the preview itself.
+- When `查看源码` is available, regenerate or update the source builder whenever preview behavior changes so the preview and code sample stay semantically aligned.
 
 ## Verification
 
