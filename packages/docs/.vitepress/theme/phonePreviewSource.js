@@ -319,6 +319,105 @@ ${indent(attrs, 4)}
   return wrapSfc(template, scriptLines);
 }
 
+function buildRongmeibaoButtonSource(state) {
+  if (state.activeScene === "main") {
+    return wrapSfc(`<template>
+  <div style="display: grid; gap: 0.75rem; max-width: 20rem;">
+    <eli-rmb-button variant="primary">强按钮</eli-rmb-button>
+    <eli-rmb-button variant="primary-solid">强按钮</eli-rmb-button>
+    <eli-rmb-button variant="secondary">次按钮</eli-rmb-button>
+  </div>
+</template>`);
+  }
+
+  if (state.activeScene === "text") {
+    return wrapSfc(`<template>
+  <eli-rmb-button variant="text">文字按钮</eli-rmb-button>
+</template>`);
+  }
+
+  if (state.activeScene === "group") {
+    return wrapSfc(`<template>
+  <div style="display: grid; gap: 0.875rem;">
+    <div style="display: flex; align-items: center;">
+      <eli-rmb-button variant="group-left">次按钮</eli-rmb-button>
+      <eli-rmb-button variant="group-right">主按钮</eli-rmb-button>
+    </div>
+
+    <div style="display: flex; justify-content: center; gap: 0.625rem;">
+      <eli-rmb-button
+        variant="secondary"
+        size="small"
+        :custom-style="{ width: '6rem', borderRadius: '1.4375rem' }"
+      >
+        次按钮
+      </eli-rmb-button>
+      <eli-rmb-button
+        variant="secondary"
+        size="small"
+        :custom-style="{
+          width: '6rem',
+          borderRadius: '1.4375rem',
+          '--eli-rmb-button-border': '#D81F06',
+          '--eli-rmb-button-color': '#D81F06',
+        }"
+      >
+        次按钮
+      </eli-rmb-button>
+    </div>
+
+    <eli-rmb-button variant="primary" disabled block>禁用按钮</eli-rmb-button>
+  </div>
+</template>`);
+  }
+
+  if (state.activeScene === "footerPrimary") {
+    return wrapSfc(`<template>
+  <div
+    style="
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      width: 100%;
+      height: 6.5rem;
+      background: #ffffff;
+      box-shadow: 0 0 0.375rem 0.0625rem #00000017;
+      padding: 0.75rem 1rem 0.5rem;
+      box-sizing: border-box;
+    "
+  >
+    <eli-rmb-button variant="footer">吸底按钮</eli-rmb-button>
+  </div>
+</template>`);
+  }
+
+  return wrapSfc(`<template>
+  <div style="display: grid; gap: 0.75rem; max-width: 20rem;">
+    <eli-rmb-button
+      variant="primary"
+      :custom-style="{
+        '--eli-rmb-button-radius': '0.75rem',
+        '--eli-rmb-button-bg': 'linear-gradient(90deg, #f97316 0%, #ef4444 100%)',
+      }"
+    >
+      覆盖预设样式
+    </eli-rmb-button>
+
+    <eli-rmb-button
+      variant="secondary"
+      :button-props="{ color: '#D81F06' }"
+      :custom-style="{
+        '--eli-rmb-button-border': '#D81F06',
+        '--eli-rmb-button-color': '#D81F06',
+      }"
+    >
+      覆盖参数和样式
+    </eli-rmb-button>
+  </div>
+</template>`);
+}
+
 const sourceBuilders = {
   button: buildButtonSource,
   tag: buildTagSource,
@@ -326,6 +425,7 @@ const sourceBuilders = {
   loading: buildLoadingSource,
   popup: buildPopupSource,
   backtop: buildBacktopSource,
+  "rongmeibao-button": buildRongmeibaoButtonSource,
 };
 
 export function buildPhonePreviewSource(type, state) {

@@ -19,7 +19,9 @@ Use this skill as the entry point for component work in this repository. It is i
 - Documentation component pages: `D:\workspace\项目基础搭建\vue-elite-ui\packages\docs\components`
 - Documentation VitePress config: `D:\workspace\项目基础搭建\vue-elite-ui\packages\docs\.vitepress\config.js`
 - Documentation interactive phone preview: `D:\workspace\项目基础搭建\vue-elite-ui\packages\docs\.vitepress\theme\PhonePreview.vue`
-- Documentation preview registry: `D:\workspace\项目基础搭建\vue-elite-ui\packages\docs\.vitepress\theme\previewRegistry.js`
+- Documentation preview registry entry: `D:\workspace\项目基础搭建\vue-elite-ui\packages\docs\.vitepress\theme\previewRegistry.js`
+- Documentation preview registry (default): `D:\workspace\项目基础搭建\vue-elite-ui\packages\docs\.vitepress\theme\previewRegistry\default.js`
+- Documentation preview registry (RongMeiBao): `D:\workspace\项目基础搭建\vue-elite-ui\packages\docs\.vitepress\theme\previewRegistry\rongmeibao.js`
 - Documentation preview source generator: `D:\workspace\项目基础搭建\vue-elite-ui\packages\docs\.vitepress\theme\phonePreviewSource.js`
 - Demo app: `D:\workspace\项目基础搭建\vue-elite-ui\packages\demo`
 
@@ -42,7 +44,7 @@ Use this skill as the entry point for component work in this repository. It is i
 - Reuse `createNamespace()`, `useConfig()`, `defaultConfig`, theme variables, and existing validator patterns before inventing new abstractions.
 - Keep docs examples and public API tables aligned with the actual component code in the same turn.
 - If a component participates in PhonePreview, keep the preview controls and generated source examples aligned with the actual API in the same turn.
-- PhonePreview is now configuration-driven. When adding preview support for a new component, extend `previewRegistry.js` and `phonePreviewSource.js` first, and avoid adding new type-specific branches directly in `PhonePreview.vue` unless the shared preview shell itself must change.
+- PhonePreview is now configuration-driven. When adding preview support for a new component, extend the appropriate preview registry group under `previewRegistry/` plus `phonePreviewSource.js` first; keep `previewRegistry.js` as the aggregation entry, and avoid adding new type-specific branches directly in `PhonePreview.vue` unless the shared preview shell itself must change.
 - Prefer narrow edits that match current repository style over broad refactors.
 - Treat `rem` as the default sizing unit across the component library. Use `%` for fill/layout relationships and keep `px` for fine-detail rendering only.
 - If a user provides `px` or `rpx`, treat them as source inputs only and convert them to `rem` before they land in component code, theme tokens, or public docs examples.

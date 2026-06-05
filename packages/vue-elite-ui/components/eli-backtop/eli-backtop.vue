@@ -93,6 +93,7 @@ export default {
     const animationFrameId = ref(0);
     const lastVisibleState = ref(false);
     const patchedContainerPosition = ref("");
+    const hasPatchedContainerPosition = ref(false);
 
     const mergedPositionMode = computed(() =>
       props.positionMode || componentConfig.value.positionMode || "viewport",
@@ -130,10 +131,14 @@ export default {
     const shouldShow = computed(() =>
       props.visible !== undefined ? props.visible : autoVisible.value,
     );
+    const canUseContainerMode = computed(() =>
+      !!currentContainer.value
+      && currentContainer.value !== currentTarget.value,
+    );
     const actualPositionMode = computed(() => {
       if (
         mergedPositionMode.value === "container"
-        && currentContainer.value
+        && canUseContainerMode.value
       ) {
         return "container";
       }
@@ -266,6 +271,7 @@ export default {
       }
 
       patchedContainerPosition.value = currentContainer.value.style.position;
+      hasPatchedContainerPosition.value = true;
       currentContainer.value.style.position = "relative";
     }
 
@@ -288,12 +294,13 @@ export default {
     function restoreContainerPosition() {
       if (
         currentContainer.value
-        && patchedContainerPosition.value !== ""
+        && hasPatchedContainerPosition.value
       ) {
         currentContainer.value.style.position = patchedContainerPosition.value;
       }
 
       patchedContainerPosition.value = "";
+      hasPatchedContainerPosition.value = false;
     }
 
     function unbindContainer() {
