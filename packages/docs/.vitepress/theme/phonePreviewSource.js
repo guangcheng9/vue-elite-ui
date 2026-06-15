@@ -319,6 +319,96 @@ ${indent(attrs, 4)}
   return wrapSfc(template, scriptLines);
 }
 
+function buildNavigationBarSource(state) {
+  const usesTabs = state.tabs;
+  const usesModel = usesTabs;
+  const actions = state.actionMode === "none"
+    ? ""
+    : state.actionMode === "text"
+      ? `:actions="[{ type: 'text', text: '编辑', key: 'edit' }]"`
+      : `:actions="['favorite', 'collect', 'more']"`;
+
+  const attrs = buildAttrs([
+    `title="${state.title || "标题"}"`,
+    state.subtitle ? `subtitle="说明文字"` : "",
+    state.titleAlign !== "auto" ? `title-align="${state.titleAlign}"` : "",
+    state.showBack ? "show-back" : "",
+    state.titleArrow ? "title-arrow" : "",
+    state.statusBar ? "" : `:status-bar="false"`,
+    state.border ? "border" : "",
+    state.tabStyle !== "pill" ? `tab-style="${state.tabStyle}"` : "",
+    actions,
+    usesTabs ? `:tabs="tabs"` : "",
+    usesModel ? `v-model:active-tab="activeTab"` : "",
+    state.showBack ? `@back="handleBack"` : "",
+    state.titleArrow ? `@title-click="handleTitleClick"` : "",
+    state.actionMode !== "none" ? `@action-click="handleActionClick"` : "",
+    usesTabs ? `@tab-click="handleTabClick"` : "",
+  ]);
+
+  const template = `<eli-navigation-bar
+${indent(attrs, 2)}
+/>`;
+
+  const scriptLines = [];
+
+  if (usesTabs || usesModel) {
+    scriptLines.push(
+      "import { ref } from 'vue';",
+      "",
+      "const activeTab = ref('selected');",
+      "const tabs = [",
+      "  { label: '已选', value: 'selected' },",
+      "  { label: '未选', value: 'todo-1' },",
+      "  { label: '未选', value: 'todo-2' },",
+      "  { label: '未选', value: 'todo-3' },",
+      "  { label: '未选', value: 'todo-4' },",
+      "  { label: '未选', value: 'todo-5' },",
+      "  { label: '未选', value: 'todo-6' },",
+      "  { label: '未选', value: 'todo-7' },",
+      "];",
+    );
+  }
+
+  if (state.showBack) {
+    if (scriptLines.length) scriptLines.push("");
+    scriptLines.push(
+      "function handleBack(event) {",
+      "  console.log('navigation back', event);",
+      "}",
+    );
+  }
+
+  if (state.titleArrow) {
+    if (scriptLines.length) scriptLines.push("");
+    scriptLines.push(
+      "function handleTitleClick(event) {",
+      "  console.log('navigation title click', event);",
+      "}",
+    );
+  }
+
+  if (state.actionMode !== "none") {
+    if (scriptLines.length) scriptLines.push("");
+    scriptLines.push(
+      "function handleActionClick(action, event) {",
+      "  console.log('navigation action click', action, event);",
+      "}",
+    );
+  }
+
+  if (usesTabs) {
+    if (scriptLines.length) scriptLines.push("");
+    scriptLines.push(
+      "function handleTabClick(tab) {",
+      "  console.log('navigation tab click', tab);",
+      "}",
+    );
+  }
+
+  return wrapSfc(template, scriptLines);
+}
+
 function buildRongmeibaoButtonSource(state) {
   if (state.activeScene === "main") {
     return wrapSfc(`<template>
@@ -606,6 +696,7 @@ const sourceBuilders = {
   loading: buildLoadingSource,
   popup: buildPopupSource,
   backtop: buildBacktopSource,
+  "navigation-bar": buildNavigationBarSource,
   "rongmeibao-button": buildRongmeibaoButtonSource,
   "rongmeibao-backtop": buildRongmeibaoBacktopSource,
 };

@@ -80,6 +80,23 @@
   --eli-backtop-bg: rgba(26, 26, 46, 0.88);
   --eli-backtop-color: #ffffff;
   --eli-backtop-shadow: 0 0.5rem 1.5rem rgba(26, 26, 46, 0.18);
+  --eli-navigation-bar-bg: #ffffff;
+  --eli-navigation-bar-color: #171a1d;
+  --eli-navigation-bar-subtitle-color: #999999;
+  --eli-navigation-bar-accent-color: #d81f06;
+  --eli-navigation-bar-active-bg: #fff0f0;
+  --eli-navigation-bar-height: 2.75rem;
+  --eli-navigation-bar-tabs-height: 2.875rem;
+  --eli-navigation-bar-padding-x: 1rem;
+  --eli-navigation-bar-icon-size: 2rem;
+  --eli-navigation-bar-title-size: 1rem;
+  --eli-navigation-bar-title-line-height: 1.5rem;
+  --eli-navigation-bar-subtitle-size: 0.625rem;
+  --eli-navigation-bar-subtitle-line-height: 1rem;
+  --eli-navigation-bar-action-text-size: 0.875rem;
+  --eli-navigation-bar-action-text-line-height: 1.375rem;
+  --eli-navigation-bar-tab-text-size: 0.875rem;
+  --eli-navigation-bar-tab-text-line-height: 1.375rem;
   --eli-toast-icon-size: 2.5rem;
   --eli-toast-card-min-size: 7.5rem;
 

@@ -39,6 +39,11 @@
   --eli-color-border: #2e2e48;
   --eli-color-border-light: #3a3a58;
   --eli-color-divider: #2a2a42;
+  --eli-navigation-bar-bg: #22223a;
+  --eli-navigation-bar-color: #f0f0f5;
+  --eli-navigation-bar-subtitle-color: #8e8ea0;
+  --eli-navigation-bar-accent-color: #ff6b57;
+  --eli-navigation-bar-active-bg: rgba(216, 31, 6, 0.18);
 
   /* 阴影 - 深色模式 */
   --eli-shadow-sm: 0 1px 4px rgba(0, 0, 0, 0.2);

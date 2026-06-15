@@ -84,4 +84,12 @@ export const defaultConfig = {
     immediate: false,
     zIndex: 1400,
   },
+
+  navigationBar: {
+    showBack: false,
+    statusBar: true,
+    statusBarHeight: "2.75rem",
+    titleAlign: "auto",
+    tabStyle: "pill",
+  },
 };

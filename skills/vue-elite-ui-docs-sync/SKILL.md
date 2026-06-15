@@ -35,6 +35,8 @@ For a new or changed component, update all relevant items in the same turn:
 4. Source-viewer output for PhonePreview when interactive controls can generate code examples
 5. Examples, defaults, props, events, and slots to match the real implementation exactly
 
+If any relevant item cannot be updated in the same turn, do not silently skip it. Name the unfinished item, explain why it remains unfinished, and ask the user whether to continue immediately or defer it to a later phase.
+
 ## Documentation Standard
 
 - Keep examples runnable with the exported component name.
@@ -60,3 +62,13 @@ Prefer these checks when available:
 - `pnpm dev:docs` for manual preview when behavior is visual
 
 If docs build output already exists, do not treat that as proof that current edits are valid; rebuild when possible.
+
+## Completion Gate
+
+Before the final response, run a docs sync audit against the component and report the result.
+
+- Confirm whether the docs page, sidebar entry, PhonePreview registry, `phonePreviewSource.js`, examples, API table, and visual/manual verification are complete.
+- If PhonePreview exists for comparable components, a new visual component should either receive matching PhonePreview support or be listed as an explicit unfinished item for user confirmation.
+- If `查看源码` is available in the preview shell, source generation must be updated together with the preview registry; otherwise list it as unfinished.
+- Build success is not enough to claim completion when interactive preview or visual verification remains undone.
+- Final handoff must include a clear "unfinished" statement when anything remains, even if the user may choose to schedule it for the next phase.

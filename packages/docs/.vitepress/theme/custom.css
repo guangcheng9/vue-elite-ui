@@ -808,6 +808,290 @@
   justify-content: center;
 }
 
+.phone-preview__content--navigation-bar {
+  gap: 0.875rem;
+  padding: 0;
+  background: #f2f2f2;
+}
+
+.phone-preview__content--navigation-bar .phone-preview__controls {
+  margin: 0.875rem 0.875rem 0;
+  max-height: 11rem;
+}
+
+.phone-preview__content--navigation-bar .phone-preview__hint {
+  margin: 0 0.875rem 0.875rem;
+}
+
+.eli-demo-navigation-bar {
+  width: 100%;
+  background: #ffffff;
+  color: #171a1d;
+  overflow: hidden;
+}
+
+.eli-demo-navigation-bar--border {
+  border-bottom: 1px solid #efefef;
+}
+
+.eli-demo-navigation-bar__status {
+  height: 2.75rem;
+}
+
+.eli-demo-navigation-bar__main {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0 1rem;
+  box-sizing: border-box;
+}
+
+.eli-demo-navigation-bar__side {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-width: 4.5rem;
+  min-height: 2.75rem;
+}
+
+.eli-demo-navigation-bar__side:empty {
+  min-width: 0;
+}
+
+.eli-demo-navigation-bar__side--right {
+  justify-content: flex-end;
+  margin-left: auto;
+}
+
+.eli-demo-navigation-bar__title-wrap {
+  min-width: 0;
+}
+
+.eli-demo-navigation-bar--center .eli-demo-navigation-bar__title-wrap {
+  position: absolute;
+  left: 50%;
+  max-width: calc(100% - 9rem);
+  text-align: center;
+  transform: translateX(-50%);
+}
+
+.eli-demo-navigation-bar--left .eli-demo-navigation-bar__title-wrap {
+  flex: 1;
+  margin-right: 0.75rem;
+  text-align: left;
+}
+
+.eli-demo-navigation-bar--left .eli-demo-navigation-bar__side:empty + .eli-demo-navigation-bar__title-wrap {
+  padding-left: 0.75rem;
+}
+
+.eli-demo-navigation-bar__title-line {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 100%;
+  gap: 0.25rem;
+}
+
+.eli-demo-navigation-bar__title {
+  overflow: hidden;
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.5rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.eli-demo-navigation-bar__subtitle {
+  overflow: hidden;
+  margin-top: 0.125rem;
+  color: #999999;
+  font-size: 0.625rem;
+  font-weight: 400;
+  line-height: 1rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.eli-demo-navigation-bar__back,
+.eli-demo-navigation-bar__action,
+.eli-demo-navigation-bar__title-arrow,
+.eli-demo-navigation-bar__tab {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+}
+
+.eli-demo-navigation-bar__back,
+.eli-demo-navigation-bar__action {
+  width: 2rem;
+  height: 2rem;
+  flex: none;
+}
+
+.eli-demo-navigation-bar__back span {
+  width: 0.75rem;
+  height: 0.75rem;
+  border-bottom: 0.125rem solid currentColor;
+  border-left: 0.125rem solid currentColor;
+  transform: rotate(45deg);
+}
+
+.eli-demo-navigation-bar__action--text {
+  width: auto;
+  min-width: 2rem;
+  color: #d81f06;
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: 1.375rem;
+  white-space: nowrap;
+}
+
+.eli-demo-navigation-bar__star {
+  display: block;
+  width: 1.375rem;
+  height: 1.375rem;
+  background: currentColor;
+  clip-path: polygon(
+    50% 3%,
+    61% 35%,
+    95% 35%,
+    67% 55%,
+    78% 90%,
+    50% 68%,
+    22% 90%,
+    33% 55%,
+    5% 35%,
+    39% 35%
+  );
+}
+
+.eli-demo-navigation-bar__star::after {
+  display: block;
+  width: 0.875rem;
+  height: 0.875rem;
+  margin: 0.21875rem;
+  background: #ffffff;
+  clip-path: inherit;
+  content: "";
+}
+
+.eli-demo-navigation-bar__title-arrow {
+  width: 0.875rem;
+  height: 0.875rem;
+}
+
+.eli-demo-navigation-bar__title-arrow span {
+  width: 0;
+  height: 0;
+  border-top: 0.25rem solid currentColor;
+  border-right: 0.25rem solid transparent;
+  border-left: 0.25rem solid transparent;
+}
+
+.eli-demo-navigation-bar__tabs {
+  display: flex;
+  align-items: center;
+  gap: 1.125rem;
+  min-height: 2.875rem;
+  padding: 0 1rem;
+  overflow-x: auto;
+  overflow-y: hidden;
+  box-sizing: border-box;
+  scrollbar-width: none;
+}
+
+.eli-demo-navigation-bar__tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.eli-demo-navigation-bar__tab {
+  position: relative;
+  flex: 0 0 auto;
+  min-width: 2.5rem;
+  min-height: 1.75rem;
+  color: #171a1d;
+}
+
+.eli-demo-navigation-bar__tab span {
+  position: relative;
+  z-index: 1;
+  display: block;
+  padding: 0 0.375rem;
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: 1.375rem;
+  white-space: nowrap;
+}
+
+.eli-demo-navigation-bar--tabs-pill .eli-demo-navigation-bar__tab.is-active {
+  color: #d81f06;
+}
+
+.eli-demo-navigation-bar--tabs-pill .eli-demo-navigation-bar__tab.is-active::before {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 2.875rem;
+  height: 1.5rem;
+  border-radius: 999rem;
+  background: #fff0f0;
+  transform: translate(-50%, -50%);
+  content: "";
+}
+
+.eli-demo-navigation-bar--tabs-underline .eli-demo-navigation-bar__tab.is-active {
+  color: #d81f06;
+  font-weight: 500;
+}
+
+.eli-demo-navigation-bar--tabs-underline .eli-demo-navigation-bar__tab.is-active::after {
+  position: absolute;
+  bottom: -0.25rem;
+  left: 50%;
+  width: 1rem;
+  height: 0.125rem;
+  border-radius: 999rem;
+  background: #d81f06;
+  transform: translateX(-50%);
+  content: "";
+}
+
+/*
+ * Chromeless previews (navigation-bar) own the top app bar, so the shell status
+ * bar must read as part of that white bar instead of floating on the gray screen.
+ */
+.phone-preview__screen--chromeless {
+  background: #ffffff;
+}
+
+.phone-preview__screen--chromeless .phone-preview__status {
+  padding-top: 1.625rem;
+  background: #ffffff;
+}
+
+.phone-preview__screen--chromeless .phone-preview__content--navigation-bar {
+  padding-top: 0;
+}
+
+/* Status bar off: content sits directly under the notch, so reserve notch height. */
+.phone-preview__screen--chromeless
+  .phone-preview__notch
+  + .phone-preview__content--navigation-bar {
+  padding-top: 1.625rem;
+}
+
 .eli-demo-popup__overlay {
   position: absolute;
   inset: 0;

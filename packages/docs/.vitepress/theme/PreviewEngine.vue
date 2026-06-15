@@ -31,12 +31,12 @@
       <div class="phone-preview__side phone-preview__side--right" />
       <div :class="screenClass">
         <div class="phone-preview__notch"><span /></div>
-        <div class="phone-preview__status">
+        <div v-if="showStatus" class="phone-preview__status">
           <span>9:41</span>
           <span class="phone-preview__status-icons"><i /><i /><b /></span>
         </div>
 
-        <div class="phone-preview__appbar">
+        <div v-if="showAppbar" class="phone-preview__appbar">
           <span class="phone-preview__back">‹</span>
           <span>{{ sceneTitle }}</span>
           <span class="phone-preview__more">•••</span>
@@ -198,16 +198,31 @@ const deviceClass = computed(() =>
     ? "phone-preview__device rmb-preview__device"
     : "phone-preview__device",
 );
-const screenClass = computed(() =>
-  descriptor.value.theme === "rongmeibao"
-    ? "phone-preview__screen rmb-preview__screen"
-    : "phone-preview__screen",
-);
+const screenClass = computed(() => {
+  if (descriptor.value.theme === "rongmeibao") {
+    return "phone-preview__screen rmb-preview__screen";
+  }
+  return [
+    "phone-preview__screen",
+    descriptor.value.chromeless ? "phone-preview__screen--chromeless" : "",
+  ]
+    .filter(Boolean)
+    .join(" ");
+});
 const contentClass = computed(() =>
   descriptor.value.theme === "rongmeibao"
     ? "rmb-preview__body"
     : `phone-preview__content phone-preview__content--${props.previewId}`,
 );
+
+// Chromeless previews render their own top app bar (e.g. navigation-bar), so the
+// generic shell app bar is hidden and the shell status bar is driven by the
+// preview's own status-bar state to avoid stacking two bars.
+const showAppbar = computed(() => !descriptor.value.chromeless);
+const showStatus = computed(() => {
+  if (!descriptor.value.chromeless) return true;
+  return state.statusBar !== false;
+});
 
 function replaceState(nextId) {
   cleanupPreviewState(currentPreviewId.value, state);

@@ -48,6 +48,16 @@ Before handoff, run the narrowest relevant checks available, usually one or more
 
 If a command fails because the repository lacks setup, report the failure cause and continue with the next-best validation path.
 
+## Completion Gate
+
+Before the final response, audit every required item from this skill and any paired skill used in the turn, especially `vue-elite-ui-docs-sync`.
+
+- Do not claim the component task is complete merely because implementation builds.
+- Explicitly separate completed items, incomplete items, and verification results.
+- If any required item is incomplete, ask the user whether to continue now or move it to a later phase.
+- Incomplete items may be deferred to a later phase only after they are named clearly for the user.
+- Never omit known incomplete docs, preview, source-viewer, demo, export, config, theme, or verification work from the handoff.
+
 ## Handoff
 
 Summarize:
@@ -55,4 +65,4 @@ Summarize:
 - What changed in component code
 - What shared entry/config/theme files changed
 - What verification ran
-- What must still be handled by docs sync
+- What must still be handled by docs sync or a later phase

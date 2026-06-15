@@ -29,6 +29,29 @@
       </div>
     </section>
     <section class="demo-section">
+      <h2>Navigation Bar</h2>
+      <div class="demo-phone">
+        <eli-navigation-bar
+          title="标题"
+          subtitle="说明文字"
+          title-align="left"
+          :actions="['star-1', 'star-2', 'star-3']"
+        />
+        <eli-navigation-bar
+          title="标题"
+          title-arrow
+          show-back
+          :actions="[{ type: 'text', text: '编辑', key: 'edit' }]"
+        />
+        <eli-navigation-bar
+          title="标题"
+          show-back
+          :tabs="['已选', '未选', '未选', '未选', '未选', '未选']"
+          active-tab="已选"
+        />
+      </div>
+    </section>
+    <section class="demo-section">
       <h2>荣煤宝组件 / RMB Button</h2>
       <div class="demo-column">
         <eli-rmb-button type="primary">强按钮</eli-rmb-button>
@@ -93,5 +116,15 @@ body {
   display: grid;
   gap: 0.75rem;
   max-width: 20rem;
+}
+
+.demo-phone {
+  display: grid;
+  gap: 1rem;
+  width: min(25rem, 100%);
+  overflow: hidden;
+  border: 1px solid #e6e8ef;
+  border-radius: 0.5rem;
+  background: #f2f2f2;
 }
 </style>

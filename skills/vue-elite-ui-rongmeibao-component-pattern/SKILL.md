@@ -108,6 +108,14 @@ Prefer these checks when available:
 
 Do not claim the RongMeiBao component is complete unless both the wrapper and the docs reflect the same public API.
 
+### 6. Confirm unfinished work
+
+Before handoff, audit every required base component, wrapper, docs, preview, source-viewer, demo, and verification item.
+
+- If any required item is unfinished, name it explicitly and ask the user whether to continue now or defer it to a later phase.
+- Deferring work is allowed only after the unfinished item is visible to the user.
+- Do not treat build success as completion when docs, interactive preview, or visual verification is still missing.
+
 ## Output Checklist
 
 Before finishing, confirm all of these are true:
@@ -118,6 +126,7 @@ Before finishing, confirm all of these are true:
 - Users can still override parameters and styles intentionally.
 - Docs explain the business component directly.
 - Preview examples use the wrapper API.
+- Any unfinished required item has been confirmed with the user for immediate continuation or later-phase work.
 
 ## Reference
 

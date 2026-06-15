@@ -510,6 +510,144 @@ function buildBacktopPreview(state) {
   ];
 }
 
+function createNavigationAction(action, index, state) {
+  const isText = action === "edit";
+  return h(
+    "button",
+    {
+      type: "button",
+      class: [
+        "eli-demo-navigation-bar__action",
+        { "eli-demo-navigation-bar__action--text": isText },
+      ],
+      onClick: () => {
+        state.hint = isText ? "action-click：编辑" : `action-click：图标 ${index + 1}`;
+      },
+    },
+    isText
+      ? "编辑"
+      : h("span", { class: "eli-demo-navigation-bar__star" }),
+  );
+}
+
+function buildNavigationBarPreview(state) {
+  const resolvedTitleAlign = state.titleAlign === "auto"
+    ? state.showBack ? "center" : "left"
+    : state.titleAlign;
+  const tabs = state.tabs
+    ? [
+        { label: "已选", value: "selected" },
+        { label: "未选", value: "todo-1" },
+        { label: "未选", value: "todo-2" },
+        { label: "未选", value: "todo-3" },
+        { label: "未选", value: "todo-4" },
+        { label: "未选", value: "todo-5" },
+        { label: "未选", value: "todo-6" },
+        { label: "未选", value: "todo-7" },
+      ]
+    : [];
+
+  const actions = state.actionMode === "none"
+    ? []
+    : state.actionMode === "text"
+      ? ["edit"]
+      : ["star-1", "star-2", "star-3"];
+
+  return [
+    h(
+      "div",
+      {
+        class: [
+          "eli-demo-navigation-bar",
+          `eli-demo-navigation-bar--${resolvedTitleAlign}`,
+          `eli-demo-navigation-bar--tabs-${state.tabStyle}`,
+          {
+            "eli-demo-navigation-bar--border": state.border,
+            "eli-demo-navigation-bar--with-tabs": state.tabs,
+          },
+        ],
+      },
+      [
+        h("div", { class: "eli-demo-navigation-bar__main" }, [
+          h("div", { class: "eli-demo-navigation-bar__side" }, [
+            state.showBack
+              ? h(
+                  "button",
+                  {
+                    type: "button",
+                    class: "eli-demo-navigation-bar__back",
+                    onClick: () => {
+                      state.hint = "back：返回按钮已点击";
+                    },
+                  },
+                  h("span"),
+                )
+              : null,
+          ]),
+          h("div", { class: "eli-demo-navigation-bar__title-wrap" }, [
+            h("div", { class: "eli-demo-navigation-bar__title-line" }, [
+              h("span", { class: "eli-demo-navigation-bar__title" }, state.title),
+              state.titleArrow
+                ? h(
+                    "button",
+                    {
+                      type: "button",
+                      class: "eli-demo-navigation-bar__title-arrow",
+                      onClick: () => {
+                        state.hint = "title-click：标题菜单已点击";
+                      },
+                    },
+                    h("span"),
+                  )
+                : null,
+            ]),
+            state.subtitle
+              ? h("div", { class: "eli-demo-navigation-bar__subtitle" }, "说明文字")
+              : null,
+          ]),
+          h(
+            "div",
+            { class: "eli-demo-navigation-bar__side eli-demo-navigation-bar__side--right" },
+            actions.map((action, index) => createNavigationAction(action, index, state)),
+          ),
+        ]),
+        tabs.length
+          ? h(
+              "div",
+              { class: "eli-demo-navigation-bar__tabs" },
+              tabs.map((tab) =>
+                h(
+                  "button",
+                  {
+                    type: "button",
+                    class: [
+                      "eli-demo-navigation-bar__tab",
+                      { "is-active": state.activeTab === tab.value },
+                    ],
+                    onClick: (e) => {
+                      state.activeTab = tab.value;
+                      state.hint = `tab-click：${tab.label}`;
+                      // 滚动让选中的 tab 居中
+                      const button = e.currentTarget;
+                      const container = button.parentElement;
+                      const buttonLeft = button.offsetLeft;
+                      const buttonWidth = button.offsetWidth;
+                      const containerWidth = container.offsetWidth;
+                      const scrollLeft = buttonLeft - (containerWidth / 2) + (buttonWidth / 2);
+                      container.scrollTo({ left: scrollLeft, behavior: "smooth" });
+                    },
+                  },
+                  h("span", tab.label),
+                ),
+              ),
+            )
+          : null,
+      ],
+    ),
+    h("p", { class: "phone-preview__hint" }, state.hint),
+  ];
+}
+
 export const defaultPreviewRegistry = {
   button: {
     title: "Button 按钮",
@@ -783,5 +921,49 @@ export const defaultPreviewRegistry = {
       stopFrame("backtopFrame", state);
       state.stageEl = null;
     },
+  },
+  "navigation-bar": {
+    title: "Navigation Bar 顶部导航栏",
+    theme: "default",
+    chromeless: true,
+    controls: [
+      { kind: "group", key: "titleAlign", label: "title-align", items: ["auto", "left", "center"] },
+      { kind: "group", key: "actionMode", label: "actions", items: ["icon", "text", "none"] },
+      { kind: "group", key: "tabStyle", label: "tab-style", items: ["pill", "underline"] },
+      { kind: "toggle", key: "showBack", label: "show-back" },
+      { kind: "toggle", key: "subtitle", label: "subtitle" },
+      { kind: "toggle", key: "titleArrow", label: "title-arrow" },
+      { kind: "toggle", key: "tabs", label: "tabs" },
+      { kind: "toggle", key: "statusBar", label: "status-bar" },
+      { kind: "toggle", key: "border", label: "border" },
+    ],
+    createState: () => ({
+      title: "标题",
+      titleAlign: "auto",
+      actionMode: "icon",
+      tabStyle: "pill",
+      showBack: false,
+      subtitle: true,
+      titleArrow: false,
+      tabs: false,
+      statusBar: true,
+      border: false,
+      activeTab: "selected",
+      hint: "状态栏高度由宿主系统状态栏占位填充",
+    }),
+    render: buildNavigationBarPreview,
+    toSourceState: (state) => ({
+      title: state.title,
+      titleAlign: state.titleAlign,
+      actionMode: state.actionMode,
+      tabStyle: state.tabStyle,
+      showBack: state.showBack,
+      subtitle: state.subtitle,
+      titleArrow: state.titleArrow,
+      tabs: state.tabs,
+      statusBar: state.statusBar,
+      border: state.border,
+      activeTab: state.activeTab,
+    }),
   },
 };
