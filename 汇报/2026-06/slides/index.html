@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>vue-elite-ui PPT 完整预览</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+      color: #e0e0e0;
+      padding: 20px;
+    }
+    .container { max-width: 1400px; margin: 0 auto; }
+    h1 {
+      text-align: center;
+      color: #00d9ff;
+      margin-bottom: 10px;
+      font-size: 2.5em;
+      text-shadow: 0 0 20px rgba(0, 217, 255, 0.5);
+    }
+    .subtitle {
+      text-align: center;
+      color: #aaa;
+      margin-bottom: 40px;
+      font-size: 1.1em;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(450px, 1fr));
+      gap: 30px;
+      margin-bottom: 40px;
+    }
+    .slide-card {
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid rgba(0, 217, 255, 0.2);
+      transition: transform 0.3s, box-shadow 0.3s;
+      cursor: pointer;
+    }
+    .slide-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 30px rgba(0, 217, 255, 0.3);
+      border-color: rgba(0, 217, 255, 0.5);
+    }
+    .slide-header {
+      padding: 15px 20px;
+      background: rgba(0, 217, 255, 0.1);
+      border-bottom: 1px solid rgba(0, 217, 255, 0.2);
+    }
+    .slide-number {
+      display: inline-block;
+      background: linear-gradient(135deg, #00d9ff, #ff00ff);
+      color: #fff;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 0.9em;
+      font-weight: bold;
+      margin-right: 10px;
+    }
+    .slide-title {
+      display: inline;
+      color: #fff;
+      font-size: 1.1em;
+    }
+    .slide-image {
+      width: 100%;
+      display: block;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      background: #0a0a0a;
+    }
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.95);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .lightbox.active { display: flex; }
+    .lightbox-content {
+      max-width: 90vw;
+      max-height: 90vh;
+      position: relative;
+    }
+    .lightbox-image {
+      max-width: 100%;
+      max-height: 90vh;
+      border-radius: 8px;
+      box-shadow: 0 20px 60px rgba(0, 217, 255, 0.3);
+    }
+    .lightbox-nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(0, 217, 255, 0.2);
+      border: 1px solid rgba(0, 217, 255, 0.5);
+      color: #fff;
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      font-size: 24px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s;
+    }
+    .lightbox-nav:hover {
+      background: rgba(0, 217, 255, 0.4);
+      transform: translateY(-50%) scale(1.1);
+    }
+    .lightbox-prev { left: -70px; }
+    .lightbox-next { right: -70px; }
+    .lightbox-close {
+      position: absolute;
+      top: -50px;
+      right: 0;
+      background: rgba(255, 0, 100, 0.3);
+      border: 1px solid rgba(255, 0, 100, 0.5);
+      color: #fff;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      font-size: 24px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .lightbox-info {
+      position: absolute;
+      bottom: -50px;
+      left: 0;
+      color: #00d9ff;
+      font-size: 1.2em;
+    }
+    @media (max-width: 768px) {
+      .grid { grid-template-columns: 1fr; }
+      h1 { font-size: 1.8em; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>vue-elite-ui PPT 完整预览</h1>
+    <p class="subtitle">深空蓝紫·玻璃拟态风格 | 共 19 页 | 点击图片放大查看</p>
+
+    <div class="grid" id="slideGrid"></div>
+  </div>
+
+  <div class="lightbox" id="lightbox">
+    <div class="lightbox-content">
+      <button class="lightbox-close" onclick="closeLightbox()">×</button>
+      <button class="lightbox-nav lightbox-prev" onclick="navigate(-1)">‹</button>
+      <img class="lightbox-image" id="lightboxImage" alt="">
+      <button class="lightbox-nav lightbox-next" onclick="navigate(1)">›</button>
+      <div class="lightbox-info" id="lightboxInfo"></div>
+    </div>
+  </div>
+
+  <script>
+    const slides = [
+      { id: 'P1', title: '封面' },
+      { id: 'P2', title: '目录' },
+      { id: 'P3', title: '项目定位' },
+      { id: 'P4', title: '已建成核心能力·总览' },
+      { id: 'P5', title: '亮点一：体系化建设（页1/2）' },
+      { id: 'P6', title: '亮点一：体系化建设（页2/2）' },
+      { id: 'P7', title: '亮点二：主题系统（页1/2）' },
+      { id: 'P8', title: '亮点二：主题系统（页2/2）' },
+      { id: 'P9', title: '亮点三：rem 规范' },
+      { id: 'P10', title: '亮点四：全局配置' },
+      { id: 'P11', title: '亮点五：荣煤宝分层封装（页1/2）' },
+      { id: 'P12', title: '亮点五：荣煤宝分层封装（页2/2）' },
+      { id: 'P13', title: '亮点六：文档站展示能力（页1/2）' },
+      { id: 'P14', title: '亮点六：文档站展示能力（页2/2）' },
+      { id: 'P15', title: '亮点七：Skills 流程资产（页1/2）' },
+      { id: 'P16', title: '亮点七：Skills 流程资产（页2/2）' },
+      { id: 'P17', title: '阶段判断' },
+      { id: 'P18', title: '后续方向' },
+      { id: 'P19', title: '核心价值收束' }
+    ];
+
+    let currentIndex = 0;
+
+    // 渲染网格
+    const grid = document.getElementById('slideGrid');
+    slides.forEach((slide, index) => {
+      const card = document.createElement('div');
+      card.className = 'slide-card';
+      card.onclick = () => openLightbox(index);
+      card.innerHTML = `
+        <div class="slide-header">
+          <span class="slide-number">${slide.id}</span>
+          <span class="slide-title">${slide.title}</span>
+        </div>
+        <img class="slide-image" src="${slide.id}.png" alt="${slide.title}">
+      `;
+      grid.appendChild(card);
+    });
+
+    function openLightbox(index) {
+      currentIndex = index;
+      updateLightbox();
+      document.getElementById('lightbox').classList.add('active');
+    }
+
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.remove('active');
+    }
+
+    function navigate(direction) {
+      currentIndex = (currentIndex + direction + slides.length) % slides.length;
+      updateLightbox();
+    }
+
+    function updateLightbox() {
+      const slide = slides[currentIndex];
+      document.getElementById('lightboxImage').src = `${slide.id}.png`;
+      document.getElementById('lightboxInfo').textContent = `${slide.id} - ${slide.title}`;
+    }
+
+    // 键盘导航
+    document.addEventListener('keydown', (e) => {
+      if (!document.getElementById('lightbox').classList.contains('active')) return;
+      if (e.key === 'Escape') closeLightbox();
+      if (e.key === 'ArrowLeft') navigate(-1);
+      if (e.key === 'ArrowRight') navigate(1);
+    });
+  </script>
+</body>
+</html>

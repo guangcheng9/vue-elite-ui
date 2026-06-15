@@ -1,0 +1,7 @@
+{
+  "base_url": "http://api.luka77.cc/v1",
+  "api_key": "sk-d6807d762dc5b8394bc6356413193e5dfb3e4e876f9a14f3a8f8740a6a7d21ef",
+  "model": "gpt-image-2",
+  "size": "1536x864",
+  "note": "size 用于 16:9 比例。如果该端点只支持 1792x1024 / 1024x1024 等固定档位，把上面 size 改成端点支持的最接近 16:9 的档位即可（脚本会自适应）。"
+}
