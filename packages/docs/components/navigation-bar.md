@@ -11,8 +11,10 @@
 ## 基础用法
 
 默认保留状态栏高度；组件自身只占位，不渲染时间、电量等系统信息，这段高度交由宿主页面的系统状态栏填充（预览中由手机外壳的状态栏代为呈现）。
-顶部导航容器按设计稿标注为 `750 x 176rpx`，组件默认折算为 `100%` 宽度和 `5.5rem` 总高度；标题为 `32rpx / 48rpx`，说明文字为 `20rpx / 32rpx`，强调色使用 `#D81F06`。
-`title-align` 默认为 `auto`：无返回按钮时标题靠左，有返回按钮时标题居中。
+
+顶部导航容器按设计稿标注为 `750 x 176rpx`，组件默认折算为 `100%` 宽度和 `5.5rem` 总高度（转换基准：32rpx = 1rem）。标题固定为 `1rem`（32rpx），说明文字为 `0.625rem`（20rpx），强调色使用 `#D81F06`。
+
+`title-align` 默认为 `auto`：无返回按钮时标题靠左并留出 `0.75rem`（24rpx）左边距，有返回按钮时标题居中。
 
 ```vue
 <template>
@@ -100,7 +102,7 @@ function handleAction(action) {
 
 ## 标签导航
 
-`tabs` 支持字符串数组，也支持 `{ label, value, disabled }` 对象数组。
+`tabs` 支持字符串数组，也支持 `{ label, value, disabled }` 对象数组。标签栏支持横向滚动，当标签数量超出容器宽度时自动显示滚动条（隐藏样式）；点击标签时会自动滚动让其居中显示。
 
 ```vue
 <template>
@@ -123,6 +125,8 @@ const tabs = [
   { label: "未选", value: "todo-3" },
   { label: "未选", value: "todo-4" },
   { label: "未选", value: "todo-5" },
+  { label: "未选", value: "todo-6" },
+  { label: "未选", value: "todo-7" },
 ];
 </script>
 ```
@@ -143,7 +147,7 @@ const tabs = [
 
 ## 标签尾部追加内容
 
-当标签数量超过一屏时，可通过 `tabs-extra` 插槽在标签栏尾部固定一个展开/滚动按钮。
+标签栏默认支持横向滚动。如需在标签栏尾部固定追加内容（如展开按钮），可使用 `tabs-extra` 插槽。
 
 ```vue
 <template>
@@ -153,7 +157,9 @@ const tabs = [
     v-model:active-tab="activeTab"
   >
     <template #tabs-extra>
-      <button type="button" class="nav-tabs-more" aria-label="更多标签" @click="expand" />
+      <button type="button" class="nav-tabs-more" aria-label="更多标签" @click="expand">
+        展开
+      </button>
     </template>
   </eli-navigation-bar>
 </template>
@@ -175,6 +181,15 @@ function expand() {
   console.log("展开更多标签");
 }
 </script>
+
+<style scoped>
+.nav-tabs-more {
+  flex: none;
+  padding: 0 0.75rem;
+  background: var(--eli-navigation-bar-bg);
+  color: var(--eli-navigation-bar-accent-color);
+}
+</style>
 ```
 
 ## API
