@@ -45,6 +45,7 @@ export default defineConfig({
           text: '基础组件',
           items: [
             { text: 'Button 按钮', link: '/components/button' },
+            { text: 'Radio 单选框', link: '/components/radio' },
             { text: 'Tag 标签', link: '/components/tag' },
             { text: 'Navigation Bar 顶部导航栏', link: '/components/navigation-bar' },
           ],

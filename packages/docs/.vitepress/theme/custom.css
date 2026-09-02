@@ -1663,3 +1663,88 @@
     aspect-ratio: 375 / 812;
   }
 }
+
+/* ========== Radio 预览 ========== */
+.eli-demo-radio-group {
+  display: flex;
+}
+
+.eli-demo-radio-group--vertical {
+  flex-direction: column;
+  gap: 0.625rem;
+}
+
+.eli-demo-radio-group--horizontal {
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.eli-demo-radio {
+  display: inline-flex;
+  align-items: center;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.eli-demo-radio.is-disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.eli-demo-radio.is-label-left {
+  flex-direction: row-reverse;
+}
+
+.eli-demo-radio__input {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  box-sizing: border-box;
+  color: #fff;
+  transition: all 150ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.eli-demo-radio__input--round {
+  border: 1px solid #e8e8ed;
+  border-radius: 50%;
+  background: transparent;
+}
+
+.eli-demo-radio__input--square {
+  border: 1px solid #e8e8ed;
+  border-radius: 0.25rem;
+  background: transparent;
+}
+
+.eli-demo-radio__dot {
+  width: 50%;
+  height: 50%;
+  border-radius: 50%;
+  background: #fff;
+}
+
+.eli-demo-radio__check {
+  width: 70%;
+  height: 70%;
+}
+
+.eli-demo-radio__label {
+  margin-left: 0.5rem;
+  font-size: 0.875rem;
+  color: #4a4a68;
+  line-height: 1.5;
+}
+
+.eli-demo-radio.is-label-left .eli-demo-radio__label {
+  margin-left: 0;
+  margin-right: 0.5rem;
+}
+
+.eli-demo-radio-group.is-custom-style {
+  background: rgba(67, 97, 238, 0.06);
+  padding: 0.75rem;
+  border-radius: 0.5rem;
+}

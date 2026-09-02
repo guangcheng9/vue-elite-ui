@@ -689,6 +689,52 @@ function buildRongmeibaoBacktopSource(state) {
 </template>`);
 }
 
+function buildRadioSource(state) {
+  const options = [
+    { name: "a", label: "选项一" },
+    { name: "b", label: "选项二" },
+    { name: "c", label: "选项三" },
+    { name: "d", label: "选项四" },
+  ];
+
+  const groupAttrs = buildAttrs([
+    `v-model="checked"`,
+    state.direction !== "vertical" ? `direction="${state.direction}"` : "",
+    state.disabled ? "disabled" : "",
+    state.customStyle
+      ? `:custom-style="${formatObjectLiteral({
+          background: `'rgba(67, 97, 238, 0.06)'`,
+          padding: `'0.75rem'`,
+          borderRadius: `'0.5rem'`,
+        })}"`
+      : "",
+  ]);
+
+  const radioLines = options.map((option) => {
+    const radioAttrs = buildAttrs([
+      `name="${option.name}"`,
+      state.shape !== "round" ? `shape="${state.shape}"` : "",
+      state.labelLeft ? `label-position="left"` : "",
+      state.checkedColor ? `checked-color="#7c3aed"` : "",
+    ]);
+    const attrStr = radioAttrs ? `\n${indent(radioAttrs, 2)}` : "";
+    return `  <eli-radio${attrStr}
+  >${option.label}</eli-radio>`;
+  });
+
+  const template = `<eli-radio-group
+${indent(groupAttrs, 2)}
+>
+${radioLines.join("\n")}
+</eli-radio-group>`;
+
+  return wrapSfc(template, [
+    "import { ref } from 'vue';",
+    "",
+    "const checked = ref('a');",
+  ]);
+}
+
 const sourceBuilders = {
   button: buildButtonSource,
   tag: buildTagSource,
@@ -699,6 +745,7 @@ const sourceBuilders = {
   "navigation-bar": buildNavigationBarSource,
   "rongmeibao-button": buildRongmeibaoButtonSource,
   "rongmeibao-backtop": buildRongmeibaoBacktopSource,
+  radio: buildRadioSource,
 };
 
 export function buildPhonePreviewSource(type, state) {

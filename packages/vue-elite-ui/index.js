@@ -19,6 +19,8 @@ import EliLoading from './components/eli-loading/eli-loading.vue'
 import EliPopup from './components/eli-popup/eli-popup.vue'
 import EliBacktop from './components/eli-backtop/eli-backtop.vue'
 import EliNavigationBar from './components/eli-navigation-bar/eli-navigation-bar.vue'
+import EliRadio from './components/eli-radio/eli-radio.vue'
+import EliRadioGroup from './components/eli-radio-group/eli-radio-group.vue'
 
 // 组件列表
 const components = [
@@ -31,6 +33,8 @@ const components = [
   EliPopup,
   EliBacktop,
   EliNavigationBar,
+  EliRadio,
+  EliRadioGroup,
 ]
 
 /**
@@ -73,6 +77,8 @@ export {
   EliPopup,
   EliBacktop,
   EliNavigationBar,
+  EliRadio,
+  EliRadioGroup,
 }
 
 // 导出工具和 composables

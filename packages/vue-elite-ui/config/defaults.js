@@ -92,4 +92,17 @@ export const defaultConfig = {
     titleAlign: "auto",
     tabStyle: "pill",
   },
+
+  radio: {
+    shape: "round",
+    disabled: false,
+    labelDisabled: false,
+    labelPosition: "right",
+    iconSize: "1.125rem",
+  },
+
+  radioGroup: {
+    direction: "vertical",
+    disabled: false,
+  },
 };

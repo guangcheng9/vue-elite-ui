@@ -100,6 +100,13 @@
   --eli-toast-icon-size: 2.5rem;
   --eli-toast-card-min-size: 7.5rem;
 
+  --eli-radio-size: 1.125rem;
+  --eli-radio-border-color: #e8e8ed;
+  --eli-radio-checked-color: #4361ee;
+  --eli-radio-label-gap: 0.5rem;
+  --eli-radio-group-gap-vertical: 0.625rem;
+  --eli-radio-group-gap-horizontal: 1rem;
+
   --eli-font-weight-normal: 400;
   --eli-font-weight-medium: 500;
   --eli-font-weight-bold: 600;

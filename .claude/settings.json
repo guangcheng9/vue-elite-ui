@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(pnpm build:lib)",
+      "Bash(pnpm build:docs)"
+    ]
+  }
+}
