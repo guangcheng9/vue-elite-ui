@@ -114,6 +114,14 @@
   --eli-checkbox-group-gap-vertical: 0.625rem;
   --eli-checkbox-group-gap-horizontal: 1rem;
 
+  --eli-switch-width: 3rem;
+  --eli-switch-height: 1.75rem;
+  --eli-switch-node-size: 1.375rem;
+  --eli-switch-node-offset: 1.25rem;
+  --eli-switch-active-color: #4361ee;
+  --eli-switch-inactive-color: #e8e8ed;
+  --eli-switch-node-bg: #ffffff;
+
   --eli-font-weight-normal: 400;
   --eli-font-weight-medium: 500;
   --eli-font-weight-bold: 600;

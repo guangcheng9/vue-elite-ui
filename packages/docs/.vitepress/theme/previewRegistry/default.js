@@ -863,6 +863,83 @@ function buildCheckboxPreview(state) {
   ];
 }
 
+function buildSwitchPreview(state) {
+  const sizeMap = {
+    small: { width: "2.25rem", height: "1.25rem", node: "0.875rem", offset: "1rem" },
+    medium: { width: "3rem", height: "1.75rem", node: "1.375rem", offset: "1.25rem" },
+    large: { width: "3.75rem", height: "2.125rem", node: "1.75rem", offset: "1.625rem" },
+  };
+  const size = sizeMap[state.size];
+
+  const trackStyle = {
+    width: size.width,
+    height: size.height,
+    borderRadius: "999rem",
+    backgroundColor: state.checked
+      ? state.activeColor ? "#2ec4b6" : "#4361ee"
+      : state.inactiveColor ? "#e63946" : "#e8e8ed",
+  };
+
+  const nodeStyle = {
+    width: size.node,
+    height: size.node,
+    left: `calc((${size.height} - ${size.node}) / 2)`,
+    transform: state.checked ? `translateX(${size.offset})` : "translateX(0)",
+  };
+
+  const rootStyle = state.customStyle
+    ? {
+        background: "rgba(67, 97, 238, 0.06)",
+        padding: "0.75rem",
+        borderRadius: "0.5rem",
+        "--eli-switch-node-bg": "#ffffff",
+        boxShadow: "0 0.25rem 0.75rem rgba(67, 97, 238, 0.18)",
+      }
+    : {};
+
+  return [
+    h(
+      "div",
+      {
+        class: [
+          "eli-demo-switch",
+          `eli-demo-switch--${state.size}`,
+          {
+            "is-checked": state.checked,
+            "is-disabled": state.disabled,
+            "is-loading": state.loading,
+            "is-custom-style": state.customStyle,
+          },
+        ],
+        style: rootStyle,
+        onClick: () => {
+          if (state.disabled || state.loading) return;
+          state.checked = !state.checked;
+          state.hint = `change：当前 ${state.checked ? "打开" : "关闭"}`;
+        },
+      },
+      [
+        h("div", { class: "eli-demo-switch__track", style: trackStyle }, [
+          h("div", { class: "eli-demo-switch__node", style: nodeStyle }, [
+            state.loading
+              ? h("span", { class: "eli-demo-switch__loading" })
+              : null,
+          ]),
+        ]),
+      ],
+    ),
+    h(
+      "p",
+      { class: "phone-preview__hint" },
+      state.disabled
+        ? "disabled：开关禁用，不可切换"
+        : state.loading
+          ? "loading：加载中，不可切换"
+          : state.hint,
+    ),
+  ];
+}
+
 export const defaultPreviewRegistry = {
   button: {
     title: "Button 按钮",
@@ -1240,6 +1317,38 @@ export const defaultPreviewRegistry = {
       checkedColor: state.checkedColor,
       customStyle: state.customStyle,
       selectedNames: [...state.selectedNames],
+    }),
+  },
+  switch: {
+    title: "Switch 开关选择器",
+    theme: "default",
+    controls: [
+      { kind: "group", key: "size", label: "size", items: ["small", "medium", "large"] },
+      { kind: "toggle", key: "disabled", label: "disabled" },
+      { kind: "toggle", key: "loading", label: "loading" },
+      { kind: "toggle", key: "activeColor", label: "active-color" },
+      { kind: "toggle", key: "inactiveColor", label: "inactive-color" },
+      { kind: "toggle", key: "customStyle", label: "custom-style" },
+    ],
+    createState: () => ({
+      size: "medium",
+      disabled: false,
+      loading: false,
+      activeColor: false,
+      inactiveColor: false,
+      customStyle: false,
+      checked: true,
+      hint: "change：当前 打开",
+    }),
+    render: buildSwitchPreview,
+    toSourceState: (state) => ({
+      size: state.size,
+      disabled: state.disabled,
+      loading: state.loading,
+      activeColor: state.activeColor,
+      inactiveColor: state.inactiveColor,
+      customStyle: state.customStyle,
+      checked: state.checked,
     }),
   },
 };

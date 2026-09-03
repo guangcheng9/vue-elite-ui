@@ -23,6 +23,7 @@ import EliRadio from './components/eli-radio/eli-radio.vue'
 import EliRadioGroup from './components/eli-radio-group/eli-radio-group.vue'
 import EliCheckbox from './components/eli-checkbox/eli-checkbox.vue'
 import EliCheckboxGroup from './components/eli-checkbox-group/eli-checkbox-group.vue'
+import EliSwitch from './components/eli-switch/eli-switch.vue'
 
 // 组件列表
 const components = [
@@ -39,6 +40,7 @@ const components = [
   EliRadioGroup,
   EliCheckbox,
   EliCheckboxGroup,
+  EliSwitch,
 ]
 
 /**
@@ -85,6 +87,7 @@ export {
   EliRadioGroup,
   EliCheckbox,
   EliCheckboxGroup,
+  EliSwitch,
 }
 
 // 导出工具和 composables

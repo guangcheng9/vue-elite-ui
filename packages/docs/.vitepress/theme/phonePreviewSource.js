@@ -782,6 +782,41 @@ ${checkboxLines.join("\n")}
   ]);
 }
 
+function buildSwitchSource(state) {
+  const attrs = buildAttrs([
+    `v-model="checked"`,
+    state.size !== "medium" ? `size="${state.size}"` : "",
+    state.disabled ? "disabled" : "",
+    state.loading ? "loading" : "",
+    state.activeColor ? `active-color="#2ec4b6"` : "",
+    state.inactiveColor ? `inactive-color="#e63946"` : "",
+    state.customStyle
+      ? `:custom-style="${formatObjectLiteral({
+          padding: `'0.75rem'`,
+          background: `'rgba(67, 97, 238, 0.06)'`,
+          borderRadius: `'0.5rem'`,
+          boxShadow: `'0 0.25rem 0.75rem rgba(67, 97, 238, 0.18)'`,
+          '--eli-switch-active-color': `'#2ec4b6'`,
+        })}"`
+      : "",
+    `@change="handleChange"`,
+  ]);
+
+  const template = `<eli-switch
+${indent(attrs, 2)}
+/>`;
+
+  return wrapSfc(template, [
+    "import { ref } from 'vue';",
+    "",
+    `const checked = ref(${state.checked});`,
+    "",
+    "function handleChange(value) {",
+    "  console.log('switch change', value);",
+    "}",
+  ]);
+}
+
 const sourceBuilders = {
   button: buildButtonSource,
   tag: buildTagSource,
@@ -794,6 +829,7 @@ const sourceBuilders = {
   "rongmeibao-backtop": buildRongmeibaoBacktopSource,
   radio: buildRadioSource,
   checkbox: buildCheckboxSource,
+  switch: buildSwitchSource,
 };
 
 export function buildPhonePreviewSource(type, state) {

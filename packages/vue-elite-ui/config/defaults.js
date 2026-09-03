@@ -117,4 +117,10 @@ export const defaultConfig = {
     direction: "vertical",
     disabled: false,
   },
+
+  switch: {
+    size: "medium",
+    disabled: false,
+    loading: false,
+  },
 };
