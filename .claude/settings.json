@@ -2,7 +2,8 @@
   "permissions": {
     "allow": [
       "Bash(pnpm build:lib)",
-      "Bash(pnpm build:docs)"
+      "Bash(pnpm build:docs)",
+      "Bash(NO_PAUSE=1 bash docs.sh)"
     ]
   }
 }

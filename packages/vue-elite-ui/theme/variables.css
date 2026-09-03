@@ -107,6 +107,13 @@
   --eli-radio-group-gap-vertical: 0.625rem;
   --eli-radio-group-gap-horizontal: 1rem;
 
+  --eli-checkbox-size: 1.125rem;
+  --eli-checkbox-border-color: #e8e8ed;
+  --eli-checkbox-checked-color: #4361ee;
+  --eli-checkbox-label-gap: 0.5rem;
+  --eli-checkbox-group-gap-vertical: 0.625rem;
+  --eli-checkbox-group-gap-horizontal: 1rem;
+
   --eli-font-weight-normal: 400;
   --eli-font-weight-medium: 500;
   --eli-font-weight-bold: 600;

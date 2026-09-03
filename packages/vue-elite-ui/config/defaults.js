@@ -105,4 +105,16 @@ export const defaultConfig = {
     direction: "vertical",
     disabled: false,
   },
+
+  checkbox: {
+    disabled: false,
+    labelDisabled: false,
+    labelPosition: "right",
+    iconSize: "1.125rem",
+  },
+
+  checkboxGroup: {
+    direction: "vertical",
+    disabled: false,
+  },
 };

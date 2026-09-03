@@ -756,6 +756,113 @@ function buildRadioPreview(state) {
   ];
 }
 
+function buildCheckboxPreview(state) {
+  const options = [
+    { name: "a", label: "选项一" },
+    { name: "b", label: "选项二" },
+    { name: "c", label: "选项三" },
+    { name: "d", label: "选项四" },
+  ];
+
+  const iconSize = "1.125rem";
+  const checkedColor = state.checkedColor ? "#7c3aed" : "";
+
+  return [
+    h(
+      "div",
+      {
+        class: [
+          "eli-demo-checkbox-group",
+          `eli-demo-checkbox-group--${state.direction}`,
+          { "is-custom-style": state.customStyle },
+        ],
+      },
+      options.map((option) => {
+        const checked = state.selectedNames.includes(option.name);
+        const disabled = state.disabled;
+
+        return h(
+          "label",
+          {
+            class: [
+              "eli-demo-checkbox",
+              {
+                "is-checked": checked,
+                "is-disabled": disabled,
+                "is-label-left": state.labelLeft,
+              },
+            ],
+            onClick: () => {
+              if (state.disabled) return;
+              state.selectedNames = checked
+                ? state.selectedNames.filter((name) => name !== option.name)
+                : [...state.selectedNames, option.name];
+              state.hint = `change：当前选中 [${state.selectedNames.join(", ")}]`;
+            },
+          },
+          [
+            state.labelLeft
+              ? h(
+                  "span",
+                  { class: "eli-demo-checkbox__label" },
+                  option.label,
+                )
+              : null,
+            h(
+              "span",
+              {
+                class: [
+                  "eli-demo-checkbox__input",
+                  { "is-checked": checked },
+                ],
+                style: {
+                  width: iconSize,
+                  height: iconSize,
+                  borderColor: checked ? checkedColor || "#4361ee" : "#e8e8ed",
+                  backgroundColor: checked
+                    ? checkedColor || "#4361ee"
+                    : "transparent",
+                },
+              },
+              checked
+                ? h(
+                    "svg",
+                    {
+                      class: "eli-demo-checkbox__check",
+                      viewBox: "0 0 12 12",
+                    },
+                    h("path", {
+                      d: "M2 6.5L4.8 9.3L10 3.5",
+                      fill: "none",
+                      stroke: "#ffffff",
+                      "stroke-width": "2",
+                      "stroke-linecap": "round",
+                      "stroke-linejoin": "round",
+                    }),
+                  )
+                : null,
+            ),
+            !state.labelLeft
+              ? h(
+                  "span",
+                  { class: "eli-demo-checkbox__label" },
+                  option.label,
+                )
+              : null,
+          ],
+        );
+      }),
+    ),
+    h(
+      "p",
+      { class: "phone-preview__hint" },
+      state.disabled
+        ? "disabled：整组禁用，不可切换"
+        : state.hint,
+    ),
+  ];
+}
+
 export const defaultPreviewRegistry = {
   button: {
     title: "Button 按钮",
@@ -1104,6 +1211,35 @@ export const defaultPreviewRegistry = {
       checkedColor: state.checkedColor,
       customStyle: state.customStyle,
       activeName: state.activeName,
+    }),
+  },
+  checkbox: {
+    title: "Checkbox 复选框",
+    theme: "default",
+    controls: [
+      { kind: "group", key: "direction", label: "direction", items: ["vertical", "horizontal"] },
+      { kind: "toggle", key: "disabled", label: "disabled" },
+      { kind: "toggle", key: "labelLeft", label: "label-position=left" },
+      { kind: "toggle", key: "checkedColor", label: "checked-color" },
+      { kind: "toggle", key: "customStyle", label: "custom-style" },
+    ],
+    createState: () => ({
+      direction: "vertical",
+      disabled: false,
+      labelLeft: false,
+      checkedColor: false,
+      customStyle: false,
+      selectedNames: ["a"],
+      hint: "change：当前选中 [a]",
+    }),
+    render: buildCheckboxPreview,
+    toSourceState: (state) => ({
+      direction: state.direction,
+      disabled: state.disabled,
+      labelLeft: state.labelLeft,
+      checkedColor: state.checkedColor,
+      customStyle: state.customStyle,
+      selectedNames: [...state.selectedNames],
     }),
   },
 };

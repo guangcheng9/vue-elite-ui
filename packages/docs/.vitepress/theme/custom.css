@@ -1748,3 +1748,72 @@
   padding: 0.75rem;
   border-radius: 0.5rem;
 }
+
+/* ========== Checkbox 预览 ========== */
+.eli-demo-checkbox-group {
+  display: flex;
+}
+
+.eli-demo-checkbox-group--vertical {
+  flex-direction: column;
+  gap: 0.625rem;
+}
+
+.eli-demo-checkbox-group--horizontal {
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.eli-demo-checkbox {
+  display: inline-flex;
+  align-items: center;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.eli-demo-checkbox.is-disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.eli-demo-checkbox.is-label-left {
+  flex-direction: row-reverse;
+}
+
+.eli-demo-checkbox__input {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  box-sizing: border-box;
+  border: 1px solid #e8e8ed;
+  border-radius: 0.25rem;
+  background: transparent;
+  color: #fff;
+  transition: all 150ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.eli-demo-checkbox__check {
+  width: 70%;
+  height: 70%;
+}
+
+.eli-demo-checkbox__label {
+  margin-left: 0.5rem;
+  font-size: 0.875rem;
+  color: #4a4a68;
+  line-height: 1.5;
+}
+
+.eli-demo-checkbox.is-label-left .eli-demo-checkbox__label {
+  margin-left: 0;
+  margin-right: 0.5rem;
+}
+
+.eli-demo-checkbox-group.is-custom-style {
+  background: rgba(67, 97, 238, 0.06);
+  padding: 0.75rem;
+  border-radius: 0.5rem;
+}

@@ -735,6 +735,53 @@ ${radioLines.join("\n")}
   ]);
 }
 
+function buildCheckboxSource(state) {
+  const options = [
+    { name: "a", label: "选项一" },
+    { name: "b", label: "选项二" },
+    { name: "c", label: "选项三" },
+    { name: "d", label: "选项四" },
+  ];
+
+  const groupAttrs = buildAttrs([
+    `v-model="checked"`,
+    state.direction !== "vertical" ? `direction="${state.direction}"` : "",
+    state.disabled ? "disabled" : "",
+    state.customStyle
+      ? `:custom-style="${formatObjectLiteral({
+          background: `'rgba(67, 97, 238, 0.06)'`,
+          padding: `'0.75rem'`,
+          borderRadius: `'0.5rem'`,
+        })}"`
+      : "",
+  ]);
+
+  const checkboxLines = options.map((option) => {
+    const checkboxAttrs = buildAttrs([
+      `name="${option.name}"`,
+      state.labelLeft ? `label-position="left"` : "",
+      state.checkedColor ? `checked-color="#7c3aed"` : "",
+    ]);
+    const attrStr = checkboxAttrs ? `\n${indent(checkboxAttrs, 2)}` : "";
+    return `  <eli-checkbox${attrStr}
+  >${option.label}</eli-checkbox>`;
+  });
+
+  const template = `<eli-checkbox-group
+${indent(groupAttrs, 2)}
+>
+${checkboxLines.join("\n")}
+</eli-checkbox-group>`;
+
+  const initialValue = `[${state.selectedNames.map((name) => `'${name}'`).join(", ")}]`;
+
+  return wrapSfc(template, [
+    "import { ref } from 'vue';",
+    "",
+    `const checked = ref(${initialValue});`,
+  ]);
+}
+
 const sourceBuilders = {
   button: buildButtonSource,
   tag: buildTagSource,
@@ -746,6 +793,7 @@ const sourceBuilders = {
   "rongmeibao-button": buildRongmeibaoButtonSource,
   "rongmeibao-backtop": buildRongmeibaoBacktopSource,
   radio: buildRadioSource,
+  checkbox: buildCheckboxSource,
 };
 
 export function buildPhonePreviewSource(type, state) {
