@@ -1476,6 +1476,19 @@
   overflow: hidden;
 }
 
+.rmb-preview__body:has([data-rmb-demo]) {
+  overflow: auto;
+  font-size: 0.9375rem;
+  background: var(--eli-color-bg-page);
+  scrollbar-width: thin;
+}
+.rmb-preview__body:has([data-rmb-demo]) .phone-preview__controls { margin-bottom: 0.75rem; }
+.phone-preview__notch + .rmb-preview__body:has([data-rmb-demo]) { padding-top: 2.5rem; }
+.rmb-preview:has([data-rmb-demo]) .rmb-preview__device { width: min(100%, 23.4375rem); min-width: 0; }
+.rmb-preview:has([data-rmb-demo]) .rmb-preview__nav-item small { color: #75645f; }
+.rmb-preview:has([data-rmb-demo]) .rmb-preview__nav-item.is-active { color: #b03916; }
+.rmb-preview:has([data-rmb-demo]) .phone-preview__control > span { color: #606074; }
+
 .rmb-preview__section {
   display: grid;
   gap: 14px;

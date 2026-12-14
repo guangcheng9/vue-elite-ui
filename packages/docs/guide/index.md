@@ -33,6 +33,11 @@ vue-elite-ui 是一个基于 **Vue 3** 的 Vue Web 组件库，提供精致、�
 | 组件 | 说明 |
 | ---- | ---- |
 | RMB Button | 荣煤宝业务按钮 |
+| [RMB Backtop](/components/rongmeibao-backtop) | 荣煤宝返回顶部 |
+| [RMB Radio / RadioGroup](/components/rongmeibao-radio) | 表单、行与可取消的单选筛选 |
+| [RMB Checkbox / CheckboxGroup](/components/rongmeibao-checkbox) | 协议、结算全选与多选筛选 |
+| [RMB Tag](/components/rongmeibao-tag) | 商家身份、状态与常用货名 |
+| [RMB Navigation Bar](/components/rongmeibao-navigation-bar) | 顶部标题、扩展区与动态占位 |
 
 ## 兼容性
 

@@ -133,6 +133,24 @@ const checked = ref("a");
 </script>
 ```
 
+## 独立选择与清空
+
+```vue
+<script setup>
+import { ref } from 'vue'
+import { EliRadio } from 'vue-elite-ui'
+const selected = ref(0)
+</script>
+
+<template>
+  <EliRadio v-model="selected" :name="0" icon-type="check" allow-clear>不限地区</EliRadio>
+</template>
+```
+
+选项使用唯一的非空字符串或数字，`0` 和 `'0'` 分别匹配。组内只绑定组模型，由组决定是否允许清空。Tab 进入已选项或首个可用项，方向键跳过禁用项，Home / End 移到首尾。点击或按空格可按 `allow-clear` 策略清空，方向键只选择。
+
+组禁用时保留选中值，单项无法解除整组禁用。文字内的按钮、链接和 `data-eli-choice-ignore` 区域可独立操作。`appearance="chip"` 隐藏图标并保留键盘焦点，设置 `label-disabled` 后整个选项块都不会切换。单项可通过组件引用调用 `focus()`。
+
 ## API
 
 ### RadioGroup Props
@@ -140,6 +158,7 @@ const checked = ref("a");
 | 参数         | 说明           | 类型                                 | 默认值     |
 | ------------ | -------------- | ------------------------------------ | ---------- |
 | v-model      | 当前选中值     | `string \| number`                   | `''`       |
+| allow-clear | 再次激活当前项时清空为 `''` | `boolean` | `false` |
 | direction    | 排列方向       | `'horizontal' \| 'vertical'`        | `'vertical'` |
 | disabled     | 禁用全部子项   | `boolean`                            | `false`    |
 | custom-style | 自定义样式     | `string \| object`                   | -          |
@@ -155,6 +174,11 @@ const checked = ref("a");
 
 | 参数           | 说明                     | 类型                         | 默认值      |
 | -------------- | ------------------------ | ---------------------------- | ----------- |
+| v-model | 独立模式的选中值 | `string \| number` | `''` |
+| icon-type | 圆形图标内部形状，方形固定为勾选 | `'dot' \| 'check'` | `'dot'` |
+| allow-clear | 独立模式再次激活当前项可清空 | `boolean` | `false` |
+| appearance | 图标模式或文字选项块 | `'control' \| 'chip'` | `'control'` |
+| block | 整行可选 | `boolean` | `false` |
 | name           | 该项的值（组模式建议为每项提供唯一值） | `string \| number` | `''` |
 | shape          | 形状                     | `'round' \| 'square'`       | `'round'`   |
 | disabled       | 禁用                     | `boolean`                    | `false`     |
@@ -168,6 +192,7 @@ const checked = ref("a");
 
 | 事件名 | 说明     | 回调参数 |
 | ------ | -------- | -------- |
+| change | 独立使用时值变化触发 | `value` |
 | click  | 点击事件 | `event`  |
 | update:modelValue | 独立使用时值变化触发 | `value` |
 
@@ -175,5 +200,5 @@ const checked = ref("a");
 
 | 名称    | 说明                                   | 作用域参数          |
 | ------- | -------------------------------------- | ------------------- |
-| default | 文字标签                               | -                   |
+| default | 文字标签 | `{ checked, disabled }` |
 | icon    | 自定义图标                             | `{ checked, disabled }` |

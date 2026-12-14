@@ -1,5 +1,10 @@
 <template>
-  <header :class="rootClass" :style="rootStyle">
+  <header
+    ref="headerRef"
+    v-bind="$attrs"
+    :class="rootClass"
+    :style="[rootStyle, $attrs.style]"
+  >
     <div
       v-if="mergedStatusBar"
       class="eli-navigation-bar__status"
@@ -8,7 +13,11 @@
     />
 
     <div class="eli-navigation-bar__main">
-      <div class="eli-navigation-bar__side eli-navigation-bar__side--left">
+      <div
+        class="eli-navigation-bar__side eli-navigation-bar__side--left"
+        :class="{ 'eli-navigation-bar__side--empty': !mergedShowBack && !$slots.left }"
+      >
+        <div ref="leftRef" class="eli-navigation-bar__side-content">
         <button
           v-if="mergedShowBack"
           class="eli-navigation-bar__icon-button"
@@ -21,6 +30,7 @@
           </slot>
         </button>
         <slot name="left" />
+        </div>
       </div>
 
       <div class="eli-navigation-bar__title-wrap">
@@ -44,6 +54,7 @@
       </div>
 
       <div class="eli-navigation-bar__side eli-navigation-bar__side--right">
+        <div ref="rightRef" class="eli-navigation-bar__side-content">
         <slot name="right">
           <button
             v-for="action in normalizedActions"
@@ -58,13 +69,14 @@
             @click="handleActionClick(action, $event)"
           >
             <span v-if="action.type === 'text'" class="eli-navigation-bar__action-text">
-              {{ action.text || action.label }}
+              {{ action.text ?? action.label }}
             </span>
             <slot v-else name="action" :action="action">
               <span class="eli-navigation-bar__star-icon" aria-hidden="true" />
             </slot>
           </button>
         </slot>
+        </div>
       </div>
     </div>
 
@@ -82,6 +94,7 @@
           ]"
           type="button"
           :disabled="tab.disabled"
+          :aria-current="tab.value === currentTab ? 'page' : undefined"
           @click="handleTabClick(tab, $event)"
         >
           <span class="eli-navigation-bar__tab-text">{{ tab.label }}</span>
@@ -91,11 +104,20 @@
         <slot name="tabs-extra" />
       </div>
     </div>
+    <div v-if="$slots.extend" class="eli-navigation-bar__extend">
+      <slot name="extend" />
+    </div>
   </header>
+  <div
+    v-if="hasPlaceholder"
+    class="eli-navigation-bar__placeholder"
+    :style="{ height: `${measuredHeight}px` }"
+    aria-hidden="true"
+  />
 </template>
 
 <script>
-import { computed } from "vue";
+import { computed, nextTick, onBeforeUnmount, onMounted, onUpdated, ref, watch } from "vue";
 import { createNamespace } from "../../utils/bem.js";
 import { useConfig } from "../../composables/useConfig.js";
 import { addUnit } from "../../utils/platform.js";
@@ -112,9 +134,9 @@ function normalizeAction(action, index) {
   }
 
   return {
-    key: action.key || action.name || action.label || `action-${index}`,
-    type: action.type || "icon",
-    label: action.label || action.text || `操作${index + 1}`,
+    key: action.key ?? action.name ?? action.label ?? `action-${index}`,
+    type: action.type ?? "icon",
+    label: action.label ?? action.text ?? `操作${index + 1}`,
     text: action.text,
     disabled: Boolean(action.disabled),
     raw: action,
@@ -131,7 +153,7 @@ function normalizeTab(tab, index) {
   }
 
   return {
-    label: tab.label || tab.text || String(tab.value ?? index),
+    label: tab.label ?? tab.text ?? String(tab.value ?? index),
     value: tab.value ?? tab.name ?? tab.label ?? index,
     disabled: Boolean(tab.disabled),
     raw: tab,
@@ -140,6 +162,7 @@ function normalizeTab(tab, index) {
 
 export default {
   name,
+  inheritAttrs: false,
   props: {
     title: {
       type: String,
@@ -195,14 +218,48 @@ export default {
       type: Boolean,
       default: false,
     },
+    background: {
+      type: String,
+      default: undefined,
+    },
+    foregroundColor: {
+      type: String,
+      default: undefined,
+    },
+    position: {
+      type: String,
+      default: undefined,
+      validator: (value) => [undefined, "static", "sticky", "fixed"].includes(value),
+    },
+    placeholder: {
+      type: Boolean,
+      default: undefined,
+    },
+    offsetTop: {
+      type: [String, Number],
+      default: undefined,
+    },
+    zIndex: {
+      type: Number,
+      default: undefined,
+    },
     customStyle: {
       type: [String, Object],
       default: "",
     },
   },
-  emits: ["back", "title-click", "action-click", "update:activeTab", "tab-click"],
+  emits: ["back", "title-click", "action-click", "update:activeTab", "tab-click", "layout-change"],
   setup(props, { emit }) {
     const { componentConfig } = useConfig("navigationBar");
+    const headerRef = ref(null);
+    const leftRef = ref(null);
+    const rightRef = ref(null);
+    const measuredHeight = ref(0);
+    const measuredSideWidth = ref(undefined);
+    const mergedPosition = computed(() => props.position ?? componentConfig.value.position ?? "static");
+    const hasPlaceholder = computed(() =>
+      mergedPosition.value === "fixed" && (props.placeholder ?? componentConfig.value.placeholder ?? true),
+    );
 
     const mergedShowBack = computed(() =>
       props.showBack !== undefined
@@ -224,8 +281,8 @@ export default {
     );
     const mergedStatusBarHeight = computed(
       () =>
-        props.statusBarHeight ||
-        componentConfig.value.statusBarHeight ||
+        (props.statusBarHeight !== "" ? props.statusBarHeight : undefined) ??
+        componentConfig.value.statusBarHeight ??
         "2.75rem",
     );
 
@@ -249,23 +306,97 @@ export default {
       ];
       if (props.border) classes.push(bem("", "border"));
       if (normalizedTabs.value.length) classes.push(bem("", "with-tabs"));
+      classes.push(bem("", mergedPosition.value));
       return classes.join(" ");
     });
 
     const rootStyle = computed(() => {
       const style = {};
-      if (typeof props.customStyle === "string") {
-        return [style, props.customStyle];
+      const background = props.background ?? componentConfig.value.background;
+      const foreground = props.foregroundColor ?? componentConfig.value.foregroundColor;
+      const offsetTop = props.offsetTop ?? componentConfig.value.offsetTop;
+      const zIndex = props.zIndex ?? componentConfig.value.zIndex;
+      if (background !== undefined) style["--eli-navigation-bar-bg"] = background;
+      if (foreground !== undefined) {
+        style["--eli-navigation-bar-color"] = foreground;
+        style["--eli-navigation-bar-subtitle-color"] = foreground;
+        style["--eli-navigation-bar-action-color"] = foreground;
       }
-      if (typeof props.customStyle === "object") {
-        Object.assign(style, props.customStyle);
+      if (offsetTop !== undefined) style["--eli-navigation-bar-offset-top"] = addUnit(offsetTop);
+      if (zIndex !== undefined) style["--eli-navigation-bar-z-index"] = zIndex;
+      if (measuredSideWidth.value !== undefined) {
+        // DOM dimensions are CSS pixels, independent of the document's rem scale.
+        style["--eli-navigation-bar-side-reserve"] = `${measuredSideWidth.value}px`;
       }
-      return style;
+      return [style, props.customStyle];
     });
 
     const statusStyle = computed(() => ({
       height: addUnit(mergedStatusBarHeight.value),
     }));
+
+    let ownerWindow;
+    let resizeObserver;
+    let fontSet;
+    let frame = 0;
+    let mounted = false;
+    let lastLayout;
+
+    function readSize(element, property) {
+      const value = element?.[property];
+      return typeof value === "number" && Number.isFinite(value) ? Math.max(0, value) : 0;
+    }
+
+    function measureLayout() {
+      if (!mounted || !headerRef.value) return;
+      // offsetHeight/offsetWidth use unscaled CSS pixels; a transformed phone
+      // preview must not shrink the placeholder a second time.
+      const height = readSize(headerRef.value, "offsetHeight");
+      measuredHeight.value = height;
+      measuredSideWidth.value = Math.max(readSize(leftRef.value, "offsetWidth"), readSize(rightRef.value, "offsetWidth"));
+      const layout = { height, placeholderHeight: hasPlaceholder.value ? height : 0 };
+      if (!lastLayout || layout.height !== lastLayout.height || layout.placeholderHeight !== lastLayout.placeholderHeight) {
+        lastLayout = layout;
+        emit("layout-change", layout);
+      }
+    }
+
+    function scheduleMeasure() {
+      if (!mounted || frame) return;
+      if (typeof ownerWindow?.requestAnimationFrame === "function") {
+        frame = ownerWindow.requestAnimationFrame(() => {
+          frame = 0;
+          measureLayout();
+        });
+      } else {
+        nextTick(measureLayout);
+      }
+    }
+
+    onMounted(() => {
+      mounted = true;
+      ownerWindow = headerRef.value?.ownerDocument?.defaultView;
+      measureLayout();
+      if (typeof ownerWindow?.ResizeObserver === "function") {
+        resizeObserver = new ownerWindow.ResizeObserver(scheduleMeasure);
+        [headerRef.value, leftRef.value, rightRef.value].forEach((element) => {
+          if (element) resizeObserver.observe(element);
+        });
+      }
+      ownerWindow?.addEventListener("resize", scheduleMeasure);
+      fontSet = headerRef.value?.ownerDocument?.fonts;
+      fontSet?.addEventListener?.("loadingdone", scheduleMeasure);
+      fontSet?.ready?.then(scheduleMeasure);
+    });
+    onUpdated(scheduleMeasure);
+    watch(hasPlaceholder, scheduleMeasure, { flush: "post" });
+    onBeforeUnmount(() => {
+      mounted = false;
+      resizeObserver?.disconnect();
+      ownerWindow?.removeEventListener("resize", scheduleMeasure);
+      fontSet?.removeEventListener?.("loadingdone", scheduleMeasure);
+      if (frame) ownerWindow?.cancelAnimationFrame?.(frame);
+    });
 
     function handleBack(event) {
       emit("back", event);
@@ -276,6 +407,7 @@ export default {
     }
 
     function handleActionClick(action, event) {
+      if (action.disabled) return;
       emit("action-click", action.raw || action, event);
     }
 
@@ -285,17 +417,28 @@ export default {
       emit("tab-click", tab.raw || tab);
 
       // 滚动让选中的 tab 居中
-      const button = event.currentTarget;
-      const container = button.parentElement;
+      const button = event?.currentTarget;
+      const container = button?.parentElement;
+      if (!container) return;
       const buttonLeft = button.offsetLeft;
       const buttonWidth = button.offsetWidth;
       const containerWidth = container.offsetWidth;
       const scrollLeft = buttonLeft - (containerWidth / 2) + (buttonWidth / 2);
-      container.scrollTo({ left: scrollLeft, behavior: "smooth" });
+      const reduceMotion = ownerWindow?.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+      if (typeof container.scrollTo === "function") {
+        container.scrollTo({ left: scrollLeft, behavior: reduceMotion ? "auto" : "smooth" });
+      } else {
+        container.scrollLeft = scrollLeft;
+      }
     }
 
     return {
       rootClass,
+      headerRef,
+      leftRef,
+      rightRef,
+      measuredHeight,
+      hasPlaceholder,
       rootStyle,
       statusStyle,
       mergedShowBack,
@@ -320,7 +463,28 @@ export default {
   box-sizing: border-box;
   background: var(--eli-navigation-bar-bg);
   color: var(--eli-navigation-bar-color);
-  overflow: hidden;
+  overflow: visible;
+}
+
+.eli-navigation-bar--fixed,
+.eli-navigation-bar--sticky {
+  top: var(--eli-navigation-bar-offset-top, 0);
+  z-index: var(--eli-navigation-bar-z-index, calc(var(--eli-z-index-base, 1000) - 100));
+}
+
+.eli-navigation-bar--fixed {
+  position: fixed;
+  left: 0;
+}
+
+.eli-navigation-bar--sticky {
+  position: sticky;
+}
+
+.eli-navigation-bar__placeholder {
+  width: 100%;
+  flex: none;
+  pointer-events: none;
 }
 
 .eli-navigation-bar--border {
@@ -346,13 +510,16 @@ export default {
   z-index: 1;
   display: flex;
   align-items: center;
-  gap: 0.75rem;
-  min-width: 4.5rem;
+  min-width: 0;
   min-height: var(--eli-navigation-bar-height);
+  flex: none;
 }
 
-.eli-navigation-bar__side:empty {
-  min-width: 0;
+.eli-navigation-bar__side-content {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--eli-navigation-bar-action-gap, 0.5rem);
+  width: max-content;
 }
 
 .eli-navigation-bar__side--left {
@@ -369,11 +536,15 @@ export default {
   color: var(--eli-navigation-bar-color);
 }
 
+.eli-navigation-bar--center .eli-navigation-bar__main {
+  display: grid;
+  /* 宽屏左右等宽。空间紧张时先收回空白，保留按钮实际宽度和标题。 */
+  --side-track: minmax(max-content, min(var(--eli-navigation-bar-side-reserve, 4.5rem), max(0rem, 50% - 4rem)));
+  grid-template-columns: var(--side-track) minmax(0, 1fr) var(--side-track);
+  column-gap: 0.5rem;
+}
+
 .eli-navigation-bar--center .eli-navigation-bar__title-wrap {
-  position: absolute;
-  left: 50%;
-  max-width: calc(100% - 9rem);
-  transform: translateX(-50%);
   text-align: center;
 }
 
@@ -383,7 +554,15 @@ export default {
   text-align: left;
 }
 
-.eli-navigation-bar--left .eli-navigation-bar__side:empty + .eli-navigation-bar__title-wrap {
+.eli-navigation-bar--left .eli-navigation-bar__side--left {
+  margin-right: 0.75rem;
+}
+
+.eli-navigation-bar--left .eli-navigation-bar__side--empty {
+  margin-right: 0;
+}
+
+.eli-navigation-bar--left .eli-navigation-bar__side--empty + .eli-navigation-bar__title-wrap {
   padding-left: 0.75rem;
 }
 
@@ -399,6 +578,7 @@ export default {
 
 .eli-navigation-bar__title {
   display: block;
+  min-width: 0;
   overflow: hidden;
   font-size: var(--eli-navigation-bar-title-size);
   font-weight: var(--eli-font-weight-normal);
@@ -453,7 +633,7 @@ export default {
   width: auto;
   min-width: var(--eli-navigation-bar-icon-size);
   padding: 0 0.125rem;
-  color: var(--eli-navigation-bar-accent-color);
+  color: var(--eli-navigation-bar-action-color, var(--eli-navigation-bar-accent-color));
 }
 
 .eli-navigation-bar__action-text {
@@ -468,6 +648,22 @@ export default {
 .eli-navigation-bar__title-arrow {
   display: block;
   box-sizing: border-box;
+}
+
+.eli-navigation-bar__icon-button:focus-visible,
+.eli-navigation-bar__action:focus-visible,
+.eli-navigation-bar__title-arrow-button:focus-visible,
+.eli-navigation-bar__tab:focus-visible {
+  outline: 0.125rem solid currentColor;
+  outline-offset: 0.125rem;
+  border-radius: var(--eli-radius-xs, 0.125rem);
+}
+
+.eli-navigation-bar__extend {
+  position: relative;
+  width: 100%;
+  box-sizing: border-box;
+  padding: var(--eli-navigation-bar-extend-padding, 0);
 }
 
 .eli-navigation-bar__back-icon {

@@ -1,5 +1,5 @@
 <template>
-  <div :class="rootClass" :style="rootStyle">
+  <div :class="rootClass" :style="rootStyle" role="group" :aria-disabled="mergedDisabled">
     <slot />
   </div>
 </template>
@@ -53,10 +53,12 @@ export default {
     const groupValue = computed(() => props.modelValue);
 
     function toggle(value) {
-      if (mergedDisabled.value) return;
-      const next = groupValue.value.includes(value)
-        ? groupValue.value.filter((item) => item !== value)
-        : [...groupValue.value, value];
+      if (mergedDisabled.value || value === "") return;
+      // 不修改父数组；去重只影响本次发出的数组，保留其他已有 ID（包括禁用项）。
+      const current = [...new Set(groupValue.value)];
+      const next = current.includes(value)
+        ? current.filter((item) => item !== value)
+        : [...current, value];
       emit("update:modelValue", next);
       emit("change", next);
     }
@@ -82,6 +84,7 @@ export default {
     return {
       rootClass,
       rootStyle,
+      mergedDisabled,
     };
   },
 };
@@ -91,16 +94,19 @@ export default {
 .eli-checkbox-group {
   display: flex;
   box-sizing: border-box;
+  min-width: 0;
 }
 
 .eli-checkbox-group--vertical {
   flex-direction: column;
+  align-items: flex-start;
   gap: var(--eli-checkbox-group-gap-vertical);
 }
 
 .eli-checkbox-group--horizontal {
   flex-direction: row;
   flex-wrap: wrap;
+  align-items: center;
   gap: var(--eli-checkbox-group-gap-horizontal);
 }
 </style>

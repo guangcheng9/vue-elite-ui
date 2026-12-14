@@ -15,6 +15,12 @@ import './theme/dark.css'
 import EliButton from './components/eli-button/eli-button.vue'
 import EliRmbButton from './components/rongmeibao/eli-rmb-button/eli-rmb-button.vue'
 import EliRmbBacktop from './components/rongmeibao/eli-rmb-backtop/eli-rmb-backtop.vue'
+import EliRmbRadio from './components/rongmeibao/eli-rmb-radio/eli-rmb-radio.vue'
+import EliRmbRadioGroup from './components/rongmeibao/eli-rmb-radio-group/eli-rmb-radio-group.vue'
+import EliRmbCheckbox from './components/rongmeibao/eli-rmb-checkbox/eli-rmb-checkbox.vue'
+import EliRmbCheckboxGroup from './components/rongmeibao/eli-rmb-checkbox-group/eli-rmb-checkbox-group.vue'
+import EliRmbTag from './components/rongmeibao/eli-rmb-tag/eli-rmb-tag.vue'
+import EliRmbNavigationBar from './components/rongmeibao/eli-rmb-navigation-bar/eli-rmb-navigation-bar.vue'
 import EliTag from './components/eli-tag/eli-tag.vue'
 import EliToast from './components/eli-toast/eli-toast.vue'
 import EliLoading from './components/eli-loading/eli-loading.vue'
@@ -32,6 +38,12 @@ const components = [
   EliButton,
   EliRmbButton,
   EliRmbBacktop,
+  EliRmbRadio,
+  EliRmbRadioGroup,
+  EliRmbCheckbox,
+  EliRmbCheckboxGroup,
+  EliRmbTag,
+  EliRmbNavigationBar,
   EliTag,
   EliToast,
   EliLoading,
@@ -108,6 +120,12 @@ export {
   EliButton,
   EliRmbButton,
   EliRmbBacktop,
+  EliRmbRadio,
+  EliRmbRadioGroup,
+  EliRmbCheckbox,
+  EliRmbCheckboxGroup,
+  EliRmbTag,
+  EliRmbNavigationBar,
   EliTag,
   EliToast,
   EliLoading,

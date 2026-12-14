@@ -66,6 +66,10 @@ export default defineConfig({
           items: [
             { text: 'RMB Button 按钮', link: '/components/rongmeibao-button' },
             { text: 'RMB Backtop 返回顶部', link: '/components/rongmeibao-backtop' },
+            { text: 'RMB Radio 单选框', link: '/components/rongmeibao-radio' },
+            { text: 'RMB Checkbox 复选框', link: '/components/rongmeibao-checkbox' },
+            { text: 'RMB Tag 标签', link: '/components/rongmeibao-tag' },
+            { text: 'RMB Navigation Bar 顶部导航栏', link: '/components/rongmeibao-navigation-bar' },
           ],
         },
       ],

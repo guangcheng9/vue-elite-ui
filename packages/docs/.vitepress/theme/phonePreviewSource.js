@@ -1,3 +1,5 @@
+import { buildRmbComponentSource } from './rmbComponentPreview.js';
+
 function indent(text, spaces = 2) {
   return text
     .split("\n")
@@ -852,7 +854,10 @@ const sourceBuilders = {
   switch: buildSwitchSource,
 };
 
-export function buildPhonePreviewSource(type, state) {
+export function buildPhonePreviewSource(type, state, exampleFiles) {
+  if (['rongmeibao-radio', 'rongmeibao-checkbox', 'rongmeibao-tag', 'rongmeibao-navigation-bar'].includes(type)) {
+    return buildRmbComponentSource(type, state, exampleFiles);
+  }
   const builder = sourceBuilders[type];
   return builder ? builder(state) : wrapSfc("<div />");
 }

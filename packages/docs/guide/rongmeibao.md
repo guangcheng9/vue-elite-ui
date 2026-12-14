@@ -123,6 +123,17 @@ packages/vue-elite-ui/components/
 - 预览示例和真实 API 一致
 - 组件库构建和文档构建通过
 
+## 已有业务封装
+
+| 文档 | 基础组件 | 业务模式 |
+| --- | --- | --- |
+| [Radio / RadioGroup](/components/rongmeibao-radio) | EliRadio / EliRadioGroup | 表单、银行卡行、可清空煤种 chip |
+| [Checkbox / CheckboxGroup](/components/rongmeibao-checkbox) | EliCheckbox / EliCheckboxGroup | 协议、分组全选、筛选草稿 |
+| [Tag](/components/rongmeibao-tag) | EliTag | 商家身份、含税、待执行、常用货名 |
+| [Navigation Bar](/components/rongmeibao-navigation-bar) | EliNavigationBar | 返回事件、扩展区、背景与固定占位 |
+
+选择模型保持字符串/数字 ID（多选为数组）。查询、权限、全选范围、草稿提交、路由及原生平台 API 由页面负责。参考 uni-app 的业务用法不意味着 Web 组件可直接替换小程序原生组件。
+
 ## 对应 Skill
 
 仓库内已新增 skill：

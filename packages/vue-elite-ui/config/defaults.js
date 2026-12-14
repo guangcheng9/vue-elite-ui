@@ -49,7 +49,20 @@ export const defaultConfig = {
     plain: false,
     round: false,
     closeable: false,
+    clickable: undefined,
+    ellipsis: false,
+    maxWidth: undefined,
   },
+
+  rmbRadio: { variant: 'default', disabled: false, allowClear: false },
+  rmbRadioGroup: { direction: 'vertical', disabled: false, allowClear: false },
+  rmbCheckbox: { variant: 'default', disabled: false, indeterminate: false },
+  rmbCheckboxGroup: { direction: 'vertical', disabled: false },
+  rmbTag: {
+    variant: 'default', plain: false, round: false, mark: false,
+    closeable: false, clickable: false, ellipsis: false, maxWidth: '100%',
+  },
+  rmbNavigationBar: { variant: 'page' },
 
   toast: {
     duration: 2000,
@@ -86,6 +99,12 @@ export const defaultConfig = {
   },
 
   navigationBar: {
+    position: 'static',
+    placeholder: true,
+    offsetTop: 0,
+    zIndex: undefined,
+    background: undefined,
+    foregroundColor: undefined,
     showBack: false,
     statusBar: true,
     statusBarHeight: "2.75rem",
@@ -95,6 +114,10 @@ export const defaultConfig = {
 
   radio: {
     shape: "round",
+    iconType: 'dot',
+    appearance: 'control',
+    block: false,
+    allowClear: false,
     disabled: false,
     labelDisabled: false,
     labelPosition: "right",
@@ -102,11 +125,16 @@ export const defaultConfig = {
   },
 
   radioGroup: {
+    allowClear: false,
     direction: "vertical",
     disabled: false,
   },
 
   checkbox: {
+    shape: 'square',
+    appearance: 'control',
+    block: false,
+    indeterminate: false,
     disabled: false,
     labelDisabled: false,
     labelPosition: "right",

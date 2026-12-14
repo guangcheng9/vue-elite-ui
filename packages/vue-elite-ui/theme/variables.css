@@ -85,6 +85,19 @@
   --eli-navigation-bar-subtitle-color: #999999;
   --eli-navigation-bar-accent-color: #d81f06;
   --eli-navigation-bar-active-bg: #fff0f0;
+  --eli-navigation-bar-z-index: calc(var(--eli-z-index-base) - 100);
+  --eli-navigation-bar-offset-top: 0rem;
+  --eli-navigation-bar-extend-padding: 0rem;
+  --eli-navigation-bar-action-color: var(--eli-navigation-bar-accent-color);
+  --eli-rmb-color-primary: #d81f06;
+  --eli-rmb-choice-border-color: #858598;
+  --eli-rmb-choice-chip-checked-bg: #fff1ef;
+  --eli-rmb-navigation-bar-bg: var(--eli-navigation-bar-bg);
+  --eli-rmb-navigation-bar-color: var(--eli-navigation-bar-color);
+  --eli-rmb-navigation-bar-inverse-color: #ffffff;
+  --eli-rmb-navigation-bar-subtitle-color: var(--eli-navigation-bar-subtitle-color);
+  --eli-rmb-navigation-bar-accent-color: var(--eli-rmb-color-primary);
+  --eli-rmb-navigation-bar-active-bg: var(--eli-navigation-bar-active-bg);
   --eli-navigation-bar-height: 2.75rem;
   --eli-navigation-bar-tabs-height: 2.875rem;
   --eli-navigation-bar-padding-x: 1rem;
@@ -101,15 +114,15 @@
   --eli-toast-card-min-size: 7.5rem;
 
   --eli-radio-size: 1.125rem;
-  --eli-radio-border-color: #e8e8ed;
-  --eli-radio-checked-color: #4361ee;
+  --eli-radio-border-color: var(--eli-color-border);
+  --eli-radio-checked-color: var(--eli-color-primary);
   --eli-radio-label-gap: 0.5rem;
   --eli-radio-group-gap-vertical: 0.625rem;
   --eli-radio-group-gap-horizontal: 1rem;
 
   --eli-checkbox-size: 1.125rem;
-  --eli-checkbox-border-color: #e8e8ed;
-  --eli-checkbox-checked-color: #4361ee;
+  --eli-checkbox-border-color: var(--eli-color-border);
+  --eli-checkbox-checked-color: var(--eli-color-primary);
   --eli-checkbox-label-gap: 0.5rem;
   --eli-checkbox-group-gap-vertical: 0.625rem;
   --eli-checkbox-group-gap-horizontal: 1rem;

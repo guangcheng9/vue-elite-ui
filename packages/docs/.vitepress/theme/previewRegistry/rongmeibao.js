@@ -1,5 +1,75 @@
 import { h } from "vue";
-import { EliRmbBacktop, EliRmbButton } from "vue-elite-ui";
+import { EliRmbBacktop, EliRmbButton } from 'vue-elite-ui'
+import { createRmbComponentState } from '../rmbComponentPreview.js'
+import Radio from '../rmbExamples/Radio.vue'
+import Checkbox from '../rmbExamples/Checkbox.vue'
+import Tag from '../rmbExamples/Tag.vue'
+import NavigationBar from '../rmbExamples/NavigationBar.vue'
+
+const componentPreviews = {
+  'rongmeibao-radio': {
+    component: Radio, title: 'Radio 单选框',
+    scenes: [
+      ['form', '表单单选', '选择商品来源'],
+      ['bank', '银行卡行', '查看卡号与切换账户'],
+      ['filter', '煤种筛选', '再次选择可清空'],
+      ['standalone', '独立与图标', '数字 0 与自定义图标'],
+    ],
+    controls: [
+      { key: 'disabled', label: '禁用' },
+      { key: 'customIcon', label: '自定义图标', when: (s) => s.activeScene === 'standalone' },
+      { kind: 'group', key: 'direction', label: '排列', items: ['horizontal', 'vertical'], when: (s) => s.activeScene === 'form' },
+    ],
+  },
+  'rongmeibao-checkbox': {
+    component: Checkbox, title: 'Checkbox 复选框',
+    scenes: [
+      ['agreement', '协议勾选', '独立打开协议链接'],
+      ['settlement', '结算全选', '分组、折叠与半选'],
+      ['draft', '筛选草稿', '取消或确认偏好'],
+    ],
+    controls: [
+      { key: 'disabled', label: '禁用保值' },
+      { key: 'square', label: '方形图标', when: s => s.activeScene !== 'draft' },
+      { key: 'mixed', label: '显示半选', when: (s) => s.activeScene === 'settlement' },
+    ],
+  },
+  'rongmeibao-tag': {
+    component: Tag, title: 'Tag 标签',
+    scenes: [
+      ['presets', '业务预设', '商家身份、属性与状态'],
+      ['history', '常用货名', '省略、移除与恢复'],
+    ],
+    controls: [
+      { key: 'plain', label: '朴素' },
+      { key: 'custom', label: '圆角' },
+      { kind: 'group', key: 'size', label: '尺寸', items: ['small', 'medium', 'large'] },
+    ],
+  },
+  'rongmeibao-navigation-bar': {
+    component: NavigationBar, title: 'Navigation Bar 顶部导航栏', chromeless: true,
+    scenes: [
+      ['page', '页面导航', '无返回按钮的列表页'],
+      ['detail', '详情导航', '返回、标题与右侧操作'],
+      ['extended', '搜索与筛选', '横向页签与扩展区'],
+      ['layout', '动态定位', '滚动时观察高度与占位'],
+    ],
+    controls: [
+      { key: 'inverse', label: '白色前景' },
+      { key: 'disabled', label: '禁用帮助' },
+      { key: 'statusBar', label: '零高系统占位' },
+      { key: 'placeholder', label: '固定时占位', when: s => s.activeScene === 'layout' && s.position === 'fixed' },
+      { kind: 'group', key: 'position', label: '定位', items: ['static', 'sticky', 'fixed'], when: (s) => s.activeScene === 'layout' },
+    ],
+  },
+};
+const newComponentRegistry = Object.fromEntries(Object.entries(componentPreviews).map(([type, descriptor]) => [type, {
+  ...descriptor, liveExample: true, theme: 'rongmeibao', description: '基于真实荣煤宝业务模式，预览直接渲染导出的组件。',
+  scenes: descriptor.scenes.map(([key, label, note]) => ({ key, label, note })),
+  createState: () => createRmbComponentState(type),
+  render: (state) => h(descriptor.component, { state }),
+  toSourceState: (state) => state,
+}]));
 
 function createRmbButton(text, props = {}, style = undefined) {
   return h(EliRmbButton, { ...props, customStyle: style }, () => text);
@@ -83,6 +153,7 @@ function createRmbBacktopContainerDemo(state, props = {}) {
 }
 
 export const rongmeibaoPreviewRegistry = {
+  ...newComponentRegistry,
   "rongmeibao-button": {
     title: "Button 按钮",
     description:

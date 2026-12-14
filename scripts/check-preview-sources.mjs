@@ -1,3 +1,4 @@
+import { readFileSync, readdirSync } from "node:fs";
 import assert from "node:assert/strict";
 import { createRequire } from "node:module";
 const require = createRequire(new URL("../packages/docs/package.json", import.meta.url));
@@ -41,9 +42,34 @@ for (const [type, descriptor] of Object.entries(defaultPreviewRegistry)) {
   }
 }
 
+const exampleDir = new URL("../packages/docs/.vitepress/theme/rmbExamples/", import.meta.url);
+const files = Object.fromEntries(readdirSync(exampleDir).map(file => [
+  "./rmbExamples/" + file, readFileSync(new URL(file, exampleDir), "utf8"),
+]));
+for (const [type, scenes] of Object.entries({
+  radio: ["form", "bank", "filter", "standalone"],
+  checkbox: ["agreement", "settlement", "draft"],
+  tag: ["presets", "history"],
+  "navigation-bar": ["page", "detail", "extended", "layout"],
+})) {
+  for (const activeScene of scenes) {
+    cases.push(["rongmeibao-" + type, { activeScene }]);
+    cases.push(["rongmeibao-" + type, {
+      activeScene, disabled: true, selected: ["w4", "w5"], visible: false,
+      standalone: 0, search: "</script>$&", position: "sticky", placeholder: false,
+    }]);
+  }
+}
+
 for (const [type, state] of cases) {
   const filename = `${type}.vue`;
-  const source = buildPhonePreviewSource(type, state);
+  const source = buildPhonePreviewSource(type, state, files);
+  if (source.includes("data-rmb-demo")) {
+    assert.ok(source.includes(JSON.stringify(state.activeScene)));
+    assert.match(source, /const state = reactive\(/);
+    assert.doesNotMatch(source, /defineProps|src=".\/example.css"/);
+    if (state.search) assert.ok(source.includes("\\u003c/script>$&"));
+  }
   const parsed = parse(source, { filename });
   assert.equal(parsed.errors.length, 0, `${filename}: SFC parse failed: ${parsed.errors.map((error) => error.message).join(", ")}`);
 

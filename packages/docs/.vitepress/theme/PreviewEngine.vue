@@ -42,7 +42,7 @@
           <span class="phone-preview__more">•••</span>
         </div>
 
-        <div :class="contentClass">
+        <div :class="[contentClass, { 'eli-theme-dark': isDark && descriptor.liveExample }]">
           <div v-if="activeControls.length" class="phone-preview__controls">
             <template v-for="control in activeControls" :key="control.key">
               <ControlGroup
@@ -85,6 +85,7 @@
 
 <script setup>
 import { computed, defineComponent, h, onUnmounted, reactive, ref, watch } from "vue";
+import { useData } from "vitepress";
 import { buildPhonePreviewSource } from "./phonePreviewSource.js";
 import {
   cleanupPreviewState,
@@ -113,6 +114,7 @@ const ControlGroup = defineComponent({
               {
                 type: "button",
                 class: ["phone-preview__chip", { "is-on": props.modelValue === item }],
+                "aria-pressed": props.modelValue === item,
                 onClick: () => emit("update:modelValue", item),
               },
               item,
@@ -136,6 +138,7 @@ const ControlToggle = defineComponent({
         {
           type: "button",
           class: ["phone-preview__toggle", { "is-on": props.modelValue }],
+          "aria-pressed": props.modelValue,
           onClick: () => emit("update:modelValue", !props.modelValue),
         },
         props.label,
@@ -159,6 +162,7 @@ const props = defineProps({
   description: { type: String, default: "" },
 });
 
+const { isDark } = useData();
 const sourceVisible = ref(false);
 const currentPreviewId = ref(props.previewId);
 const state = reactive(createPreviewState(props.previewId));
@@ -234,6 +238,10 @@ function replaceState(nextId) {
 }
 
 function updateState(key, value) {
+  if (key === "activeScene" && state.activeScene !== value && descriptor.liveExample) {
+    state.notice = "";
+    if ("alpha" in state) state.alpha = 0;
+  }
   state[key] = value;
 }
 
