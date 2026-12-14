@@ -6,8 +6,8 @@
     :plain="mergedButtonProps.plain"
     :round="mergedButtonProps.round"
     :block="mergedButtonProps.block"
-    :disabled="disabled"
-    :loading="loading"
+    :disabled="mergedButtonProps.disabled"
+    :loading="mergedButtonProps.loading"
     :custom-style="mergedStyle"
     :class="mergedClass"
     @click="handleClick"
@@ -17,7 +17,7 @@
 </template>
 
 <script>
-import { computed, toRefs } from "vue";
+import { computed } from "vue";
 import EliButton from "../../eli-button/eli-button.vue";
 import { useConfig } from "../../../composables/useConfig.js";
 import {
@@ -100,11 +100,11 @@ export default {
     },
     disabled: {
       type: Boolean,
-      default: false,
+      default: undefined,
     },
     loading: {
       type: Boolean,
-      default: false,
+      default: undefined,
     },
     buttonProps: {
       type: Object,
@@ -118,7 +118,6 @@ export default {
   emits: ["click"],
   setup(props, { attrs, emit }) {
     const { componentConfig } = useConfig("rmbButton");
-    const { disabled, loading } = toRefs(props);
 
     const mergedVariant = computed(() => {
       if (props.variant) return props.variant;
@@ -160,6 +159,18 @@ export default {
           config.block,
           false,
         ),
+        disabled: mergeBooleanProp(
+          props.disabled,
+          extraProps.disabled,
+          preset.value.disabled,
+          config.disabled,
+        ),
+        loading: mergeBooleanProp(
+          props.loading,
+          extraProps.loading,
+          preset.value.loading,
+          config.loading,
+        ),
       };
     });
 
@@ -167,8 +178,8 @@ export default {
       "eli-rmb-button",
       `eli-rmb-button--${mergedVariant.value}`,
       {
-        "eli-rmb-button--loading": props.loading,
-        "eli-rmb-button--disabled": props.disabled,
+        "eli-rmb-button--loading": mergedButtonProps.value.loading,
+        "eli-rmb-button--disabled": mergedButtonProps.value.disabled,
       },
     ]);
 
@@ -196,8 +207,6 @@ export default {
       mergedClass,
       mergedStyle,
       passThroughBindings,
-      disabled,
-      loading,
       handleClick,
     };
   },

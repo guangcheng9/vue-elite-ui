@@ -2,11 +2,11 @@
   <button
     :class="rootClass"
     :style="rootStyle"
-    :disabled="disabled || loading"
+    :disabled="mergedDisabled || mergedLoading"
     @click="handleClick"
   >
     <!-- loading 状态 -->
-    <div v-if="loading" class="eli-button__loading">
+    <div v-if="mergedLoading" class="eli-button__loading">
       <div class="eli-button__loading-icon" />
     </div>
 
@@ -67,12 +67,12 @@ export default {
     // 禁用状态
     disabled: {
       type: Boolean,
-      default: false,
+      default: undefined,
     },
     // 加载状态
     loading: {
       type: Boolean,
-      default: false,
+      default: undefined,
     },
     // 块级元素
     block: {
@@ -111,6 +111,16 @@ export default {
         ? props.round
         : componentConfig.value.round || false,
     );
+    const mergedDisabled = computed(() =>
+      props.disabled !== undefined
+        ? props.disabled
+        : componentConfig.value.disabled || false,
+    );
+    const mergedLoading = computed(() =>
+      props.loading !== undefined
+        ? props.loading
+        : componentConfig.value.loading || false,
+    );
 
     const rootClass = computed(() => {
       const classes = [
@@ -121,8 +131,8 @@ export default {
       if (mergedPlain.value) classes.push(bem("", "plain"));
       if (mergedRound.value) classes.push(bem("", "round"));
       if (props.square) classes.push(bem("", "square"));
-      if (props.disabled) classes.push(bem("", "disabled"));
-      if (props.loading) classes.push(bem("", "loading"));
+      if (mergedDisabled.value) classes.push(bem("", "disabled"));
+      if (mergedLoading.value) classes.push(bem("", "loading"));
       if (props.block) classes.push(bem("", "block"));
       return classes.join(" ");
     });
@@ -148,13 +158,15 @@ export default {
     });
 
     function handleClick(e) {
-      if (props.disabled || props.loading) return;
+      if (mergedDisabled.value || mergedLoading.value) return;
       emit("click", e);
     }
 
     return {
       rootClass,
       rootStyle,
+      mergedDisabled,
+      mergedLoading,
       handleClick,
     };
   },

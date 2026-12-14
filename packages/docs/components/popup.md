@@ -161,6 +161,10 @@ const pos = ref("bottom");
 
 ## API
 
+通过 `v-model:show` 控制显示状态。点击遮罩或关闭按钮会请求将 `show` 更新为 `false`；实际从显示变为隐藏时触发一次 `close`，外部代码设置 `show = false` 也会触发。
+
+`duration` 控制打开动画的时长；关闭时内容会立即移除。
+
 ### Props
 
 | 参数                   | 说明                            | 类型                                                 | 默认值     |
@@ -170,7 +174,7 @@ const pos = ref("bottom");
 | round                  | 圆角                            | `boolean`                                            | `false`    |
 | closeable              | 关闭按钮                        | `boolean`                                            | `false`    |
 | close-on-click-overlay | 遮罩关闭                        | `boolean`                                            | `true`     |
-| duration               | 动画时长 (ms)                   | `number`                                             | `300`      |
+| duration               | 打开动画时长 (ms)               | `number`                                             | `300`      |
 | height                 | 弹层高度，仅 `top/bottom` 生效  | `string \| number`                                   | -          |
 | width                  | 弹层宽度，仅 `left/right` 生效  | `string \| number`                                   | -          |
 | z-index                | 层级                            | `number`                                             | `1000`     |
@@ -184,7 +188,7 @@ const pos = ref("bottom");
 | ------------- | ---------- |
 | update:show   | show 更新  |
 | open          | 打开时触发 |
-| close         | 关闭时触发 |
+| close         | show 从 true 变为 false 时触发一次 |
 | click-overlay | 点击遮罩   |
 
 ### Slots

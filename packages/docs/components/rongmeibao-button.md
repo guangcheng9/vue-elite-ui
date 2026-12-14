@@ -107,92 +107,7 @@
 
 - `packages/vue-elite-ui/components/rongmeibao/eli-rmb-button/eli-rmb-button.vue`
 
-```vue
-<template>
-  <EliButton
-    v-bind="passThroughAttrs"
-    v-bind="buttonProps"
-    :type="mergedButtonProps.type"
-    :size="mergedButtonProps.size"
-    :plain="mergedButtonProps.plain"
-    :round="mergedButtonProps.round"
-    :block="mergedButtonProps.block"
-    :disabled="disabled"
-    :loading="loading"
-    :custom-style="mergedStyle"
-    :class="mergedClass"
-    @click="handleClick"
-  >
-    <slot />
-  </EliButton>
-</template>
-
-<script>
-import { computed, toRefs } from "vue";
-import EliButton from "../../eli-button/eli-button.vue";
-import { useConfig } from "../../../composables/useConfig.js";
-import { RMB_BUTTON_PRESETS } from "./rmb-button-presets.js";
-
-export default {
-  name: "EliRmbButton",
-  components: { EliButton },
-  props: {
-    variant: String,
-    size: String,
-    plain: Boolean,
-    round: Boolean,
-    block: Boolean,
-    disabled: Boolean,
-    loading: Boolean,
-    buttonProps: Object,
-    customStyle: [String, Object],
-  },
-  emits: ["click"],
-  setup(props, { attrs, emit }) {
-    const { componentConfig } = useConfig("rmbButton");
-    const { buttonProps, disabled, loading } = toRefs(props);
-
-    const mergedVariant = computed(
-      () => props.variant || componentConfig.value.variant || "secondary",
-    );
-    const preset = computed(() => RMB_BUTTON_PRESETS[mergedVariant.value]);
-
-    const mergedButtonProps = computed(() => ({
-      type: props.type || buttonProps.value?.type || preset.value.type || "default",
-      size: props.size || buttonProps.value?.size || preset.value.size || "medium",
-      plain: props.plain ?? buttonProps.value?.plain ?? preset.value.plain ?? false,
-      round: props.round ?? buttonProps.value?.round ?? preset.value.round ?? false,
-      block: props.block ?? buttonProps.value?.block ?? preset.value.block ?? false,
-    }));
-
-    const mergedClass = computed(() => [
-      "eli-rmb-button",
-      `eli-rmb-button--${mergedVariant.value}`,
-    ]);
-
-    const mergedStyle = computed(() => ({
-      ...(preset.value.cssVars || {}),
-      ...(props.customStyle || {}),
-    }));
-
-    function handleClick(event) {
-      emit("click", event);
-    }
-
-    return {
-      buttonProps,
-      disabled,
-      loading,
-      mergedButtonProps,
-      mergedClass,
-      mergedStyle,
-      passThroughAttrs: attrs,
-      handleClick,
-    };
-  },
-};
-</script>
-```
+<<< ../../vue-elite-ui/components/rongmeibao/eli-rmb-button/eli-rmb-button.vue
 
 ## API
 
@@ -207,8 +122,8 @@ export default {
 | round | 是否圆角 | `boolean` | `undefined` |
 | block | 是否块级按钮 | `boolean` | `undefined` |
 | text | 兼容旧用法，等价于 `variant="text"` | `boolean` | `undefined` |
-| disabled | 禁用 | `boolean` | `false` |
-| loading | 加载态 | `boolean` | `false` |
+| disabled | 禁用；优先级为显式参数、button-props、预设、全局配置 | `boolean` | `false` |
+| loading | 加载态；优先级为显式参数、button-props、预设、全局配置 | `boolean` | `false` |
 | button-props | 透传给底层 `EliButton` 的补充参数 | `object` | `{}` |
 | custom-style | 最终样式覆盖，支持覆盖荣煤宝 CSS 变量 | `string \| object` | - |
 

@@ -3,20 +3,19 @@
     <Transition name="eli-backtop-fade">
       <button
         v-if="shouldShow"
+        v-bind="$attrs"
         :class="rootClass"
-        :style="rootStyle"
+        :style="[rootStyle, $attrs.style]"
         type="button"
         @click="handleClick"
       >
-        <slot>
-          <span v-if="$slots.prefix" class="eli-backtop__prefix">
-            <slot name="prefix" />
-          </span>
-          <span class="eli-backtop__content">顶部</span>
-          <span v-if="$slots.suffix" class="eli-backtop__suffix">
-            <slot name="suffix" />
-          </span>
-        </slot>
+        <span v-if="$slots.prefix" class="eli-backtop__prefix">
+          <slot name="prefix" />
+        </span>
+        <span class="eli-backtop__content"><slot>顶部</slot></span>
+        <span v-if="$slots.suffix" class="eli-backtop__suffix">
+          <slot name="suffix" />
+        </span>
       </button>
     </Transition>
   </Teleport>
@@ -32,6 +31,7 @@ const { name, bem } = createNamespace("backtop");
 
 export default {
   name,
+  inheritAttrs: false,
   props: {
     target: {
       type: [String, Object],
@@ -85,7 +85,7 @@ export default {
   },
   emits: ["click", "show", "hide"],
   setup(props, { emit }) {
-    const { componentConfig } = useConfig("backtop");
+    const { componentConfig, globalConfig } = useConfig("backtop");
 
     const currentTarget = ref(null);
     const currentContainer = ref(null);
@@ -126,7 +126,7 @@ export default {
     const mergedZIndex = computed(() =>
       props.zIndex !== undefined
         ? props.zIndex
-        : componentConfig.value.zIndex,
+        : (componentConfig.value.zIndex ?? (globalConfig.zIndex + 400)),
     );
     const shouldShow = computed(() =>
       props.visible !== undefined ? props.visible : autoVisible.value,

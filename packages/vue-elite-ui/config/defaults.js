@@ -5,7 +5,7 @@ export const defaultConfig = {
   // 主题: 'light' | 'dark' | 'auto'
   theme: "light",
 
-  // 国际化
+  // 预留语言标识，目前不自动翻译组件文案
   locale: "zh-CN",
 
   // z-index 基准值
@@ -40,7 +40,7 @@ export const defaultConfig = {
     offset: 200,
     duration: 300,
     immediate: false,
-    zIndex: 1400,
+    zIndex: undefined,
   },
 
   tag: {
@@ -82,7 +82,7 @@ export const defaultConfig = {
     offset: 200,
     duration: 300,
     immediate: false,
-    zIndex: 1400,
+    zIndex: undefined,
   },
 
   navigationBar: {

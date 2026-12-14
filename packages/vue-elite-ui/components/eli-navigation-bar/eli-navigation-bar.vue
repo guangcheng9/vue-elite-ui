@@ -68,26 +68,29 @@
       </div>
     </div>
 
-    <nav
-      v-if="normalizedTabs.length"
-      class="eli-navigation-bar__tabs"
-      aria-label="导航标签"
-    >
-      <button
-        v-for="tab in normalizedTabs"
-        :key="tab.value"
-        :class="[
-          'eli-navigation-bar__tab',
-          tab.value === currentTab ? 'eli-navigation-bar__tab--active' : '',
-        ]"
-        type="button"
-        :disabled="tab.disabled"
-        @click="handleTabClick(tab, $event)"
+    <div v-if="normalizedTabs.length" class="eli-navigation-bar__tabs-row">
+      <nav
+        class="eli-navigation-bar__tabs"
+        aria-label="导航标签"
       >
-        <span class="eli-navigation-bar__tab-text">{{ tab.label }}</span>
-      </button>
-      <slot name="tabs-extra" />
-    </nav>
+        <button
+          v-for="tab in normalizedTabs"
+          :key="tab.value"
+          :class="[
+            'eli-navigation-bar__tab',
+            tab.value === currentTab ? 'eli-navigation-bar__tab--active' : '',
+          ]"
+          type="button"
+          :disabled="tab.disabled"
+          @click="handleTabClick(tab, $event)"
+        >
+          <span class="eli-navigation-bar__tab-text">{{ tab.label }}</span>
+        </button>
+      </nav>
+      <div v-if="$slots['tabs-extra']" class="eli-navigation-bar__tabs-extra">
+        <slot name="tabs-extra" />
+      </div>
+    </div>
   </header>
 </template>
 
@@ -517,8 +520,17 @@ export default {
   border-left: 0.25rem solid transparent;
 }
 
+.eli-navigation-bar__tabs-row {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: var(--eli-navigation-bar-tabs-height);
+}
+
 .eli-navigation-bar__tabs {
   display: flex;
+  flex: 1;
+  min-width: 0;
   align-items: center;
   gap: 1.125rem;
   min-height: var(--eli-navigation-bar-tabs-height);
@@ -527,6 +539,15 @@ export default {
   overflow-y: hidden;
   box-sizing: border-box;
   scrollbar-width: none;
+}
+
+.eli-navigation-bar__tabs-extra {
+  display: flex;
+  flex: none;
+  align-items: center;
+  align-self: stretch;
+  padding-right: var(--eli-navigation-bar-padding-x);
+  background: var(--eli-navigation-bar-bg);
 }
 
 .eli-navigation-bar__tabs::-webkit-scrollbar {

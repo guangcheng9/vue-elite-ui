@@ -1,19 +1,35 @@
 <template>
-  <div v-if="visible" :class="rootClass" :style="rootStyle">
-    <!-- 图标区域 -->
-    <div v-if="type !== 'text'" class="eli-toast__icon">
-      <div v-if="type === 'loading'" class="eli-toast__loading" />
-      <span v-else-if="type === 'success'" class="eli-toast__icon-text">✓</span>
-      <span v-else-if="type === 'fail'" class="eli-toast__icon-text">✕</span>
-    </div>
+  <Teleport to="body">
+    <div
+      v-if="visible && mergedOverlay"
+      class="eli-toast__overlay"
+      aria-hidden="true"
+      @click.stop
+      @wheel.prevent
+      @touchmove.prevent
+    />
+    <div
+      v-if="visible"
+      v-bind="$attrs"
+      :class="rootClass"
+      :style="rootStyle"
+      role="status"
+    >
+      <!-- 图标区域 -->
+      <div v-if="type !== 'text'" class="eli-toast__icon">
+        <div v-if="type === 'loading'" class="eli-toast__loading" />
+        <span v-else-if="type === 'success'" class="eli-toast__icon-text">✓</span>
+        <span v-else-if="type === 'fail'" class="eli-toast__icon-text">✕</span>
+      </div>
 
-    <!-- 文本 -->
-    <span class="eli-toast__text">{{ message }}</span>
-  </div>
+      <!-- 文本 -->
+      <span class="eli-toast__text">{{ message }}</span>
+    </div>
+  </Teleport>
 </template>
 
 <script>
-import { ref, computed, watch } from "vue";
+import { ref, computed, onBeforeUnmount, watch } from "vue";
 import { createNamespace } from "../../utils/bem.js";
 import { useConfig } from "../../composables/useConfig.js";
 
@@ -21,6 +37,7 @@ const { name, bem } = createNamespace("toast");
 
 export default {
   name,
+  inheritAttrs: false,
   props: {
     // 是否显示
     show: {
@@ -103,7 +120,11 @@ export default {
 
     function startTimer() {
       clearTimer();
-      if (mergedDuration.value > 0 && props.type !== "loading") {
+      if (
+        typeof window !== "undefined"
+        && mergedDuration.value > 0
+        && props.type !== "loading"
+      ) {
         timer = setTimeout(() => {
           close();
         }, mergedDuration.value);
@@ -111,13 +132,15 @@ export default {
     }
 
     function clearTimer() {
-      if (timer) {
+      if (timer !== null) {
         clearTimeout(timer);
         timer = null;
       }
     }
 
     function close() {
+      clearTimer();
+      if (!visible.value) return;
       visible.value = false;
       emit("update:show", false);
       emit("close");
@@ -126,25 +149,44 @@ export default {
     watch(
       () => props.show,
       (val) => {
+        const wasVisible = visible.value;
         visible.value = val;
         if (val) {
           startTimer();
         } else {
           clearTimer();
+          if (wasVisible) emit("close");
         }
       },
+      { immediate: true },
     );
+
+    watch([mergedDuration, () => props.type], () => {
+      if (visible.value) startTimer();
+    });
+
+    onBeforeUnmount(clearTimer);
 
     return {
       visible,
       rootClass,
       rootStyle,
+      mergedOverlay,
     };
   },
 };
 </script>
 
 <style lang="css" scoped>
+.eli-toast__overlay {
+  position: fixed;
+  inset: 0;
+  z-index: calc(var(--eli-z-index-toast) - 1);
+  background: transparent;
+  pointer-events: auto;
+  touch-action: none;
+}
+
 .eli-toast {
   position: fixed;
   left: 50%;

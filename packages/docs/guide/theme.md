@@ -18,13 +18,21 @@ const eliteUI = createEliteUI({
 <script setup>
 import { useTheme } from "vue-elite-ui";
 
-const { theme, isDark, toggleTheme, setTheme } = useTheme();
+const { theme, resolvedTheme, isDark, toggleTheme, setTheme } = useTheme();
 </script>
 
 <template>
-  <eli-button @click="toggleTheme"> 当前主题: {{ theme }} </eli-button>
+  <div>
+    <p>主题模式：{{ theme }}；当前显示：{{ resolvedTheme }}</p>
+    <eli-button @click="toggleTheme">切换明暗主题</eli-button>
+    <eli-button @click="setTheme('auto')">跟随系统</eli-button>
+  </div>
 </template>
 ```
+
+`useTheme()` 在组件 `setup` 中读取 `createEliteUI` 注入的同一份响应式配置。`theme` 返回 `light`、`dark` 或 `auto` 模式；`resolvedTheme` 和 `isDark` 返回当前生效的外观。选择 `auto` 后，库监听系统深浅色偏好变化并在卸载时清理监听；SSR 渲染期间不会访问浏览器对象。无参数调用 `useTheme()` 应在 `app.use(createEliteUI())` 注册的应用组件中进行。
+
+首次设置主题时，库会将实际生效的 `light` 或 `dark` 写入页面根元素的 `data-theme` 属性，供内置深色 token 使用。
 
 ## 自定义主题色
 

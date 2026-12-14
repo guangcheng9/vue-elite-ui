@@ -10,7 +10,7 @@
 
 ## 基础用法
 
-默认使用带“顶部”文案的图片，尺寸为 `80rpx × 80rpx` 的设计换算值，也就是组件里的 `2.5rem × 2.5rem`。
+默认使用带“顶部”文案的图片，尺寸为 2.5rem × 2.5rem。
 
 ```vue
 <template>
@@ -90,7 +90,7 @@
 ```vue
 <template>
   <div style="height: 100rem; padding: 1rem;">
-    当前示例会在滚动超过 320px 后显示，并在容器右下角悬浮
+    当前示例会在滚动超过 320 后显示，并固定在视口右下角
   </div>
 
   <eli-rmb-backtop
@@ -131,85 +131,7 @@
 
 - `packages/vue-elite-ui/components/rongmeibao/eli-rmb-backtop/eli-rmb-backtop.vue`
 
-```vue
-<template>
-  <EliBacktop
-    v-bind="passThroughBindings"
-    :target="mergedBacktopProps.target"
-    :position-mode="mergedBacktopProps.positionMode"
-    :container="mergedBacktopProps.container"
-    :right="mergedBacktopProps.right"
-    :bottom="mergedBacktopProps.bottom"
-    :offset="mergedBacktopProps.offset"
-    :duration="mergedBacktopProps.duration"
-    :immediate="mergedBacktopProps.immediate"
-    :visible="mergedBacktopProps.visible"
-    :z-index="mergedBacktopProps.zIndex"
-    :teleport-to="mergedBacktopProps.teleportTo"
-    :custom-style="mergedStyle"
-  >
-    <slot>
-      <img
-        v-if="mergedImage"
-        :src="mergedImage"
-        :alt="mergedImageAlt"
-        class="eli-rmb-backtop__image"
-        :style="mergedImageStyle"
-      />
-    </slot>
-  </EliBacktop>
-</template>
-
-<script>
-import { computed } from "vue";
-import EliBacktop from "../../eli-backtop/eli-backtop.vue";
-import { useConfig } from "../../../composables/useConfig.js";
-import { RMB_BACKTOP_PRESETS } from "./rmb-backtop-presets.js";
-
-export default {
-  name: "EliRmbBacktop",
-  components: { EliBacktop },
-  props: {
-    variant: String,
-    image: String,
-    imageAlt: String,
-    imageStyle: [String, Object],
-    target: [String, Object],
-    positionMode: String,
-    container: [String, Object],
-    right: [String, Number],
-    bottom: [String, Number],
-    offset: Number,
-    duration: Number,
-    immediate: Boolean,
-    visible: Boolean,
-    zIndex: Number,
-    teleportTo: String,
-    backtopProps: Object,
-    customStyle: [String, Object],
-  },
-  setup(props, { attrs }) {
-    const { componentConfig } = useConfig("rmbBacktop");
-
-    const mergedVariant = computed(
-      () => props.variant || componentConfig.value.variant || "label",
-    );
-    const preset = computed(() => RMB_BACKTOP_PRESETS[mergedVariant.value]);
-
-    const mergedImage = computed(() => props.image || preset.value.image);
-    const mergedImageAlt = computed(
-      () => props.imageAlt || preset.value.imageAlt || "返回顶部",
-    );
-
-    return {
-      passThroughBindings: attrs,
-      mergedImage,
-      mergedImageAlt,
-    };
-  },
-};
-</script>
-```
+<<< ../../vue-elite-ui/components/rongmeibao/eli-rmb-backtop/eli-rmb-backtop.vue
 
 ## API
 
@@ -219,7 +141,7 @@ export default {
 | ---- | ---- | ---- | ------ |
 | variant | 荣煤宝返回顶部预设 | `'icon' \| 'label'` | `'label'` |
 | image | 自定义图片地址；传入后优先级高于内置预设 | `string` | `''` |
-| image-alt | 图片 alt 文本 | `string` | `'返回顶部'` |
+| image-alt | 图片 alt 文本 | `string` | label 为 `回到顶部`，icon 为 `返回顶部` |
 | image-style | 图片样式覆盖 | `string \| object` | - |
 | target | 监听和回滚的滚动容器 | `string \| HTMLElement` | `window` |
 | position-mode | 按钮定位模式 | `'viewport' \| 'container'` | `'viewport'` |
@@ -231,7 +153,7 @@ export default {
 | immediate | 是否立即回到顶部 | `boolean` | `false` |
 | visible | 手动控制显隐 | `boolean` | - |
 | z-index | 按钮层级 | `number` | `1400` |
-| teleport-to | 传送目标容器 | `string` | `''` |
+| teleport-to | 传送目标容器；未设置时使用底层组件和全局配置默认值 | `string` | `undefined` |
 | backtop-props | 批量传入底层 `EliBacktop` 已支持的参数，如 `offset`、`duration`、`visible`、`customStyle` 等；不建议依赖未声明字段透传 | `object` | `{}` |
 | custom-style | 按钮根节点样式覆盖 | `string \| object` | - |
 

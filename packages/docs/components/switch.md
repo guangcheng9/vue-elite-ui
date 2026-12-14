@@ -41,6 +41,7 @@ const checked = ref(true);
 ## 加载中
 
 设置 `loading` 后开关会阻止切换并显示加载图标，常用于异步操作场景。
+也可以通过 `createEliteUI({ switch: { loading: true } })` 为全部开关设置此默认值；单个组件显式传入 `:loading="false"` 可以覆盖全局默认。
 
 ```vue
 <template>

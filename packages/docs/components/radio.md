@@ -139,7 +139,7 @@ const checked = ref("a");
 
 | 参数         | 说明           | 类型                                 | 默认值     |
 | ------------ | -------------- | ------------------------------------ | ---------- |
-| v-model      | 当前选中值     | `string \| number`                   | -          |
+| v-model      | 当前选中值     | `string \| number`                   | `''`       |
 | direction    | 排列方向       | `'horizontal' \| 'vertical'`        | `'vertical'` |
 | disabled     | 禁用全部子项   | `boolean`                            | `false`    |
 | custom-style | 自定义样式     | `string \| object`                   | -          |
@@ -155,7 +155,7 @@ const checked = ref("a");
 
 | 参数           | 说明                     | 类型                         | 默认值      |
 | -------------- | ------------------------ | ---------------------------- | ----------- |
-| name           | 该项的值（必填）         | `string \| number`           | -           |
+| name           | 该项的值（组模式建议为每项提供唯一值） | `string \| number` | `''` |
 | shape          | 形状                     | `'round' \| 'square'`       | `'round'`   |
 | disabled       | 禁用                     | `boolean`                    | `false`     |
 | label-disabled | 仅点图标切换，点文字不切 | `boolean`                    | `false`     |
@@ -169,6 +169,7 @@ const checked = ref("a");
 | 事件名 | 说明     | 回调参数 |
 | ------ | -------- | -------- |
 | click  | 点击事件 | `event`  |
+| update:modelValue | 独立使用时值变化触发 | `value` |
 
 ### Radio Slots
 

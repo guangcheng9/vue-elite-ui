@@ -13,7 +13,7 @@
     <div class="eli-switch__track" :style="trackStyle">
       <div class="eli-switch__node" :style="nodeStyle">
         <slot name="node" :checked="isChecked">
-          <span v-if="loading" class="eli-switch__loading" />
+          <span v-if="mergedLoading" class="eli-switch__loading" />
         </slot>
       </div>
     </div>
@@ -147,6 +147,7 @@ export default {
       nodeStyle,
       isChecked,
       isDisabled,
+      mergedLoading,
       toggle,
       handleClick,
     };

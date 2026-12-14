@@ -1,7 +1,7 @@
 <template>
   <div :class="rootClass" :style="rootStyle" @click="handleClick">
     <div
-      v-if="labelPosition === 'left'"
+      v-if="mergedLabelPosition === 'left'"
       class="eli-radio__label"
       :class="{ 'is-disabled': isDisabled }"
       @click.stop="handleLabelClick"
@@ -43,7 +43,7 @@
     </div>
 
     <div
-      v-if="labelPosition === 'right'"
+      v-if="mergedLabelPosition === 'right'"
       class="eli-radio__label"
       :class="{ 'is-disabled': isDisabled }"
       @click.stop="handleLabelClick"

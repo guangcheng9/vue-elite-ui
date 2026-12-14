@@ -1,0 +1,134 @@
+import assert from "node:assert/strict";
+import { createRequire } from "node:module";
+const require = createRequire(new URL("../packages/docs/package.json", import.meta.url));
+const { compileScript, compileTemplate, parse } = require("vue/compiler-sfc");
+import { buildPhonePreviewSource } from "../packages/docs/.vitepress/theme/phonePreviewSource.js";
+import { defaultPreviewRegistry } from "../packages/docs/.vitepress/theme/previewRegistry/default.js";
+
+const cases = [
+  ["button", { type: "danger", size: "small", loading: true, block: true, customStyle: true }],
+  ["tag", { type: "primary", size: "large", closeable: true, visible: true, customStyle: true }],
+  ["tag", { type: "info", useText: true, closeable: true, visible: false }],
+  ...["text", "success", "fail", "loading"].map((type) => ["toast", { type, position: "bottom", noDuration: type === "loading", customStyle: true }]),
+  ...[20, 30, 40].flatMap((size) =>
+    ["circular", "spinner"].map((type) => ["loading", { type, size: String(size), color: true, text: true, textSize: true, textColor: true, vertical: true, customStyle: true, slot: true }]),
+  ),
+  ...["top", "bottom", "left", "right", "center"].map((position) => ["popup", { position, useHeight: ["top", "bottom"].includes(position), useWidth: ["left", "right"].includes(position), customStyle: true, closeable: true, slow: true }]),
+  ["backtop", { positionMode: "viewport", right: "1rem", bottom: "1rem", prefix: true, suffix: true, manualVisible: true, visible: true, customStyle: true }],
+  ["backtop", { positionMode: "container", right: "2rem", bottom: "4rem", offset: 320, immediate: true }],
+  ...["icon", "label", "container", "custom"].map((activeScene) => ["rongmeibao-backtop", { activeScene }]),
+  ...["main", "text", "group", "footerPrimary", "override"].map((activeScene) => ["rongmeibao-button", { activeScene }]),
+  ["rongmeibao-button", { activeScene: "main" }],
+  ["navigation-bar", { title: "标题", titleAlign: "center", actionMode: "text", tabs: true, activeTab: "todo-5", showBack: true, titleArrow: true }],
+  ["radio", { shape: "square", direction: "horizontal", activeName: "c", disabled: true, labelLeft: true, checkedColor: true, customStyle: true }],
+  ["checkbox", { direction: "horizontal", selectedNames: ["a", "c"], disabled: true, labelLeft: true, checkedColor: true, customStyle: true }],
+  ["switch", { size: "large", checked: false, disabled: true, loading: true, activeColor: true, inactiveColor: true, customStyle: true }],
+];
+
+for (const [type, descriptor] of Object.entries(defaultPreviewRegistry)) {
+  const initial = descriptor.createState();
+  cases.push([type, descriptor.toSourceState(initial)]);
+  const enabled = Object.fromEntries(
+    descriptor.controls.filter((control) => control.kind === "toggle").map((control) => [control.key, true]),
+  );
+  cases.push([type, descriptor.toSourceState({ ...initial, ...enabled })]);
+  for (const control of descriptor.controls) {
+    const values = control.kind === "toggle" ? [false, true] : control.items;
+    for (const value of values) {
+      cases.push([type, descriptor.toSourceState({ ...initial, [control.key]: value })]);
+      cases.push([type, descriptor.toSourceState({ ...initial, ...enabled, [control.key]: value })]);
+    }
+  }
+}
+
+for (const [type, state] of cases) {
+  const filename = `${type}.vue`;
+  const source = buildPhonePreviewSource(type, state);
+  const parsed = parse(source, { filename });
+  assert.equal(parsed.errors.length, 0, `${filename}: SFC parse failed: ${parsed.errors.map((error) => error.message).join(", ")}`);
+
+  const script = compileScript(parsed.descriptor, { id: type });
+  const template = compileTemplate({
+    source: parsed.descriptor.template.content,
+    filename,
+    id: type,
+    compilerOptions: { bindingMetadata: script.bindings },
+  });
+  assert.equal(template.errors.length, 0, `${filename}: template compilation failed: ${template.errors.map((error) => error.message).join(", ")}`);
+  assert.doesNotMatch(parsed.descriptor.template.content, /<template>/, `${filename}: nested root template must not hide its children`);
+  for (const [, tag] of parsed.descriptor.template.content.matchAll(/<(eli-[a-z-]+)(?=[\s/>])/g)) {
+    const component = tag.split("-").map((part) => part[0].toUpperCase() + part.slice(1)).join("");
+    assert.ok(script.bindings[component], `${filename}: missing component import for ${tag}`);
+  }
+}
+
+const switchSource = buildPhonePreviewSource("switch", {
+  size: "medium",
+  checked: true,
+  customStyle: true,
+});
+assert.match(switchSource, /'--eli-switch-node-bg':/, "CSS custom property keys must be quoted in generated JavaScript");
+
+const closedTagSource = buildPhonePreviewSource("tag", {
+  type: "primary",
+  size: "medium",
+  closeable: true,
+  visible: false,
+});
+assert.match(closedTagSource, /tagVisible\.value = false/, "closing a tag must update the source state");
+assert.match(closedTagSource, /v-if="!tagVisible"/, "the source must expose a way to restore the closed tag");
+
+const backtopSource = buildPhonePreviewSource("backtop", {
+  positionMode: "viewport",
+  right: "1rem",
+  bottom: "1rem",
+  offset: 200,
+  duration: 300,
+  prefix: true,
+  suffix: true,
+  manualVisible: true,
+  visible: true,
+});
+assert.match(backtopSource, /bottom="1rem"/, "the preview's default bottom position must be explicit in generated source");
+assert.match(backtopSource, /<template #prefix>↑<\/template>/);
+assert.match(backtopSource, /<template #suffix>TOP<\/template>/);
+assert.doesNotMatch(backtopSource, />顶部</, "named Backtop slots must not be suppressed by default slot content");
+
+const radioSource = buildPhonePreviewSource("radio", {
+  shape: "round", direction: "vertical", activeName: "c",
+});
+assert.match(radioSource, /const checked = ref\("c"\)/, "the source must retain the current Radio selection");
+const rmbSource = buildPhonePreviewSource("rongmeibao-button", { activeScene: "main" });
+assert.equal([...rmbSource.matchAll(/variant="(?:primary|primary-solid|secondary)" block/g)].length, 3);
+
+const tagState = defaultPreviewRegistry.tag.createState();
+const tag = defaultPreviewRegistry.tag.render(tagState)[0];
+tag.children.find((child) => child?.props?.class === "eli-demo-tag__close").props.onClick({ stopPropagation() {} });
+assert.equal(tagState.visible, false, "closing the preview tag must remove it");
+defaultPreviewRegistry.tag.render(tagState)[0].props.onClick();
+assert.equal(tagState.visible, true, "the preview restore action must show the tag again");
+
+const previousWindow = globalThis.window;
+let timerDelay;
+globalThis.window = { setTimeout(callback, delay) { timerDelay = delay; return 1; }, clearTimeout() {} };
+try {
+  const toastState = defaultPreviewRegistry.toast.createState();
+  defaultPreviewRegistry.toast.render(toastState)[0].props.onClick();
+  assert.equal(timerDelay, 2000, "Toast preview duration must equal the component default");
+} finally {
+  if (previousWindow === undefined) delete globalThis.window;
+  else globalThis.window = previousWindow;
+}
+
+const loadingState = defaultPreviewRegistry.loading.createState();
+const loading = defaultPreviewRegistry.loading.render(loadingState)[0];
+assert.equal(loading.children[0].props.style.width, "1.875rem");
+assert.match(buildPhonePreviewSource("loading", defaultPreviewRegistry.loading.toSourceState(loadingState)), /size="1.875rem"/);
+for (const [position, attribute, value] of [["bottom", "height", "12rem"], ["right", "width", "14rem"]]) {
+  const popupState = { ...defaultPreviewRegistry.popup.createState(), position, useHeight: true, useWidth: true };
+  const popup = defaultPreviewRegistry.popup.render(popupState).at(-1);
+  assert.equal(popup.props.style[attribute], value);
+  assert.ok(buildPhonePreviewSource("popup", defaultPreviewRegistry.popup.toSourceState(popupState)).includes(`${attribute}="${value}"`));
+}
+
+console.log(`Compiled ${cases.length} generated SFC cases and passed preview-source assertions.`);

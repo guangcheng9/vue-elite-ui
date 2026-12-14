@@ -163,9 +163,10 @@ const checked = ref(["a"]);
 
 ### Checkbox Events
 
-| 事件名 | 说明     | 回调参数 |
-| ------ | -------- | -------- |
-| click  | 点击事件 | `event`  |
+| 事件名 | 说明 | 回调参数 |
+| ------ | ---- | -------- |
+| update:modelValue | 单独使用时，选中状态变化时触发 | `checked`（布尔值） |
+| click | 点击事件 | `event` |
 
 ### Checkbox Slots
 

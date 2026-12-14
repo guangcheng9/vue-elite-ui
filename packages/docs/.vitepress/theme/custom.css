@@ -703,10 +703,10 @@
 .eli-demo-loading__icon {
   width: 2.125rem;
   height: 2.125rem;
-  border: 3px solid #4361ee;
+  border: 0.125rem solid currentColor;
   border-top-color: transparent;
   border-radius: 50%;
-  animation: phone-preview-rotate 0.9s linear infinite;
+  animation: phone-preview-rotate 0.8s linear infinite;
 }
 
 .eli-demo-loading__icon--success {
@@ -1881,4 +1881,6 @@
   background: rgba(67, 97, 238, 0.06);
   padding: 0.75rem;
   border-radius: 0.5rem;
+  --eli-switch-node-bg: #ffffff;
+  box-shadow: 0 0.25rem 0.75rem rgba(67, 97, 238, 0.18);
 }

@@ -166,7 +166,7 @@ function buildToastPreview(state) {
         if (!state.noDuration && state.type !== "loading") {
           state.toastTimer = window.setTimeout(() => {
             state.visible = false;
-          }, 1600);
+          }, 2000);
         }
       },
     }),
@@ -203,7 +203,7 @@ function buildToastPreview(state) {
               `eli-demo-toast--${state.position}`,
             ],
             style: state.customStyle
-              ? { backgroundColor: "#7c3aed", borderRadius: "18px" }
+              ? { backgroundColor: "#7c3aed", borderRadius: "1.125rem" }
               : {},
           },
           [
@@ -229,18 +229,18 @@ function buildToastPreview(state) {
 function buildLoadingPreview(state) {
   const loadingStyle = {
     color: state.color ? "#2ec4b6" : "#4361ee",
-    padding: state.customStyle ? "14px" : "",
+    padding: state.customStyle ? "0.875rem" : "",
     background: state.customStyle ? "rgba(67, 97, 238, 0.08)" : "",
-    borderRadius: state.customStyle ? "12px" : "",
+    borderRadius: state.customStyle ? "0.75rem" : "",
   };
 
   const loadingIconStyle = {
-    width: `${Number(state.size) * 1.2}px`,
-    height: `${Number(state.size) * 1.2}px`,
+    width: `${Number(state.size) / 16}rem`,
+    height: `${Number(state.size) / 16}rem`,
   };
 
   const textStyle = {
-    fontSize: state.textSize ? "18px" : "",
+    fontSize: state.textSize ? "1.125rem" : "",
     color: state.textColor ? "#e63946" : "",
   };
 
@@ -282,7 +282,7 @@ function buildPopupPreview(state) {
   ];
 
   const popupStyle = state.customStyle
-    ? { backgroundColor: "#f8fafc", border: "2px solid #4361ee" }
+    ? { backgroundColor: "#f8fafc", border: "0.125rem solid #4361ee" }
     : {};
 
   const popupDimensionStyle = {};
@@ -317,7 +317,7 @@ function buildPopupPreview(state) {
               },
             ],
             style: {
-              transitionDuration: state.slow ? "650ms" : "220ms",
+              transitionDuration: state.slow ? "650ms" : "300ms",
             },
             onClick: () => {
               state.hint = "click-overlay：遮罩已点击";
@@ -336,7 +336,7 @@ function buildPopupPreview(state) {
         style: [
           popupStyle,
           popupDimensionStyle,
-          { transitionDuration: state.slow ? "650ms" : "220ms" },
+          { transitionDuration: state.slow ? "650ms" : "300ms" },
         ],
       },
       [
@@ -1028,6 +1028,7 @@ export const defaultPreviewRegistry = {
       customColor: state.customColor,
       textColor: state.textColor,
       customStyle: state.customStyle,
+      visible: state.visible,
     }),
   },
   toast: {

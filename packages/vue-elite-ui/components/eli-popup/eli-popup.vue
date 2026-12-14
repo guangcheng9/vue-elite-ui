@@ -143,7 +143,7 @@ export default {
         transitionDuration: `${mergedDuration.value}ms`,
         animationDuration: `${mergedDuration.value}ms`,
       };
-      if (props.zIndex) {
+      if (props.zIndex !== undefined) {
         style.zIndex = props.zIndex;
       }
       if (
@@ -171,7 +171,7 @@ export default {
       const style = {
         animationDuration: `${mergedDuration.value}ms`,
       };
-      if (props.zIndex) {
+      if (props.zIndex !== undefined) {
         style.zIndex = props.zIndex - 1;
       }
       if (typeof props.overlayStyle === "string") {
@@ -191,8 +191,8 @@ export default {
     }
 
     function handleClose() {
+      if (!props.show) return;
       emit("update:show", false);
-      emit("close");
     }
 
     watch(
@@ -200,6 +200,8 @@ export default {
       (val) => {
         if (val) {
           emit("open");
+        } else {
+          emit("close");
         }
       },
     );

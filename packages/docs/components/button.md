@@ -82,6 +82,8 @@
 
 ## 禁用状态
 
+也可以通过 `createEliteUI({ button: { disabled: true } })` 设置全局默认禁用状态；单个按钮显式传入 `:disabled="false"` 可以覆盖全局默认。
+
 ```vue
 <template>
   <div style="display: flex; gap: 0.5rem;">

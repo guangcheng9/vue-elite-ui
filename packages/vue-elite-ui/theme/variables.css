@@ -143,8 +143,9 @@
   --eli-easing: cubic-bezier(0.4, 0, 0.2, 1);
 
   /* ========== z-index ========== */
-  --eli-z-index-popup: 1000;
-  --eli-z-index-overlay: 999;
-  --eli-z-index-loading: 1100;
-  --eli-z-index-toast: 1200;
+  --eli-z-index-base: 1000;
+  --eli-z-index-popup: var(--eli-z-index-base);
+  --eli-z-index-overlay: calc(var(--eli-z-index-base) - 1);
+  --eli-z-index-loading: calc(var(--eli-z-index-base) + 100);
+  --eli-z-index-toast: calc(var(--eli-z-index-base) + 200);
 }

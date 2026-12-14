@@ -24,6 +24,8 @@
 
 ## prefix / suffix 插槽
 
+`default` 插槽替换中间文案，可与 `prefix` 和 `suffix` 同时使用；不传默认插槽时显示“顶部”。
+
 ```vue
 <template>
   <div style="height: 87.5rem; padding: 1rem;">
@@ -204,6 +206,6 @@ const visible = ref(true);
 
 | 名称 | 说明 |
 | --- | --- |
-| default | 自定义完整内容 |
+| default | 自定义中间内容，默认“顶部”，可与 prefix/suffix 同时使用 |
 | prefix | 前置内容 |
 | suffix | 后置内容 |

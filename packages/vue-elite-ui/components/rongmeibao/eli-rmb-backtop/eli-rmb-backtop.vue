@@ -38,8 +38,6 @@ import {
   RMB_BACKTOP_VARIANTS,
 } from "./rmb-backtop-presets.js";
 
-const FORWARDED_ATTR_BLACKLIST = new Set(["class", "style"]);
-
 function styleObjectToString(styleObject) {
   return Object.entries(styleObject)
     .map(([key, value]) => `${key}: ${value}`)
@@ -137,7 +135,7 @@ export default {
     },
     teleportTo: {
       type: String,
-      default: "",
+      default: undefined,
     },
     backtopProps: {
       type: Object,
@@ -150,7 +148,7 @@ export default {
   },
   emits: ["click", "show", "hide"],
   setup(props, { attrs, emit }) {
-    const { componentConfig } = useConfig("rmbBacktop");
+    const { componentConfig, globalConfig } = useConfig("rmbBacktop");
 
     const mergedVariant = computed(
       () => props.variant || componentConfig.value.variant || "label",
@@ -184,7 +182,12 @@ export default {
           false,
         ),
         visible: pickValue(props.visible, extraProps.visible, config.visible),
-        zIndex: pickValue(props.zIndex, extraProps.zIndex, config.zIndex, 1400),
+        zIndex: pickValue(
+          props.zIndex,
+          extraProps.zIndex,
+          config.zIndex,
+          (globalConfig.zIndex ?? 1000) + 400,
+        ),
         teleportTo: pickValue(
           props.teleportTo,
           extraProps.teleportTo,
@@ -230,13 +233,7 @@ export default {
         props.imageStyle,
       ));
 
-    const passThroughBindings = computed(() => ({
-      ...Object.fromEntries(
-        Object.entries(attrs).filter(
-          ([key]) => !FORWARDED_ATTR_BLACKLIST.has(key),
-        ),
-      ),
-    }));
+    const passThroughBindings = computed(() => ({ ...attrs }));
 
     function handleClick(event) {
       emit("click", event);

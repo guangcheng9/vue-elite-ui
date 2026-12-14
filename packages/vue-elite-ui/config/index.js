@@ -10,7 +10,12 @@ export const ELITE_UI_CONFIG_KEY = '__ELITE_UI_CONFIG__'
  * 深度合并对象
  */
 function deepMerge(target, source) {
-  const result = { ...target }
+  const result = Object.fromEntries(Object.entries(target).map(([key, value]) => [
+    key,
+    value && typeof value === 'object' && !Array.isArray(value)
+      ? deepMerge(value, {})
+      : Array.isArray(value) ? [...value] : value,
+  ]))
   for (const key of Object.keys(source)) {
     if (
       source[key] &&

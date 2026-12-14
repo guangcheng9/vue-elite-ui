@@ -4,6 +4,8 @@
  */
 import { ELITE_UI_CONFIG_KEY, createConfig } from './config/index.js'
 import { defaultConfig } from './config/defaults.js'
+import { watch } from 'vue'
+import { createThemeController } from './composables/useTheme.js'
 
 // 导入主题样式
 import './theme/variables.css'
@@ -61,6 +63,35 @@ export function createEliteUI(options = {}) {
     install(app) {
       // 注入全局配置
       app.provide(ELITE_UI_CONFIG_KEY, config)
+
+      const theme = createThemeController(config)
+      theme.start()
+      const rootStyle = typeof document === 'undefined' ? null : document.documentElement.style
+      const previousZIndex = rootStyle?.getPropertyValue('--eli-z-index-base') || ''
+      const previousZIndexPriority = previousZIndex
+        ? rootStyle.getPropertyPriority('--eli-z-index-base')
+        : ''
+      const stopZIndex = typeof document === 'undefined' ? () => {} : watch(
+        () => config.zIndex,
+        (value) => {
+          const base = Number.isFinite(value) ? value : defaultConfig.zIndex
+          document.documentElement.style.setProperty('--eli-z-index-base', String(base))
+        },
+        { immediate: true, flush: 'sync' },
+      )
+      const unmount = app.unmount
+      app.unmount = function (...args) {
+        theme.stop()
+        stopZIndex()
+        if (rootStyle) {
+          if (previousZIndex) {
+            rootStyle.setProperty('--eli-z-index-base', previousZIndex, previousZIndexPriority)
+          } else {
+            rootStyle.removeProperty('--eli-z-index-base')
+          }
+        }
+        return unmount.apply(this, args)
+      }
 
       // 注册全局组件
       components.forEach((component) => {

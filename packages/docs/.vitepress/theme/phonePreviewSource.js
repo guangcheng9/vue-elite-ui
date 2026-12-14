@@ -8,14 +8,24 @@ function indent(text, spaces = 2) {
 function formatObjectLiteral(objectValue) {
   const entries = Object.entries(objectValue);
   if (!entries.length) return "{}";
-  const lines = entries.map(([key, value]) => `  ${key}: ${value},`);
+  const lines = entries.map(([key, value]) => {
+    const property = /^[A-Za-z_$][\w$]*$/.test(key)
+      ? key
+      : `'${key.replaceAll("\\", "\\\\").replaceAll("'", "\\'")}'`;
+    return `  ${property}: ${value},`;
+  });
   return `{\n${lines.join("\n")}\n}`;
 }
 
 function wrapSfc(template, scriptLines = []) {
-  const scriptContent = scriptLines.length
-    ? scriptLines.join("\n")
-    : "// 当前示例无需额外脚本逻辑";
+  template = template.trim().replace(/^<template>\s*([\s\S]*?)\s*<\/template>$/, "$1");
+  const components = [...new Set([...template.matchAll(/<(eli-[a-z-]+)(?=[\s/>])/g)].map((match) => match[1]))]
+    .map((tag) => tag.split("-").map((part) => part[0].toUpperCase() + part.slice(1)).join(""));
+  const imports = components.length
+    ? [`import { ${components.join(", ")} } from 'vue-elite-ui';`, "import 'vue-elite-ui/style.css';"]
+    : [];
+  const scriptContent = [...imports, ...scriptLines].join("\n")
+    || "// 当前示例无需额外脚本逻辑";
 
   return `<template>
 ${template}
@@ -64,6 +74,7 @@ ${indent(attrs, 2)}
 
 function buildTagSource(state) {
   const attrs = buildAttrs([
+    `v-if="tagVisible"`,
     state.type !== "default" ? `type="${state.type}"` : "",
     state.size !== "medium" ? `size="${state.size}"` : "",
     state.plain ? "plain" : "",
@@ -83,11 +94,18 @@ function buildTagSource(state) {
   ]);
 
   const content = state.useText ? "" : "\n  标签内容\n";
-  const template = `<eli-tag
+  const template = `<div>
+  <eli-tag
 ${indent(attrs, 2)}
->${content}</eli-tag>`;
+>${content}</eli-tag>
+  <eli-button v-if="!tagVisible" @click="tagVisible = true">恢复标签</eli-button>
+</div>`;
 
   const scriptLines = [
+    "import { ref } from 'vue';",
+    "",
+    `const tagVisible = ref(${state.visible !== false});`,
+    "",
     "function handleClick(event) {",
     "  console.log('tag click', event);",
     "}",
@@ -97,6 +115,7 @@ ${indent(attrs, 2)}
     scriptLines.push(
       "",
       "function handleClose(event) {",
+      "  tagVisible.value = false;",
       "  console.log('tag close', event);",
       "}",
     );
@@ -108,17 +127,17 @@ ${indent(attrs, 2)}
 function buildLoadingSource(state) {
   const attrs = buildAttrs([
     state.type !== "circular" ? `type="${state.type}"` : "",
-    state.size !== "30" ? `:size="${state.size}"` : "",
+    `size="${Number(state.size) / 16}rem"`,
     state.color ? `color="#2ec4b6"` : "",
     state.text ? `text="加载中..."` : "",
-    state.textSize ? `:text-size="18"` : "",
+    state.textSize ? `text-size="1.125rem"` : "",
     state.textColor ? `text-color="#e63946"` : "",
     state.vertical ? "vertical" : "",
     state.customStyle
       ? `:custom-style="${formatObjectLiteral({
-          padding: `'14px'`,
+          padding: `'0.875rem'`,
           background: `'rgba(67, 97, 238, 0.08)'`,
-          borderRadius: `'12px'`,
+          borderRadius: `'0.75rem'`,
         })}"`
       : "",
   ]);
@@ -142,12 +161,12 @@ function buildToastSource(state) {
     state.customStyle
       ? `:custom-style="${formatObjectLiteral({
           backgroundColor: `'#7c3aed'`,
-          borderRadius: `'18px'`,
+          borderRadius: `'1.125rem'`,
         })}"`
       : "",
   ]);
 
-  const closeButton = state.noDuration
+  const closeButton = state.noDuration || state.type === "loading"
     ? `\n\n<button type="button" @click="showToast = false">关闭 Toast</button>`
     : "";
 
@@ -165,10 +184,10 @@ ${indent(attrs, 4)}
 function buildPopupSource(state) {
   const dimensionAttrs = [];
   if (state.useHeight && ["top", "bottom"].includes(state.position)) {
-    dimensionAttrs.push(`height="16rem"`);
+    dimensionAttrs.push(`height="12rem"`);
   }
   if (state.useWidth && ["left", "right"].includes(state.position)) {
-    dimensionAttrs.push(`width="18rem"`);
+    dimensionAttrs.push(`width="14rem"`);
   }
 
   const attrs = buildAttrs([
@@ -188,7 +207,7 @@ function buildPopupSource(state) {
     state.customStyle
       ? `:custom-style="${formatObjectLiteral({
           backgroundColor: `'#f8fafc'`,
-          border: `'2px solid #4361ee'`,
+          border: `'0.125rem solid #4361ee'`,
         })}"`
       : "",
     ...dimensionAttrs,
@@ -203,7 +222,7 @@ function buildPopupSource(state) {
   <eli-popup
 ${indent(attrs, 4)}
   >
-    <div style="padding: 24px 18px 28px;">
+    <div style="padding: 1.5rem 1.125rem 1.75rem;">
       <strong>{{ popupTitle }}</strong>
       <p>{{ popupDescription }}</p>
       <eli-button block type="primary" @click="showPopup = false">确认</eli-button>
@@ -242,7 +261,7 @@ function buildBacktopSource(state) {
     state.duration !== 300 ? `:duration="${state.duration}"` : "",
     state.immediate ? "immediate" : "",
     state.right !== "1rem" ? `right="${state.right}"` : "",
-    state.bottom !== "1rem" ? `bottom="${state.bottom}"` : "",
+    state.bottom !== "5rem" ? `bottom="${state.bottom}"` : "",
     state.manualVisible ? `:visible="${state.visible}"` : "",
     state.customStyle
       ? `:custom-style="${formatObjectLiteral({
@@ -285,7 +304,6 @@ function buildBacktopSource(state) {
   if (state.prefix) {
     slotLines.push("  <template #prefix>↑</template>");
   }
-  slotLines.push("  顶部");
   if (state.suffix) {
     slotLines.push("  <template #suffix>TOP</template>");
   }
@@ -356,7 +374,7 @@ ${indent(attrs, 2)}
     scriptLines.push(
       "import { ref } from 'vue';",
       "",
-      "const activeTab = ref('selected');",
+      `const activeTab = ref(${JSON.stringify(state.activeTab || "selected")});`,
       "const tabs = [",
       "  { label: '已选', value: 'selected' },",
       "  { label: '未选', value: 'todo-1' },",
@@ -413,9 +431,9 @@ function buildRongmeibaoButtonSource(state) {
   if (state.activeScene === "main") {
     return wrapSfc(`<template>
   <div style="display: grid; gap: 0.75rem; max-width: 20rem;">
-    <eli-rmb-button variant="primary">强按钮</eli-rmb-button>
-    <eli-rmb-button variant="primary-solid">强按钮</eli-rmb-button>
-    <eli-rmb-button variant="secondary">次按钮</eli-rmb-button>
+    <eli-rmb-button variant="primary" block>强按钮</eli-rmb-button>
+    <eli-rmb-button variant="primary-solid" block>强按钮</eli-rmb-button>
+    <eli-rmb-button variant="secondary" block>次按钮</eli-rmb-button>
   </div>
 </template>`);
   }
@@ -486,6 +504,7 @@ function buildRongmeibaoButtonSource(state) {
   <div style="display: grid; gap: 0.75rem; max-width: 20rem;">
     <eli-rmb-button
       variant="primary"
+      block
       :custom-style="{
         '--eli-rmb-button-radius': '0.75rem',
         '--eli-rmb-button-bg': 'linear-gradient(90deg, #f97316 0%, #ef4444 100%)',
@@ -496,6 +515,7 @@ function buildRongmeibaoButtonSource(state) {
 
     <eli-rmb-button
       variant="secondary"
+      block
       :button-props="{ color: '#D81F06' }"
       :custom-style="{
         '--eli-rmb-button-border': '#D81F06',
@@ -731,7 +751,7 @@ ${radioLines.join("\n")}
   return wrapSfc(template, [
     "import { ref } from 'vue';",
     "",
-    "const checked = ref('a');",
+    `const checked = ref(${JSON.stringify(state.activeName || "a")});`,
   ]);
 }
 
@@ -796,7 +816,7 @@ function buildSwitchSource(state) {
           background: `'rgba(67, 97, 238, 0.06)'`,
           borderRadius: `'0.5rem'`,
           boxShadow: `'0 0.25rem 0.75rem rgba(67, 97, 238, 0.18)'`,
-          '--eli-switch-active-color': `'#2ec4b6'`,
+          '--eli-switch-node-bg': `'#ffffff'`,
         })}"`
       : "",
     `@change="handleChange"`,
