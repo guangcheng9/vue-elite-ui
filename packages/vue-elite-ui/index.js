@@ -25,6 +25,8 @@ import EliCell from './components/eli-cell/eli-cell.vue'
 import EliCellGroup from './components/eli-cell-group/eli-cell-group.vue'
 import EliDivider from './components/eli-divider/eli-divider.vue'
 import EliSkeleton from './components/eli-skeleton/eli-skeleton.vue'
+import EliImage from './components/eli-image/eli-image.vue'
+import EliImagePreview from './components/eli-image-preview/eli-image-preview.vue'
 import EliList from './components/eli-list/eli-list.vue'
 import EliCityPicker from './components/eli-city-picker/eli-city-picker.vue'
 import EliRmbCityPicker from './components/rongmeibao/eli-rmb-city-picker/eli-rmb-city-picker.vue'
@@ -73,6 +75,8 @@ const components = [
   EliCellGroup,
   EliDivider,
   EliSkeleton,
+  EliImage,
+  EliImagePreview,
   EliList,
   EliRmbButton,
   EliRmbBacktop,
@@ -179,6 +183,8 @@ export {
   EliCellGroup,
   EliDivider,
   EliSkeleton,
+  EliImage,
+  EliImagePreview,
   EliList,
   EliRmbButton,
   EliRmbBacktop,

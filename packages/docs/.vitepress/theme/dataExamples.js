@@ -24,6 +24,10 @@ const definitions = {
     { dashed: false, accent: false, compact: false }],
   skeleton: ['Skeleton', [['orders', '运单列表'], ['custom', '自定义占位']],
     { loading: true, animated: true, avatar: true, title: true }],
+  image: ['Image', [['crop', '裁剪与圆角'], ['error', '失败重试']],
+    { contain: false, right: false, lazy: false, recovered: false }],
+  'image-preview': ['ImagePreview', [['proofs', '运单凭证'], ['upload', '上传联动'], ['error', '异常状态']],
+    { show: false, index: 0, loop: false, emptyGallery: false, notice: '' }],
   list: ['List', [['none', '不分页'], ['manual', '分页 · 页面控制'], ['client', '前端分页'], ['server', '后端分页'], ['more', '追加与重试']],
     { status: 0, pages: { manual: 1, client: 1, server: 1 }, autoLoad: false }],
   dialog: ['Dialog', [['remove', '删除确认'], ['notice', '单按钮提示'], ['async', '异步重试']],
@@ -43,6 +47,7 @@ const flags = {
   clearable: '可清空', showCancel: '显示取消', autosize: '自动增高', showCount: '字数统计', readonly: '只读',
   dashed: '虚线', accent: '主题色', compact: '紧凑间距',
   loading: '加载中', animated: '动画', avatar: '头像', title: '标题',
+  contain: '完整显示', right: '靠右对齐', lazy: '懒加载', loop: '循环切换', emptyGallery: '空列表',
   inset: '卡片模式', border: '分隔线',
   overlay: '点遮罩关闭', stretch: '等分宽度', showZero: '显示零值', hidden: '隐藏徽标', autoLoad: '自动加载',
   required: '必填', searchable: '搜索', simulate: '模拟失败与重试', marked: '按月标记', weekdays: '禁选周末', disabled: '禁用',
@@ -52,7 +57,7 @@ export function dataPreviews(business) {
     .map(([type, [name, scenes, initial]]) => {
       const load = examples[`./dataExamples/${name}.vue`]
       const component = load && defineAsyncComponent(load)
-      const defaults = ['badge', 'cell-group', 'divider', 'skeleton'].includes(type) ? {} : { disabled: false }
+      const defaults = ['badge', 'cell-group', 'divider', 'skeleton', 'image', 'image-preview'].includes(type) ? {} : { disabled: false }
       const createState = () => ({ activeScene: scenes[0][0], ...defaults, ...JSON.parse(JSON.stringify(initial || {})) })
       return [type, {
         theme: business ? 'rongmeibao' : 'default', liveExample: true, createState,
@@ -60,6 +65,8 @@ export function dataPreviews(business) {
         controls: Object.entries(flags).filter(([key]) => key in defaults || key in (initial || {})).map(([key, label]) => ({
           kind: 'toggle', key, label: key === 'disabled' && type === 'dialog' ? '禁用确认'
             : key === 'disabled' && type === 'action-sheet' ? '禁用选项' : label, when: state => {
+            if (type === 'image') return state.activeScene === 'crop' && (key !== 'right' || !state.contain)
+            if (type === 'image-preview') return key === 'loop' ? state.activeScene === 'proofs' : state.activeScene === 'error'
             if (type === 'skeleton' && key !== 'loading') return state.loading && (key === 'animated' || state.activeScene === 'orders')
             if (type === 'dialog' && key === 'disabled') return state.activeScene !== 'notice'
             if (key === 'searchable') return state.activeScene === 'offline'

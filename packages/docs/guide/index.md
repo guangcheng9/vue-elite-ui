@@ -34,6 +34,8 @@ vue-elite-ui 是一个基于 **Vue 3** 的 Vue Web 组件库，提供精致、�
 | [CellGroup](/components/cell-group) | 单元格组 |
 | [Divider](/components/divider) | 分割线 |
 | [Skeleton](/components/skeleton) | 骨架屏 |
+| [Image](/components/image) | 图片 |
+| [ImagePreview](/components/image-preview) | 图片预览 |
 | [List](/components/list) | 列表 |
 | [Tag](/components/tag) | 标签 |
 | [CityPicker](/components/city-picker) | 城市选择器 |

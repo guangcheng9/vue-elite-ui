@@ -92,6 +92,10 @@ for (const type of ['picker', 'form-item', 'form']) {
 }
 
 for (const [type, changes, binding] of [
+  ['image', { activeScene: 'crop', contain: true, lazy: true }, ':lazy="state.lazy"'],
+  ['image', { activeScene: 'error', recovered: true }, '#error="{ retry }"'],
+  ['image-preview', { activeScene: 'proofs', show: true, index: 2, loop: true }, 'v-model:index="state.index"'],
+  ['image-preview', { activeScene: 'upload', notice: '发货磅单' }, ':model-value="files"'],
   ['cell', { activeScene: 'switch', notify: false, disabled: true }, 'v-model="state.notify"'],
   ['cell-group', { activeScene: 'receipt', expanded: true, inset: false, border: false }, ':border="state.border"'],
   ['divider', { activeScene: 'vertical', dashed: true, accent: true, compact: true }, 'v-bind="options" vertical'],

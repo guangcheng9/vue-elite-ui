@@ -25,6 +25,8 @@ export const defaultConfig = {
   cellGroup: { inset: false, border: true },
   divider: { dashed: false, contentPosition: 'center' },
   skeleton: { rows: 3, animated: true },
+  image: { fit: 'cover', lazy: false },
+  imagePreview: { loop: false, maxZoom: 4 },
   list: { pageSize: 10, pageStyle: 'pager', autoLoad: false },
   dialog: { showCancel: true, cancelText: '取消', confirmText: '确定', closeOnClickOverlay: false },
   actionSheet: { cancelText: '取消', closeOnClickOverlay: true },

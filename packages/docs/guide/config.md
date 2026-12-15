@@ -31,6 +31,8 @@ const eliteUI = createEliteUI({
   cellGroup: { inset: false, border: true },
   divider: { dashed: false, contentPosition: 'center' },
   skeleton: { rows: 3, animated: true },
+  image: { fit: 'cover', lazy: false },
+  imagePreview: { loop: false, maxZoom: 4 },
   list: { pageSize: 10, pageStyle: 'pager', autoLoad: false },
   picker: { disabled: false },
   formItem: { required: false },
@@ -136,6 +138,8 @@ app.use(eliteUI);
 | [cellGroup](../components/cell-group) | `inset=false`、`border=true` | 默认铺满容器，保留行间分隔线 |
 | [divider](../components/divider) | `dashed=false`、`contentPosition='center'` | 默认实线，水平分割线的说明文字居中 |
 | [skeleton](../components/skeleton) | `rows=3`、`animated=true` | 默认三行占位，系统要求减少动态效果时停用动画 |
+| [image](../components/image) | `fit='cover'`、`lazy=false` | 默认铺满并裁剪，按需启用浏览器懒加载 |
+| [imagePreview](../components/image-preview) | `loop=false`、`maxZoom=4` | 到达首尾时停止切换，最多放大至适配尺寸的 4 倍 |
 | [list](../components/list) | `pageSize=10`、`pageStyle='pager'`、`autoLoad=false` | 分页时每页 10 条，默认上一页与下一页。仅在 `more` 模式下可自动追加 |
 
 `pagination` 默认关闭。每个列表自行选择页面控制、前端切片或后端请求，并传入自己的数据、条件和接口适配器。

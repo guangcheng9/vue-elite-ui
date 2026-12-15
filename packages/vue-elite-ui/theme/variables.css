@@ -90,6 +90,9 @@
   --eli-skeleton-row-height: .875rem;
   --eli-skeleton-gap: var(--eli-spacing-md);
 
+  --eli-image-size: 5.5rem;
+  --eli-image-preview-bg: #101116;
+  --eli-image-preview-color: #ffffff;
   --eli-tabs-height: 2.75rem;
   --eli-badge-size: 1.125rem;
   --eli-badge-bg: var(--eli-color-danger-dark);

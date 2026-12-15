@@ -7,30 +7,48 @@ export const feedbackProps = {
 }
 export const feedbackEvents = ['update:show', 'open', 'close', 'cancel', 'error']
 
-export function useFeedback(key, props, emit) {
-  const { componentConfig } = useConfig(key)
-  const panel = ref(null), pending = ref(false)
-  const overlay = computed(() => props.closeOnClickOverlay ?? componentConfig.value.closeOnClickOverlay)
-  const cancelLabel = computed(() => props.cancelText ?? componentConfig.value.cancelText)
-  let previous, controller, closing = false
+export function useDialogFocus() {
+  const panel = ref(null)
+  let previous
   const focus = node => node?.focus?.({ preventScroll: true })
   function restore() {
     focus(previous)
     previous = undefined
   }
-  function invalidate() {
-    controller?.abort()
-    controller = undefined
-    pending.value = false
-  }
-  watch(() => props.show, invalidate, { flush: 'sync' })
   watch(panel, node => {
     if (node) {
       previous = typeof document === 'undefined' ? undefined : document.activeElement
       focus(node)
     } else restore()
   }, { flush: 'post' })
-  onBeforeUnmount(() => { invalidate(); restore() })
+  onBeforeUnmount(restore)
+  function trap(event) {
+    const nodes = [...panel.value.querySelectorAll('button, input, textarea, select, a[href], [tabindex]')]
+      .filter(node => node.tabIndex >= 0 && !node.matches(':disabled') && node.getClientRects().length)
+    const first = nodes[0], last = nodes.at(-1)
+    if (!first || event.target === panel.value || event.target === (event.shiftKey ? first : last)) {
+      event.preventDefault()
+      const target = (event.shiftKey ? last : first) || panel.value
+      target.focus()
+    }
+  }
+  return { panel, focus, trap }
+}
+
+export function useFeedback(key, props, emit) {
+  const { componentConfig } = useConfig(key)
+  const { panel, focus, trap } = useDialogFocus()
+  const pending = ref(false)
+  const overlay = computed(() => props.closeOnClickOverlay ?? componentConfig.value.closeOnClickOverlay)
+  const cancelLabel = computed(() => props.cancelText ?? componentConfig.value.cancelText)
+  let controller, closing = false
+  function invalidate() {
+    controller?.abort()
+    controller = undefined
+    pending.value = false
+  }
+  watch(() => props.show, invalidate, { flush: 'sync' })
+  onBeforeUnmount(invalidate)
 
   function finish(event, ...args) {
     // Prevent another action before the parent applies the controlled show update.
@@ -70,16 +88,6 @@ export function useFeedback(key, props, emit) {
       }
     }
     if (props.show) finish(event, ...args)
-  }
-  function trap(event) {
-    const nodes = [...panel.value.querySelectorAll('button, input, textarea, select, a[href], [tabindex]')]
-      .filter(node => node.tabIndex >= 0 && !node.matches(':disabled') && node.getClientRects().length)
-    const first = nodes[0], last = nodes.at(-1)
-    if (!first || event.target === panel.value || event.target === (event.shiftKey ? first : last)) {
-      event.preventDefault()
-      const target = (event.shiftKey ? last : first) || panel.value
-      target.focus()
-    }
   }
   return { panel, pending, overlay, cancelLabel, componentConfig, cancel, run, trap }
 }

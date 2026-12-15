@@ -22,6 +22,10 @@ function decode(response) { return response.data }
 
 如果接口返回 `data.relUrl`，模型保存相对地址，只有预览时拼接 `baseUrl`。可切换成 `value-format="object"` 保留文件信息。未配置上传源时使用浏览器临时地址，提交业务表单前请配置真实上传服务。
 
+## 预览凭证
+
+点击磅单、付款凭证或上报图片即可打开 [ImagePreview](./image-preview)，支持放大和拖动核对细节。多张凭证按列表顺序浏览，切图时保留模型的原始地址。只读回显可使用 `disabled`。事件与列表变更规则见[上传预览](./upload#图片预览)。
+
 ## API
 
 | `variant` | 场景 | 文件类型 | 数量 |

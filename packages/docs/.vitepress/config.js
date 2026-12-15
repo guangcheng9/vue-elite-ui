@@ -63,6 +63,8 @@ export default defineConfig({
             { text: 'CellGroup 单元格组', link: '/components/cell-group' },
             { text: 'Divider 分割线', link: '/components/divider' },
             { text: 'Skeleton 骨架屏', link: '/components/skeleton' },
+            { text: 'Image 图片', link: '/components/image' },
+            { text: 'ImagePreview 图片预览', link: '/components/image-preview' },
             { text: 'List 列表', link: '/components/list' },
             { text: 'Tag 标签', link: '/components/tag' },
             { text: 'CityPicker 城市选择器', link: '/components/city-picker' },

@@ -92,6 +92,12 @@ async function upload({ file, signal, onProgress }) {
 </template>
 ```
 
+## 图片预览
+
+点击成功图片会打开 [ImagePreview](./image-preview)，可在已有预览地址的成功图片之间切换。图库沿用文件列表的顺序。`disabled` 模式仍能查看图片，视频和普通附件继续使用原有弹窗。混合附件中的无后缀图片请提供 `type`，例如 `image/jpeg`。
+
+点击缩略图时触发一次 `preview(raw, url)`，切图、缩放和重试加载图片不会重复触发。列表重排时保留当前文件，移除当前文件时关闭预览。预览加载失败时的重试只重新读取图片，不会重新上传文件。
+
 ## API
 
 | 属性 | 默认值 | 用途 |
