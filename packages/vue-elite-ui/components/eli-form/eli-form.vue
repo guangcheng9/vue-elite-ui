@@ -61,14 +61,14 @@ export default {
         if (current !== revision) return false
         const errors = []
         let first
-        active.forEach((field, i) => {
+        for (const [i, field] of active.entries()) {
           const message = results[i]
           field.setError(field.error ? '' : message)
           if (message) {
             first ||= field
             errors.push({ name: field.name, message })
           }
-        })
+        }
         if (first) {
           await nextTick()
           if (current !== revision) return false

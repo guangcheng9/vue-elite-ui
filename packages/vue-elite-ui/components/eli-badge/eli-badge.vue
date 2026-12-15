@@ -16,7 +16,7 @@ export default {
   name,
   props: {
     content: [Number, String], dot: Boolean, hidden: Boolean, label: String, color: String,
-    max: { type: Number, validator: n => Number.isInteger(n) && n >= 0 },
+    max: { type: Number, validator: n => typeof n === 'number' && Number.isInteger(n) && n >= 0 },
     showZero: { type: Boolean, default: undefined }, customStyle: [String, Object],
   },
   setup(props) {

@@ -34,9 +34,13 @@ async function renderComponent(component, props = {}, slots = {}, config = {}) {
   return { html, teleports: context.teleports || {} };
 }
 
-function classMarkup(html, className) {
-  return html.includes('class="' + className + '"');
-}
+const loadingConfig = { loading: { type: 'spinner', vertical: true } };
+const inheritedLoading = await renderComponent(library.EliLoading, { text: '请稍候' }, {}, loadingConfig);
+assert.match(inheritedLoading.html, /eli-loading__spinner/);
+assert.match(inheritedLoading.html, /eli-loading__text--vertical/);
+const explicitLoading = await renderComponent(library.EliLoading, { type: 'circular', vertical: false, text: '请稍候' }, {}, loadingConfig);
+assert.match(explicitLoading.html, /eli-loading__circular/);
+assert.doesNotMatch(explicitLoading.html, /eli-loading__text--vertical/);
 
 const radioRight = await renderComponent(library.EliRadio, {}, { default: () => "Radio label" });
 assert.ok(radioRight.html.indexOf("eli-radio__input") < radioRight.html.indexOf("eli-radio__label"), "Radio defaults to its label on the right");

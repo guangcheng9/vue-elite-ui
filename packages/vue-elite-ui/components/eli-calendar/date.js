@@ -14,6 +14,7 @@ export function daysInMonth(month) {
   const [year, number] = month.split('-').map(Number)
   return new Date(Date.UTC(year, number, 0)).getUTCDate()
 }
+/** @returns {day is string} */
 export function isDay(day) {
   return typeof day === 'string' && /^[1-9]\d{3}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/.test(day)
     && Number(day.slice(8)) <= daysInMonth(day.slice(0, 7))
@@ -31,7 +32,9 @@ export function dayDisabled(day, options, item) {
 export function validTime(value) {
   return /^([01]\d|2[0-3]):[0-5]\d$/.test(value)
 }
-export function clampTime(day, time, { minDate, maxDate }) {
+/** @param {{ minDate?: string, maxDate?: string }} bounds */
+export function clampTime(day, time, bounds) {
+  const { minDate, maxDate } = bounds
   if (day === minDate?.slice(0, 10) && time < minDate.slice(11)) return minDate.slice(11)
   if (day === maxDate?.slice(0, 10) && maxDate.length > 10 && time > maxDate.slice(11)) return maxDate.slice(11)
   return time

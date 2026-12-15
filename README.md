@@ -17,13 +17,38 @@
 
 功能设计按创建日期归档。两份上线文档持续记录整个项目的开发完成时间和实际上线时间。
 
+## 本地开发与检查
+
+推荐 Node.js 22.13 或更高的 22.x 版本，使用仓库指定的 pnpm 9.15.0。完整的 Node.js 版本范围见根目录 [package.json](./package.json) 的 `engines`。这些版本要求适用于本仓库的开发工具。
+
+```bash
+pnpm install --frozen-lockfile
+pnpm verify
+```
+
+| 命令 | 检查范围 |
+| --- | --- |
+| `pnpm lint` | 组件、文档站、Demo 和脚本的 JS 与 Vue 规则，警告也会导致失败 |
+| `pnpm typecheck` | 用 vue-tsc 检查组件库 JS、JSDoc 与 Vue 单文件组件，不生成类型声明 |
+| `pnpm test` | 先构建组件库，再逐个执行 `scripts/check-*.mjs`，失败时停止 |
+| `pnpm test:package` | 打包到临时目录，离线试装，校验组件注册、ESM、CommonJS、SSR 和 CSS |
+| `pnpm verify` | 上述全部检查及 Demo、文档站构建，与 [GitHub Actions](./.github/workflows/verify.yml) 一致 |
+
+文档站和 Demo 直接使用工作区源码，运行 `pnpm dev:docs` 或 `pnpm dev:demo` 前无需构建组件库。检查流程不会发布组件包或部署站点。
+
 ## 📦 安装
 
 > 当前包还没有发布到公共 npm registry。发布前请使用 workspace 或本地路径安装。
 
 ```bash
+# 在组件库仓库根目录运行
+pnpm build:lib
+
+# 在需要接入的 Vue 项目中运行
 pnpm add ../vue-elite-ui/packages/vue-elite-ui
 ```
+
+跨项目交付建议在仓库根目录执行 `pnpm -F vue-elite-ui pack`，将生成的 `.tgz` 文件交给接入项目安装。打包时会自动重新构建，具体用法见[安装说明](./packages/docs/guide/install.md)。
 
 ## 🚀 快速开始
 

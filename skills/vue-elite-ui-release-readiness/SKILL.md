@@ -36,6 +36,10 @@ Review the areas affected by the requested change.
 6. Lint/test/typecheck gaps
 7. Release blockers
 
+## 工程检查
+
+在仓库根目录运行 `pnpm verify`，与 [CI](../../.github/workflows/verify.yml) 一致。它依次执行 ESLint、组件库 vue-tsc、构建后的全部回归、独立压缩包安装、Demo 和文档站构建。单独运行 `pnpm test` 会先构建再执行 `scripts/check-*.mjs`，新增脚本沿用该命名。改动打包或导出时用 `pnpm test:package` 检查 ESM、CommonJS、SSR 与 CSS。工作区示例使用源码别名，不能替代外部安装验证。
+
 ## 功能验收
 
 按[功能设计与状态同步](../vue-elite-ui-component-dev/SKILL.md#功能设计与状态同步)核对实际导出、组件使用文档、预览源码和本次设计。通过约定验证后，在 `docs/` 将该项标为开发已完成、待上线。验证未完成时保留当前状态。在回复中说明验证结果、已知限制与未验证平台，无需另写验收报告。

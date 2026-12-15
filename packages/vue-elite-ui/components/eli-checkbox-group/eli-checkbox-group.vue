@@ -5,6 +5,7 @@
 </template>
 
 <script>
+import { oneOf } from "../../utils/validator.js";
 import { computed, provide } from "vue";
 import { createNamespace } from "../../utils/bem.js";
 import { useConfig } from "../../composables/useConfig.js";
@@ -24,7 +25,7 @@ export default {
     direction: {
       type: String,
       default: "",
-      validator: (val) => ["", "horizontal", "vertical"].includes(val),
+      validator: oneOf(["", "horizontal", "vertical"]),
     },
     // 禁用全部子 Checkbox
     disabled: {

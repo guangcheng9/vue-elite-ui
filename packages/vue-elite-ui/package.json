@@ -3,14 +3,15 @@
   "version": "0.1.0",
   "description": "一个精致的 Vue 3 Web 组件库",
   "type": "module",
-  "main": "index.js",
-  "module": "index.js",
+  "main": "./dist/vue-elite-ui.umd.cjs",
+  "module": "./dist/vue-elite-ui.es.js",
   "exports": {
     ".": {
-      "import": "./index.js",
-      "default": "./index.js"
+      "import": "./dist/vue-elite-ui.es.js",
+      "require": "./dist/vue-elite-ui.umd.cjs",
+      "default": "./dist/vue-elite-ui.es.js"
     },
-    "./style.css": "./style.css"
+    "./style.css": "./dist/style.css"
   },
   "keywords": [
     "vue",
@@ -22,7 +23,8 @@
   "author": "",
   "license": "MIT",
   "scripts": {
-    "build": "vite build"
+    "build": "vite build",
+    "prepack": "vite build"
   },
   "peerDependencies": {
     "vue": "^3.2.0"
@@ -32,13 +34,6 @@
     "vite": "^5.4.21"
   },
   "files": [
-    "components",
-    "composables",
-    "config",
-    "dist",
-    "index.js",
-    "style.css",
-    "theme",
-    "utils"
+    "dist"
   ]
 }

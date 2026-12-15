@@ -20,6 +20,7 @@
 </template>
 
 <script>
+import { oneOf } from '../../utils/validator.js'
 import { computed, ref, watch } from 'vue'
 import { createNamespace } from '../../utils/bem.js'
 import { useListSource, useOptions } from '../shared/data.js'
@@ -30,7 +31,7 @@ export default {
   name,
   props: {
     ...calendarProps, modelValue: [String, Array],
-    mode: { type: String, validator: value => ['single', 'range'].includes(value) },
+    mode: { type: String, validator: oneOf(['single', 'range']) },
   },
   emits: ['update:modelValue', 'change', 'month-change', 'error', 'status'],
   setup(props, { emit, expose }) {

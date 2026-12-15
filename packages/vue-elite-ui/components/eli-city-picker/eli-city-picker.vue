@@ -44,7 +44,7 @@ export default {
   props: {
     ...pickerProps, ...dataProps,
     modelValue: { type: Array, default: () => [] },
-    levels: { type: Number, validator: n => Number.isInteger(n) && n >= 1 && n <= 4 },
+    levels: { type: Number, validator: n => typeof n === 'number' && Number.isInteger(n) && n >= 1 && n <= 4 },
     levelNames: Array, allLevels: Array,
     searchable: { type: Boolean, default: undefined },
     lazy: { type: Boolean, default: undefined },

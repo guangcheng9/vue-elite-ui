@@ -15,3 +15,4 @@ packages/docs/.vitepress/cache
 packages/docs/.vitepress/dist
 # PPT 图像生成配置（含密钥，禁止提交）
 汇报/.image_config.json
+/packages/vue-elite-ui/*.tgz

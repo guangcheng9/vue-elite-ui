@@ -11,6 +11,7 @@
 </template>
 
 <script>
+import { oneOf } from "../../../utils/validator.js";
 import { computed, normalizeStyle } from "vue";
 import EliTag from "../../eli-tag/eli-tag.vue";
 import { useConfig } from "../../../composables/useConfig.js";
@@ -25,12 +26,12 @@ export default {
   props: {
     variant: {
       type: String, default: "",
-      validator: (value) => ["", ...RMB_TAG_VARIANTS].includes(value),
+      validator: oneOf(["", ...RMB_TAG_VARIANTS]),
     },
     text: { type: String, default: undefined },
     size: {
       type: String, default: "",
-      validator: (value) => ["", "small", "medium", "large"].includes(value),
+      validator: oneOf(["", "small", "medium", "large"]),
     },
     plain: { type: Boolean, default: undefined },
     round: { type: Boolean, default: undefined },

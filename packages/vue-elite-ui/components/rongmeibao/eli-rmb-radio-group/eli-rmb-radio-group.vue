@@ -13,6 +13,7 @@
 </template>
 
 <script>
+import { oneOf } from "../../../utils/validator.js";
 import { computed } from "vue";
 import EliRadioGroup from "../../eli-radio-group/eli-radio-group.vue";
 import { useConfig } from "../../../composables/useConfig.js";
@@ -23,7 +24,7 @@ export default {
   inheritAttrs: false,
   props: {
     modelValue: { type: [String, Number], default: "" },
-    direction: { type: String, default: undefined, validator: (value) => [undefined, "horizontal", "vertical"].includes(value) },
+    direction: { type: String, default: undefined, validator: oneOf([undefined, "horizontal", "vertical"]) },
     disabled: { type: Boolean, default: undefined },
     allowClear: { type: Boolean, default: undefined },
     customStyle: { type: [String, Object], default: "" },

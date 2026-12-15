@@ -38,6 +38,7 @@
 </template>
 
 <script>
+import { oneOf } from '../../utils/validator.js'
 import { computed, ref, watch } from 'vue'
 import { createNamespace } from '../../utils/bem.js'
 import { useOptions } from '../shared/data.js'
@@ -50,12 +51,12 @@ export default {
   name, components: { EliPopup },
   props: {
     modelValue: { type: Array, default: () => [] },
-    mediaType: { type: String, validator: v => ['image', 'video', 'file'].includes(v) },
-    valueFormat: { type: String, validator: v => ['object', 'url'].includes(v) },
+    mediaType: { type: String, validator: oneOf(['image', 'video', 'file']) },
+    valueFormat: { type: String, validator: oneOf(['object', 'url']) },
     dataSource: [String, Function, Object], request: Function, transformResponse: Function,
     fields: Object, baseUrl: String, beforeUpload: Function, chooseFiles: Function,
-    maxCount: { type: Number, validator: n => Number.isInteger(n) && n >= 0 },
-    maxSize: { type: Number, validator: n => n >= 0 }, accept: String, capture: String,
+    maxCount: { type: Number, validator: n => typeof n === 'number' && Number.isInteger(n) && n >= 0 },
+    maxSize: { type: Number, validator: n => typeof n === 'number' && n >= 0 }, accept: String, capture: String,
     multiple: { type: Boolean, default: undefined }, disabled: { type: Boolean, default: undefined },
     customStyle: [String, Object],
   },

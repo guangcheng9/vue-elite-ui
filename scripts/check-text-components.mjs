@@ -28,6 +28,13 @@ for (const component of [ui.EliInput, ui.EliSearch, ui.EliTextarea]) {
   assert.match(html, /0012/)
 }
 
+for (const type of ['text', 'password', 'tel', 'email', 'url', 'search']) {
+  const html = await markup(ui.EliInput, { type, modelValue: '0012', value: 'ignored' })
+  assert.ok(html.includes(`type="${type}"`))
+  assert.match(html, /value="0012"/)
+  assert.doesNotMatch(html, /ignored/)
+}
+
 const input = await markup(ui.EliInput, { modelValue: '00', inputmode: 'decimal', disabled: false },
   { input: { disabled: true, clearable: true } }, { prefix: () => '净重', suffix: () => '吨' })
 assert.match(input, /净重.*inputmode="decimal".*eli-input__clear.*吨/)

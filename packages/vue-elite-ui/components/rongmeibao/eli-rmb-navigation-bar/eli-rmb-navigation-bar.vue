@@ -44,6 +44,7 @@
 </template>
 
 <script>
+import { oneOf } from "../../../utils/validator.js";
 import { computed, normalizeStyle } from "vue";
 import EliNavigationBar from "../../eli-navigation-bar/eli-navigation-bar.vue";
 import { useConfig } from "../../../composables/useConfig.js";
@@ -56,21 +57,21 @@ export default {
   components: { EliNavigationBar },
   inheritAttrs: false,
   props: {
-    variant: { type: String, default: undefined, validator: (value) => value === undefined || RMB_NAVIGATION_BAR_VARIANTS.includes(value) },
+    variant: { type: String, default: undefined, validator: oneOf([undefined, ...RMB_NAVIGATION_BAR_VARIANTS]) },
     title: { type: String, default: "" },
     subtitle: { type: String, default: "" },
     showBack: { type: Boolean, default: undefined },
     backText: { type: String, default: undefined },
-    titleAlign: { type: String, default: undefined, validator: (value) => [undefined, "auto", "left", "center"].includes(value) },
+    titleAlign: { type: String, default: undefined, validator: oneOf([undefined, "auto", "left", "center"]) },
     titleArrow: { type: Boolean, default: undefined },
     actions: { type: Array, default: () => [] },
     tabs: { type: Array, default: () => [] },
     activeTab: { type: [String, Number], default: undefined },
-    tabStyle: { type: String, default: undefined, validator: (value) => [undefined, "pill", "underline"].includes(value) },
+    tabStyle: { type: String, default: undefined, validator: oneOf([undefined, "pill", "underline"]) },
     statusBar: { type: Boolean, default: undefined },
     background: { type: String, default: undefined },
-    tone: { type: String, default: undefined, validator: (value) => [undefined, "default", "inverse"].includes(value) },
-    position: { type: String, default: undefined, validator: (value) => [undefined, "static", "sticky", "fixed"].includes(value) },
+    tone: { type: String, default: undefined, validator: oneOf([undefined, "default", "inverse"]) },
+    position: { type: String, default: undefined, validator: oneOf([undefined, "static", "sticky", "fixed"]) },
     placeholder: { type: Boolean, default: undefined },
     navigationBarProps: { type: Object, default: () => ({}) },
     customStyle: { type: [String, Object], default: "" },

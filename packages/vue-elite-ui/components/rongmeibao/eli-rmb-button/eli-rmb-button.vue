@@ -17,6 +17,7 @@
 </template>
 
 <script>
+import { oneOf } from "../../../utils/validator.js";
 import { computed } from "vue";
 import EliButton from "../../eli-button/eli-button.vue";
 import { useConfig } from "../../../composables/useConfig.js";
@@ -69,18 +70,17 @@ export default {
     variant: {
       type: String,
       default: "",
-      validator: (val) => ["", ...RMB_BUTTON_VARIANTS].includes(val),
+      validator: oneOf(["", ...RMB_BUTTON_VARIANTS]),
     },
     type: {
       type: String,
       default: "",
-      validator: (val) =>
-        ["", "default", "primary", "success", "warning", "danger", "info"].includes(val),
+      validator: oneOf(["", "default", "primary", "success", "warning", "danger", "info"]),
     },
     size: {
       type: String,
       default: "",
-      validator: (val) => ["", "large", "medium", "small", "mini"].includes(val),
+      validator: oneOf(["", "large", "medium", "small", "mini"]),
     },
     plain: {
       type: Boolean,

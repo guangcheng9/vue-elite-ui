@@ -40,6 +40,7 @@
 </template>
 
 <script>
+import { oneOf } from "../../utils/validator.js";
 import { computed, getCurrentInstance, inject, ref } from "vue";
 import { createNamespace } from "../../utils/bem.js";
 import { useConfig } from "../../composables/useConfig.js";
@@ -54,13 +55,13 @@ export default {
   props: {
     modelValue: { type: Boolean, default: false },
     name: { type: [String, Number], default: "" },
-    shape: { type: String, default: "", validator: (value) => ["", "round", "square"].includes(value) },
+    shape: { type: String, default: "", validator: oneOf(["", "round", "square"]) },
     indeterminate: { type: Boolean, default: undefined },
-    appearance: { type: String, default: "", validator: (value) => ["", "control", "chip"].includes(value) },
+    appearance: { type: String, default: "", validator: oneOf(["", "control", "chip"]) },
     block: { type: Boolean, default: undefined },
     disabled: { type: Boolean, default: undefined },
     labelDisabled: { type: Boolean, default: undefined },
-    labelPosition: { type: String, default: "", validator: (value) => ["", "left", "right"].includes(value) },
+    labelPosition: { type: String, default: "", validator: oneOf(["", "left", "right"]) },
     checkedColor: { type: String, default: undefined },
     iconSize: { type: String, default: "" },
     customStyle: { type: [String, Object], default: "" },

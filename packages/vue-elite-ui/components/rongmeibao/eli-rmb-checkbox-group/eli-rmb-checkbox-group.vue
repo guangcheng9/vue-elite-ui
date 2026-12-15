@@ -12,6 +12,7 @@
 </template>
 
 <script>
+import { oneOf } from "../../../utils/validator.js";
 import { computed } from "vue";
 import EliCheckboxGroup from "../../eli-checkbox-group/eli-checkbox-group.vue";
 import { useConfig } from "../../../composables/useConfig.js";
@@ -22,7 +23,7 @@ export default {
   inheritAttrs: false,
   props: {
     modelValue: { type: Array, default: () => [] },
-    direction: { type: String, default: undefined, validator: (value) => [undefined, "horizontal", "vertical"].includes(value) },
+    direction: { type: String, default: undefined, validator: oneOf([undefined, "horizontal", "vertical"]) },
     disabled: { type: Boolean, default: undefined },
     customStyle: { type: [String, Object], default: "" },
   },

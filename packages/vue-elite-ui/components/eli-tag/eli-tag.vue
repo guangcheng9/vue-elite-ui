@@ -24,6 +24,7 @@
 </template>
 
 <script>
+import { oneOf } from "../../utils/validator.js";
 import { computed } from "vue";
 import { createNamespace } from "../../utils/bem.js";
 import { useConfig } from "../../composables/useConfig.js";
@@ -38,13 +39,12 @@ export default {
     type: {
       type: String,
       default: "",
-      validator: (value) =>
-        ["", "default", "primary", "success", "warning", "danger", "info"].includes(value),
+      validator: oneOf(["", "default", "primary", "success", "warning", "danger", "info"]),
     },
     size: {
       type: String,
       default: "",
-      validator: (value) => ["", "large", "medium", "small"].includes(value),
+      validator: oneOf(["", "large", "medium", "small"]),
     },
     plain: { type: Boolean, default: undefined },
     round: { type: Boolean, default: undefined },

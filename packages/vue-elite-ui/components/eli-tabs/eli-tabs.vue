@@ -25,11 +25,16 @@ import { useConfig } from '../../composables/useConfig.js'
 import EliBadge from '../eli-badge/eli-badge.vue'
 
 const { name, bem } = createNamespace('tabs')
+/** @typedef {{ value?: string | number, label?: string, disabled?: boolean, badge?: string | number, dot?: boolean }} Tab */
 let sequence = 0
 export default {
   name, components: { EliBadge },
   props: {
-    tabs: { type: Array, default: () => [] }, modelValue: [String, Number],
+    tabs: {
+      type: /** @type {import('vue').PropType<Array<string | number | Tab>>} */ (Array),
+      default: () => [],
+    },
+    modelValue: [String, Number],
     disabled: Boolean, label: { type: String, default: '标签页' },
     stretch: { type: Boolean, default: undefined }, customStyle: [String, Object],
   },
@@ -38,7 +43,8 @@ export default {
     const { componentConfig } = useConfig('tabs')
     const uid = ref(), strip = ref(null), local = ref()
     const items = computed(() => props.tabs.map((raw, index) => {
-      const item = typeof raw === 'object' ? raw : { value: raw }
+      /** @type {Tab} */
+      const item = typeof raw === 'object' ? raw ?? {} : { value: raw }
       const value = item.value ?? item.label ?? index
       return { raw, value, label: item.label ?? String(value), disabled: item.disabled, badge: item.badge, dot: item.dot }
     }))

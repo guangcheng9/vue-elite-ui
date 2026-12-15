@@ -16,6 +16,7 @@
 </template>
 
 <script>
+import { oneOf } from "../../../utils/validator.js";
 import { computed, ref } from "vue";
 import EliRadio from "../../eli-radio/eli-radio.vue";
 import { useConfig } from "../../../composables/useConfig.js";
@@ -40,11 +41,11 @@ export default {
   props: {
     modelValue: { type: [String, Number], default: "" },
     name: { type: [String, Number], default: "" },
-    variant: { type: String, default: "", validator: (value) => ["", ...RMB_RADIO_VARIANTS].includes(value) },
+    variant: { type: String, default: "", validator: oneOf(["", ...RMB_RADIO_VARIANTS]) },
     allowClear: { type: Boolean, default: undefined },
     disabled: { type: Boolean, default: undefined },
     labelDisabled: { type: Boolean, default: undefined },
-    labelPosition: { type: String, default: undefined, validator: (value) => [undefined, "left", "right"].includes(value) },
+    labelPosition: { type: String, default: undefined, validator: oneOf([undefined, "left", "right"]) },
     checkedColor: { type: String, default: undefined },
     iconSize: { type: String, default: undefined },
     radioProps: { type: Object, default: () => ({}) },

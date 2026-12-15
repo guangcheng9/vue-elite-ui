@@ -30,6 +30,7 @@
 </template>
 
 <script>
+import { oneOf } from "../../../utils/validator.js";
 import { computed } from "vue";
 import EliBacktop from "../../eli-backtop/eli-backtop.vue";
 import { useConfig } from "../../../composables/useConfig.js";
@@ -78,7 +79,7 @@ export default {
     variant: {
       type: String,
       default: "",
-      validator: (val) => ["", ...RMB_BACKTOP_VARIANTS].includes(val),
+      validator: oneOf(["", ...RMB_BACKTOP_VARIANTS]),
     },
     image: {
       type: String,
@@ -99,7 +100,7 @@ export default {
     positionMode: {
       type: String,
       default: undefined,
-      validator: (val) => ["viewport", "container", undefined].includes(val),
+      validator: oneOf(["viewport", "container", undefined]),
     },
     container: {
       type: [String, Object],

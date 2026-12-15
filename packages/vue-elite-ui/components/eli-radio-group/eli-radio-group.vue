@@ -5,6 +5,7 @@
 </template>
 
 <script>
+import { oneOf } from "../../utils/validator.js";
 import { computed, provide, ref, shallowReactive } from "vue";
 import { createNamespace } from "../../utils/bem.js";
 import { useConfig } from "../../composables/useConfig.js";
@@ -16,7 +17,7 @@ export default {
   name,
   props: {
     modelValue: { type: [String, Number], default: "" },
-    direction: { type: String, default: "", validator: (value) => ["", "horizontal", "vertical"].includes(value) },
+    direction: { type: String, default: "", validator: oneOf(["", "horizontal", "vertical"]) },
     disabled: { type: Boolean, default: undefined },
     allowClear: { type: Boolean, default: undefined },
     customStyle: { type: [String, Object], default: "" },

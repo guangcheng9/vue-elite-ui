@@ -117,6 +117,7 @@
 </template>
 
 <script>
+import { oneOf } from "../../utils/validator.js";
 import { computed, nextTick, onBeforeUnmount, onMounted, onUpdated, ref, watch } from "vue";
 import { createNamespace } from "../../utils/bem.js";
 import { useConfig } from "../../composables/useConfig.js";
@@ -183,7 +184,7 @@ export default {
     titleAlign: {
       type: String,
       default: "",
-      validator: (val) => ["", "auto", "left", "center"].includes(val),
+      validator: oneOf(["", "auto", "left", "center"]),
     },
     titleArrow: {
       type: Boolean,
@@ -204,7 +205,7 @@ export default {
     tabStyle: {
       type: String,
       default: "",
-      validator: (val) => ["", "pill", "underline"].includes(val),
+      validator: oneOf(["", "pill", "underline"]),
     },
     statusBar: {
       type: Boolean,
@@ -229,7 +230,7 @@ export default {
     position: {
       type: String,
       default: undefined,
-      validator: (value) => [undefined, "static", "sticky", "fixed"].includes(value),
+      validator: oneOf([undefined, "static", "sticky", "fixed"]),
     },
     placeholder: {
       type: Boolean,

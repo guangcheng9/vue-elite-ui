@@ -22,6 +22,7 @@
 </template>
 
 <script>
+import { oneOf } from "../../utils/validator.js";
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from "vue";
 import { createNamespace } from "../../utils/bem.js";
 import { useConfig } from "../../composables/useConfig.js";
@@ -40,7 +41,7 @@ export default {
     positionMode: {
       type: String,
       default: undefined,
-      validator: (val) => ["viewport", "container", undefined].includes(val),
+      validator: oneOf(["viewport", "container", undefined]),
     },
     container: {
       type: [String, Object],

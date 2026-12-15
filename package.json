@@ -9,12 +9,27 @@
     "dev:demo": "pnpm -F @vue-elite-ui/demo dev",
     "build:demo": "pnpm -F @vue-elite-ui/demo build",
     "build:lib": "pnpm -F vue-elite-ui build",
-    "lint": "eslint packages --ext .js,.vue",
-    "clean": "rimraf packages/*/node_modules node_modules"
+    "lint": "eslint packages scripts eslint.config.mjs --max-warnings=0",
+    "typecheck": "vue-tsc --noEmit -p tsconfig.json",
+    "test": "pnpm build:lib && node scripts/run-checks.mjs",
+    "test:package": "node scripts/test-package.mjs",
+    "verify": "pnpm lint && pnpm typecheck && pnpm test && pnpm test:package && pnpm build:demo && pnpm build:docs",
+    "clean": "rimraf --glob \"packages/*/node_modules\" node_modules"
   },
   "engines": {
-    "node": ">=18.0.0",
-    "pnpm": ">=8.0.0"
+    "node": "^20.19.0 || ^22.13.0 || >=24",
+    "pnpm": ">=9.15.0"
   },
-  "packageManager": "pnpm@9.15.0"
+  "packageManager": "pnpm@9.15.0",
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.17.0",
+    "eslint-plugin-vue": "10",
+    "globals": "16",
+    "rimraf": "6",
+    "typescript": "5.9",
+    "vite": "5.4.21",
+    "vue-eslint-parser": "10",
+    "vue-tsc": "2.2.12"
+  }
 }

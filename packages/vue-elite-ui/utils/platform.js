@@ -1,6 +1,7 @@
 export function getPlatform() {
   if (typeof window === 'undefined') return 'server'
-  if (window.Capacitor?.isNativePlatform?.()) return 'capacitor'
+  const host = /** @type {Window & { Capacitor?: { isNativePlatform?: () => boolean } }} */ (window)
+  if (host.Capacitor?.isNativePlatform?.()) return 'capacitor'
   return 'web'
 }
 

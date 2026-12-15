@@ -16,6 +16,7 @@
 </template>
 
 <script>
+import { oneOf } from "../../../utils/validator.js";
 import { computed, ref } from "vue";
 import EliCheckbox from "../../eli-checkbox/eli-checkbox.vue";
 import { useConfig } from "../../../composables/useConfig.js";
@@ -40,12 +41,12 @@ export default {
   props: {
     modelValue: { type: Boolean, default: false },
     name: { type: [String, Number], default: "" },
-    variant: { type: String, default: "", validator: (value) => ["", ...RMB_CHECKBOX_VARIANTS].includes(value) },
-    shape: { type: String, default: undefined, validator: (value) => [undefined, "square", "round"].includes(value) },
+    variant: { type: String, default: "", validator: oneOf(["", ...RMB_CHECKBOX_VARIANTS]) },
+    shape: { type: String, default: undefined, validator: oneOf([undefined, "square", "round"]) },
     indeterminate: { type: Boolean, default: undefined },
     disabled: { type: Boolean, default: undefined },
     labelDisabled: { type: Boolean, default: undefined },
-    labelPosition: { type: String, default: undefined, validator: (value) => [undefined, "left", "right"].includes(value) },
+    labelPosition: { type: String, default: undefined, validator: oneOf([undefined, "left", "right"]) },
     checkedColor: { type: String, default: undefined },
     iconSize: { type: String, default: undefined },
     checkboxProps: { type: Object, default: () => ({}) },

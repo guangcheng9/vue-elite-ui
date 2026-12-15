@@ -19,6 +19,7 @@
 </template>
 
 <script>
+import { oneOf } from "../../utils/validator.js";
 import { computed, watch } from "vue";
 import { createNamespace } from "../../utils/bem.js";
 import { useConfig } from "../../composables/useConfig.js";
@@ -38,8 +39,7 @@ export default {
     position: {
       type: String,
       default: "",
-      validator: (val) =>
-        ["", "top", "bottom", "left", "right", "center"].includes(val),
+      validator: oneOf(["", "top", "bottom", "left", "right", "center"]),
     },
     // 圆角
     round: {

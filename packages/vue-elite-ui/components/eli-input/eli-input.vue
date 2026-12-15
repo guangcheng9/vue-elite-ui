@@ -1,8 +1,8 @@
 <template>
   <div :class="[bem(), $attrs.class, { 'is-disabled': disabled }]" :style="[customStyle, $attrs.style]">
     <span v-if="$slots.prefix" :class="bem('prefix')"><slot name="prefix" /></span>
-    <input ref="field" v-bind="fieldAttrs($attrs)" v-model="text" :class="bem('field')"
-      :type="type" :inputmode="inputmode" :placeholder="placeholder" :maxlength="maxlength"
+    <input ref="field" v-bind="{ ...fieldAttrs($attrs), type }" v-model="text" :class="bem('field')"
+      :inputmode="inputmode" :placeholder="placeholder" :maxlength="maxlength"
       :disabled="disabled" :readonly="readonly" @change="change"
       @focus="$emit('focus', $event)" @blur="$emit('blur', $event)" />
     <button v-if="canClear" type="button" :class="bem('clear')" aria-label="清空输入"

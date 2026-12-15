@@ -16,7 +16,7 @@
 }
 ```
 
-外部本地项目临时试用：
+外部项目使用本地路径前，在组件库仓库根目录执行 `pnpm build:lib`。也可以[安装本地压缩包](./install#安装本地压缩包)。以下命令在业务项目根目录执行。
 
 ```bash
 pnpm add ../vue-elite-ui/packages/vue-elite-ui

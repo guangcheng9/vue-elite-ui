@@ -52,6 +52,7 @@ export function fileInfo(raw, fields = {}, file) {
 
 export function previewUrl(path, prefix) {
   if (/^(?:https?:|blob:|data:(?:image|video)\/|\/\/)/i.test(path)) return path
+  // eslint-disable-next-line no-control-regex -- reject ASCII control characters in preview URLs
   if (/^[a-z][\w+.-]*:/i.test(path.trim()) || /[\u0000-\u001f]/.test(path)) return ''
   return prefix ? `${prefix.replace(/\/$/, '')}/${path.replace(/^\//, '')}` : path
 }

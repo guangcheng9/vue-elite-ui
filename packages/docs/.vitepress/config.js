@@ -1,7 +1,9 @@
 import { defineConfig } from 'vitepress'
 import { containerPreview, componentPreview } from '@vitepress-demo-preview/plugin'
+import { workspaceAliases } from '../../../scripts/workspace-aliases.mjs'
 
 export default defineConfig({
+  vite: { resolve: { alias: workspaceAliases } },
   title: 'vue-elite-ui',
   description: '一个精致的 Vue 3 Web 组件库',
   lang: 'zh-CN',

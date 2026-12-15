@@ -29,6 +29,7 @@
 </template>
 
 <script>
+import { oneOf } from "../../utils/validator.js";
 import { ref, computed, onBeforeUnmount, watch } from "vue";
 import { createNamespace } from "../../utils/bem.js";
 import { useConfig } from "../../composables/useConfig.js";
@@ -53,13 +54,13 @@ export default {
     type: {
       type: String,
       default: "text",
-      validator: (val) => ["text", "success", "fail", "loading"].includes(val),
+      validator: oneOf(["text", "success", "fail", "loading"]),
     },
     // 位置: top | center | bottom
     position: {
       type: String,
       default: "",
-      validator: (val) => ["", "top", "center", "bottom"].includes(val),
+      validator: oneOf(["", "top", "center", "bottom"]),
     },
     // 展示时长 (ms), 0 为不自动关闭
     duration: {

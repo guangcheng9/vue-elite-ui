@@ -19,6 +19,7 @@
 </template>
 
 <script>
+import { oneOf } from "../../utils/validator.js";
 import { computed } from "vue";
 import { createNamespace } from "../../utils/bem.js";
 import { useConfig } from "../../composables/useConfig.js";
@@ -31,29 +32,19 @@ export default {
     nativeType: {
       type: String,
       default: "button",
-      validator: (val) => ["button", "submit", "reset"].includes(val),
+      validator: oneOf(["button", "submit", "reset"]),
     },
     // 按钮类型
     type: {
       type: String,
       default: "",
-      validator: (val) =>
-        [
-          "",
-          "default",
-          "primary",
-          "success",
-          "warning",
-          "danger",
-          "info",
-        ].includes(val),
+      validator: oneOf(["", "default", "primary", "success", "warning", "danger", "info"]),
     },
     // 按钮尺寸
     size: {
       type: String,
       default: "",
-      validator: (val) =>
-        ["", "large", "medium", "small", "mini"].includes(val),
+      validator: oneOf(["", "large", "medium", "small", "mini"]),
     },
     // 朴素按钮
     plain: {

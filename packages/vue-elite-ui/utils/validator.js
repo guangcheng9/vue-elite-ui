@@ -2,11 +2,12 @@
  * Props 校验工具函数
  */
 
-/**
- * 创建枚举值校验器
- * @param {Array} values - 允许的值列表
- * @returns {function} 校验函数
- */
+/** @param {readonly unknown[]} values */
+export function oneOf(values) {
+  return value => values.includes(value)
+}
+
+/** @param {string} defaultVal */
 export function makeStringProp(defaultVal) {
   return {
     type: String,
@@ -44,6 +45,6 @@ export function makeEnumProp(allowedValues, defaultVal) {
   return {
     type: String,
     default: defaultVal,
-    validator: (val) => allowedValues.includes(val),
+    validator: oneOf(allowedValues),
   }
 }

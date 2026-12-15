@@ -16,6 +16,7 @@
 </template>
 
 <script>
+import { oneOf } from '../../utils/validator.js'
 import { computed, ref, watch } from 'vue'
 import { createNamespace } from '../../utils/bem.js'
 import { useOptions } from '../shared/data.js'
@@ -29,7 +30,7 @@ export default {
   name, components: { EliCalendar, PickerSheet },
   props: {
     ...pickerProps, ...calendarProps, modelValue: [String, Array],
-    mode: { type: String, validator: value => ['date', 'datetime', 'range'].includes(value) },
+    mode: { type: String, validator: oneOf(['date', 'datetime', 'range']) },
   },
   emits: [...pickerEvents, 'month-change'],
   setup(props, { emit, expose }) {
@@ -40,19 +41,24 @@ export default {
     const calendarOptions = computed(() => Object.fromEntries(Object.keys(calendarProps)
       .filter(key => key !== 'customStyle').map(key => [key, options.value[key]])))
     const calendar = ref(null)
+    /** @type {import('vue').Ref<string | string[]>} */
     const draft = ref('')
     const ready = ref(false)
     const time = ref('')
     const detail = ref(null)
+    const rangeDays = computed(() => {
+      const value = props.modelValue
+      return Array.isArray(value) && value.length === 2 && value.every(isDay) ? value : []
+    })
     const text = computed(() => {
       const value = props.modelValue
-      if (range.value) return Array.isArray(value) && value.length === 2 && value.every(isDay) ? value.join(' 至 ') : ''
+      if (range.value) return rangeDays.value.join(' 至 ')
       if (typeof value !== 'string') return ''
       return (timed.value ? isDay(value.slice(0, 10)) && value[10] === ' ' && validTime(value.slice(11)) : isDay(value)) ? value : ''
     })
     watch([visible, text, range, timed], () => {
       const now = new Date()
-      draft.value = range.value ? (text.value ? [...props.modelValue] : []) : text.value.slice(0, 10)
+      draft.value = range.value ? [...rangeDays.value] : text.value.slice(0, 10)
       time.value = text.value.slice(11) || `${pad(now.getHours())}:${pad(now.getMinutes())}`
       if (!visible.value) ready.value = false
       detail.value = null

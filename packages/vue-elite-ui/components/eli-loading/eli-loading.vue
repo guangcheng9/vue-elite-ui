@@ -2,7 +2,7 @@
   <div :class="rootClass" :style="rootStyle">
     <!-- loading 图标 -->
     <div
-      v-if="type === 'circular'"
+      v-if="mergedType === 'circular'"
       class="eli-loading__circular"
       :style="iconStyle"
     />
@@ -14,7 +14,7 @@
     <span
       v-if="text"
       class="eli-loading__text"
-      :class="{ 'eli-loading__text--vertical': vertical }"
+      :class="{ 'eli-loading__text--vertical': mergedVertical }"
       :style="textStyle"
     >
       {{ text }}
@@ -25,6 +25,7 @@
 </template>
 
 <script>
+import { oneOf } from "../../utils/validator.js";
 import { computed } from "vue";
 import { createNamespace } from "../../utils/bem.js";
 import { useConfig } from "../../composables/useConfig.js";
@@ -39,7 +40,7 @@ export default {
     type: {
       type: String,
       default: "",
-      validator: (val) => ["", "circular", "spinner"].includes(val),
+      validator: oneOf(["", "circular", "spinner"]),
     },
     // 图标大小
     size: {
@@ -133,12 +134,12 @@ export default {
     });
 
     return {
-      type: mergedType,
+      mergedType,
       rootClass,
       rootStyle,
       iconStyle,
       textStyle,
-      vertical: mergedVertical,
+      mergedVertical,
     };
   },
 };

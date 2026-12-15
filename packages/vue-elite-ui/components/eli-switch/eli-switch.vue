@@ -21,6 +21,7 @@
 </template>
 
 <script>
+import { oneOf } from "../../utils/validator.js";
 import { computed } from "vue";
 import { createNamespace } from "../../utils/bem.js";
 import { useConfig } from "../../composables/useConfig.js";
@@ -49,7 +50,7 @@ export default {
     size: {
       type: String,
       default: "",
-      validator: (val) => ["", "small", "medium", "large"].includes(val),
+      validator: oneOf(["", "small", "medium", "large"]),
     },
     // 打开时轨道颜色
     activeColor: {
