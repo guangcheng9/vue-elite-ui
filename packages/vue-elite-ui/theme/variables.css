@@ -73,6 +73,9 @@
   --eli-tag-height-medium: 1.375rem;
   --eli-tag-height-large: 1.75rem;
 
+  --eli-city-picker-height: 19rem;
+  --eli-calendar-day-height: 2.75rem;
+  --eli-upload-size: 5.5rem;
   --eli-loading-size: 1.875rem;
   --eli-popup-center-min-width: 17.5rem;
   --eli-popup-close-size: 1.5rem;

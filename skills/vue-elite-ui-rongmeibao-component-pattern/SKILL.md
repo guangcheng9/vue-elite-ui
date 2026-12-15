@@ -131,3 +131,9 @@ Before finishing, confirm all of these are true:
 ## Reference
 
 Read `references/rongmeibao-component-checklist.md` when you need a condensed implementation checklist while editing.
+
+## Data-backed wrappers
+
+- CityPicker, Upload, Calendar and DatePicker use the shared wrapper in `components/shared/business.js`. Keep the import, allowed overrides, exposed methods and preset table in the individual `eli-rmb-*` directory.
+- Keep model updates, request lifecycle, response transforms and defaults in the base component. Test omitted sources separately from explicit empty arrays and failed requests. Use only local or simulated uploads in docs.
+- Maintain the live examples and source snapshots in `packages/docs/.vitepress/theme/dataExamples/` and the two preview registries. Verify with `node scripts/check-preview-sources.mjs` and `node scripts/check-data-components.mjs` after rebuilding the library.

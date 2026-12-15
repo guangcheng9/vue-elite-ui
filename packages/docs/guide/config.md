@@ -170,3 +170,33 @@ html {
 ```
 
 不推荐把带 `rpx` 的样式产物直接发布给接入项目，否则会增加兼容成本。
+
+## 数据源与实时赋值
+
+城市选择器、日历和日期选择器共用以下规则。组件上的 `data` 优先于 `dataSource`，接着读取全局配置。均未配置时，城市选择器使用内置区划，日历按本地日期生成公历。明确传入 `[]` 代表空数据。接口错误保留错误状态，可重试，避免错误地放开业务限制。
+
+```js
+import { createEliteUI } from 'vue-elite-ui'
+const ui = createEliteUI({
+  cityPicker: {
+    dataSource: '/api/areas',
+    fields: { label: 'name', value: 'code', children: 'items' },
+    transformResponse: result => result.data,
+  },
+  calendar: { dataSource: ({ month, signal }) => loadMonth(month, signal) },
+  upload: { dataSource: '/api/files', transformResponse: result => result.data },
+  rmbUpload: { variant: 'pound', baseUrl: '/media/' },
+})
+async function loadMonth(month, signal) {
+  const res = await fetch(`/api/days?month=${month}`, { signal })
+  if (!res.ok) throw new Error('加载失败')
+  return res.json()
+}
+```
+
+- 静态数据可用 `data` 或数组形式的 `dataSource`。响应式数组替换或原地更新后会重新显示。外部 `v-model` 决定当前选值，数据加载不自动改写它。
+- 接口支持 URL、`{ url, method, params, headers, credentials }` 或 `dataSource(context)`。默认 GET 把参数放在查询串，其他方法发送 JSON。`params` 对象追加或覆盖参数，`params(context)` 可完全自定义请求参数。
+- 传入 `request(config, context)` 可接入宿主请求库。直接函数数据源自行请求。城市的上下文含 `level`、`parentValue`、`keyword`，日期含 `month`。两者都包含可取消请求的 `signal`。新请求开始后，旧请求和旧转换结果会被忽略。
+- `transformResponse(raw, context)` 可同步或异步处理接口响应和自定义数组，处理结果须为数组。组件先转换，再按 `fields` 读取记录。组件单独指定数据源时，建议在同一级声明转换函数和字段，避免混用全局接口的返回结构。
+- `datePicker` 通过内置日历复用 `calendar` 的月数据。荣煤宝配置键为 `rmbCityPicker`、`rmbCalendar`、`rmbDatePicker`、`rmbUpload`。`variant` 和受限参数的优先级见[荣煤宝组件模式](./rongmeibao)。
+- 上传未配置服务时使用本地预览。配置后可用后端表单、OSS 签名直传或自定义函数，详见 [Upload](../components/upload)。

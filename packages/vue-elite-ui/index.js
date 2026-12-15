@@ -12,6 +12,14 @@ import './theme/variables.css'
 import './theme/dark.css'
 
 // 导入组件
+import EliCityPicker from './components/eli-city-picker/eli-city-picker.vue'
+import EliRmbCityPicker from './components/rongmeibao/eli-rmb-city-picker/eli-rmb-city-picker.vue'
+import EliUpload from './components/eli-upload/eli-upload.vue'
+import EliRmbUpload from './components/rongmeibao/eli-rmb-upload/eli-rmb-upload.vue'
+import EliCalendar from './components/eli-calendar/eli-calendar.vue'
+import EliRmbCalendar from './components/rongmeibao/eli-rmb-calendar/eli-rmb-calendar.vue'
+import EliDatePicker from './components/eli-date-picker/eli-date-picker.vue'
+import EliRmbDatePicker from './components/rongmeibao/eli-rmb-date-picker/eli-rmb-date-picker.vue'
 import EliButton from './components/eli-button/eli-button.vue'
 import EliRmbButton from './components/rongmeibao/eli-rmb-button/eli-rmb-button.vue'
 import EliRmbBacktop from './components/rongmeibao/eli-rmb-backtop/eli-rmb-backtop.vue'
@@ -54,6 +62,14 @@ const components = [
   EliRadioGroup,
   EliCheckbox,
   EliCheckboxGroup,
+  EliCityPicker,
+  EliRmbCityPicker,
+  EliUpload,
+  EliRmbUpload,
+  EliCalendar,
+  EliRmbCalendar,
+  EliDatePicker,
+  EliRmbDatePicker,
   EliSwitch,
 ]
 
@@ -136,6 +152,14 @@ export {
   EliRadioGroup,
   EliCheckbox,
   EliCheckboxGroup,
+  EliCityPicker,
+  EliRmbCityPicker,
+  EliUpload,
+  EliRmbUpload,
+  EliCalendar,
+  EliRmbCalendar,
+  EliDatePicker,
+  EliRmbDatePicker,
   EliSwitch,
 }
 

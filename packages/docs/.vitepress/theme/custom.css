@@ -1897,3 +1897,10 @@
   --eli-switch-node-bg: #ffffff;
   box-shadow: 0 0.25rem 0.75rem rgba(67, 97, 238, 0.18);
 }
+
+/* Keep the real popup and its overlay inside the simulated device. */
+.phone-preview__screen:has([data-eli-example]) { contain: paint; }
+.phone-preview__content:has([data-eli-example]) { font-size: .9375rem; min-height: 0; background: var(--eli-color-bg-page); }
+.phone-preview:has([data-eli-example]) .phone-preview__device { width: min(100%, 23.4375rem); min-width: 0; }
+.phone-preview:has([data-eli-example]) .rmb-preview__nav-item.is-active { color: var(--eli-color-primary); border-color: currentColor; background: var(--eli-color-bg-card); }
+.phone-preview__screen:has([data-eli-example]) .phone-preview__controls { flex-shrink: 0; }

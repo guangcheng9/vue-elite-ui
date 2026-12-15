@@ -130,6 +130,10 @@ packages/vue-elite-ui/components/
 | [Radio / RadioGroup](/components/rongmeibao-radio) | EliRadio / EliRadioGroup | 表单、银行卡行、可清空煤种 chip |
 | [Checkbox / CheckboxGroup](/components/rongmeibao-checkbox) | EliCheckbox / EliCheckboxGroup | 协议、分组全选、筛选草稿 |
 | [Tag](/components/rongmeibao-tag) | EliTag | 商家身份、含税、待执行、常用货名 |
+| [CityPicker](/components/rongmeibao-city-picker) | EliCityPicker | 收货地址、运费筛选、矿区 |
+| [Upload](/components/rongmeibao-upload) | EliUpload | 磅单、凭证、上报图片、合同、视频 |
+| [Calendar](/components/rongmeibao-calendar) | EliCalendar | 行情区间与报价日 |
+| [DatePicker](/components/rongmeibao-date-picker) | EliDatePicker | 装车、卸车、行情查询 |
 | [Navigation Bar](/components/rongmeibao-navigation-bar) | EliNavigationBar | 返回事件、扩展区、背景与固定占位 |
 
 选择模型保持字符串/数字 ID（多选为数组）。查询、权限、全选范围、草稿提交、路由及原生平台 API 由页面负责。参考 uni-app 的业务用法不意味着 Web 组件可直接替换小程序原生组件。
@@ -141,3 +145,7 @@ packages/vue-elite-ui/components/
 - `skills/vue-elite-ui-rongmeibao-component-pattern/SKILL.md`
 
 后续只要新增或修改荣煤宝组件，都应优先遵守这份 skill 和本页规则。
+
+## 数据驱动的业务组件
+
+[城市选择器](../components/rongmeibao-city-picker)、[上传组件族](../components/rongmeibao-upload)、[日历](../components/rongmeibao-calendar) 和[日期选择器](../components/rongmeibao-date-picker) 各自复用同名基础组件。每个业务目录只声明预设、允许透传的参数和实例方法。共享封装转发模型、事件和插槽。数据源、请求和字段处理由基础组件提供，配置示例见[数据源与实时赋值](./config#数据源与实时赋值)。

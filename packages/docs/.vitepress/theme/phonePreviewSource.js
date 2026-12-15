@@ -1,3 +1,4 @@
+import { buildDataExample } from './dataExamples.js'
 import { buildRmbComponentSource } from './rmbComponentPreview.js';
 
 function indent(text, spaces = 2) {
@@ -855,6 +856,8 @@ const sourceBuilders = {
 };
 
 export function buildPhonePreviewSource(type, state, exampleFiles) {
+  const example = buildDataExample(type, state, exampleFiles)
+  if (example) return example
   if (['rongmeibao-radio', 'rongmeibao-checkbox', 'rongmeibao-tag', 'rongmeibao-navigation-bar'].includes(type)) {
     return buildRmbComponentSource(type, state, exampleFiles);
   }

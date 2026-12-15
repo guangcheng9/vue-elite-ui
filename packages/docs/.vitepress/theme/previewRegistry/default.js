@@ -1,3 +1,4 @@
+import { dataPreviews } from '../dataExamples.js'
 import { h } from "vue";
 
 function createButton(text, options = {}) {
@@ -941,6 +942,7 @@ function buildSwitchPreview(state) {
 }
 
 export const defaultPreviewRegistry = {
+  ...dataPreviews(false),
   button: {
     title: "Button 按钮",
     theme: "default",

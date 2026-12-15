@@ -12,6 +12,15 @@ export const defaultConfig = {
   zIndex: 1000,
 
   // 组件默认配置
+  cityPicker: { levels: 3, searchable: true, lazy: false, remoteSearch: false, disabled: false },
+  calendar: { mode: 'single', disabled: false },
+  datePicker: { mode: 'date', disabled: false },
+  upload: { mediaType: 'file', valueFormat: 'object', maxCount: 9, maxSize: 0, multiple: true, disabled: false },
+  rmbCityPicker: { variant: 'address' },
+  rmbCalendar: { variant: 'quotation' },
+  rmbDatePicker: { variant: 'delivery' },
+  rmbUpload: { variant: 'image', valueFormat: 'url', maxSize: 10 * 1024 * 1024 },
+
   button: {
     type: "default",
     size: "medium",

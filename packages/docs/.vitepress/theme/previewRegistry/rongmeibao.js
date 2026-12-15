@@ -1,3 +1,4 @@
+import { dataPreviews } from '../dataExamples.js'
 import { h } from "vue";
 import { EliRmbBacktop, EliRmbButton } from 'vue-elite-ui'
 import { createRmbComponentState } from '../rmbComponentPreview.js'
@@ -153,6 +154,7 @@ function createRmbBacktopContainerDemo(state, props = {}) {
 }
 
 export const rongmeibaoPreviewRegistry = {
+  ...dataPreviews(true),
   ...newComponentRegistry,
   "rongmeibao-button": {
     title: "Button 按钮",

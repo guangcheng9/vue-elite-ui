@@ -1,3 +1,4 @@
+import { dataPreviews } from '../packages/docs/.vitepress/theme/dataExamples.js'
 import { readFileSync, readdirSync } from "node:fs";
 import assert from "node:assert/strict";
 import { createRequire } from "node:module";
@@ -46,6 +47,11 @@ const exampleDir = new URL("../packages/docs/.vitepress/theme/rmbExamples/", imp
 const files = Object.fromEntries(readdirSync(exampleDir).map(file => [
   "./rmbExamples/" + file, readFileSync(new URL(file, exampleDir), "utf8"),
 ]));
+const dataDir = new URL('../packages/docs/.vitepress/theme/dataExamples/', import.meta.url);
+for (const file of readdirSync(dataDir)) files['./dataExamples/' + file] = readFileSync(new URL(file, dataDir), 'utf8');
+for (const [type, preview] of Object.entries({ ...dataPreviews(false), ...dataPreviews(true) })) {
+  for (const scene of preview.scenes) cases.push([type, { ...preview.createState(), activeScene: scene.key }]);
+}
 for (const [type, scenes] of Object.entries({
   radio: ["form", "bank", "filter", "standalone"],
   checkbox: ["agreement", "settlement", "draft"],
@@ -64,7 +70,10 @@ for (const [type, scenes] of Object.entries({
 for (const [type, state] of cases) {
   const filename = `${type}.vue`;
   const source = buildPhonePreviewSource(type, state, files);
-  if (source.includes("data-rmb-demo")) {
+  if (source.includes('data-eli-example')) {
+    assert.ok(source.includes(JSON.stringify(state.activeScene)));
+    assert.doesNotMatch(source, /defineProps|src=".\/example.css"/);
+  } else if (source.includes("data-rmb-demo")) {
     assert.ok(source.includes(JSON.stringify(state.activeScene)));
     assert.match(source, /const state = reactive\(/);
     assert.doesNotMatch(source, /defineProps|src=".\/example.css"/);
