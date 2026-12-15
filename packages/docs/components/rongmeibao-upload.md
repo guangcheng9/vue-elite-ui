@@ -32,7 +32,7 @@ function decode(response) { return response.data }
 | `contract` | 合同附件 | 通用文件 | 5 |
 | `video` | 现场视频 | 视频 | 1 |
 
-`uploadProps` 只接受 `maxCount`、`maxSize`、`mediaType`、`accept`、`capture`、`multiple`、`disabled`。全局配置键为 `rmbUpload`。上传接口、`chooseFiles`、`beforeUpload`、`request`、`fields` 和 `transformResponse` 直接传入。事件、插槽和实例方法与[基础 API](./upload#api) 一致。见 [OSS 直传](./upload#oss-签名直传) 和[自定义函数](./upload#前端自定义)。
+`uploadProps` 只接受 `maxCount`、`maxSize`、`mediaType`、`accept`、`capture`、`multiple`、`disabled`。全局配置键为 `rmbUpload`。上传接口、`chooseFiles`、`beforeUpload`、`request`、`fields` 和 `transformResponse` 直接传入。事件、插槽和实例方法与[基础 API](./upload#api) 一致。提交前可用 `getStatus()` 检查上传中、失败和已完成的数量。见 [OSS 直传](./upload#oss-签名直传) 和[自定义函数](./upload#前端自定义)。
 
 ## 覆盖顺序与组件源码
 

@@ -4,7 +4,7 @@
   font-size: .9375rem; line-height: 1.5; border-radius: .75rem;
 }
 [data-eli-example="calendar"] { padding: .25rem; }
-[data-eli-example] > button {
+[data-eli-example] > button:not(.eli-button) {
   background: var(--eli-color-bg-page); padding: .625rem; border-radius: .375rem;
   cursor: pointer; font: inherit; color: var(--eli-color-text-primary); border: 1px solid var(--eli-color-border);
 }

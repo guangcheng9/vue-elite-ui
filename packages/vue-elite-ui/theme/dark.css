@@ -17,6 +17,10 @@
   --eli-color-warning-dark: #ff9f1c;
 
   --eli-color-danger: #eb6270;
+  --eli-badge-bg: var(--eli-color-danger-light);
+  --eli-badge-color: var(--eli-color-bg-page);
+  --eli-action-sheet-danger: var(--eli-color-danger-light);
+  --eli-form-error-color: var(--eli-color-danger-light);
   --eli-color-danger-light: #f08c96;
   --eli-color-danger-dark: #e63946;
 

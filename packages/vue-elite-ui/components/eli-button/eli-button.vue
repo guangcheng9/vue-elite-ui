@@ -1,5 +1,6 @@
 <template>
   <button
+    :type="nativeType === 'submit' || nativeType === 'reset' ? nativeType : 'button'"
     :class="rootClass"
     :style="rootStyle"
     :disabled="mergedDisabled || mergedLoading"
@@ -27,6 +28,11 @@ const { name, bem } = createNamespace("button");
 export default {
   name,
   props: {
+    nativeType: {
+      type: String,
+      default: "button",
+      validator: (val) => ["button", "submit", "reset"].includes(val),
+    },
     // 按钮类型
     type: {
       type: String,

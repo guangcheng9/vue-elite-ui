@@ -12,6 +12,16 @@ import './theme/variables.css'
 import './theme/dark.css'
 
 // 导入组件
+import EliInput from './components/eli-input/eli-input.vue'
+import EliSearch from './components/eli-search/eli-search.vue'
+import EliTextarea from './components/eli-textarea/eli-textarea.vue'
+import EliPicker from './components/eli-picker/eli-picker.vue'
+import EliFormItem from './components/eli-form-item/eli-form-item.vue'
+import EliForm from './components/eli-form/eli-form.vue'
+import EliTabs from './components/eli-tabs/eli-tabs.vue'
+import EliBadge from './components/eli-badge/eli-badge.vue'
+import EliEmpty from './components/eli-empty/eli-empty.vue'
+import EliList from './components/eli-list/eli-list.vue'
 import EliCityPicker from './components/eli-city-picker/eli-city-picker.vue'
 import EliRmbCityPicker from './components/rongmeibao/eli-rmb-city-picker/eli-rmb-city-picker.vue'
 import EliUpload from './components/eli-upload/eli-upload.vue'
@@ -32,6 +42,8 @@ import EliRmbNavigationBar from './components/rongmeibao/eli-rmb-navigation-bar/
 import EliTag from './components/eli-tag/eli-tag.vue'
 import EliToast from './components/eli-toast/eli-toast.vue'
 import EliLoading from './components/eli-loading/eli-loading.vue'
+import EliDialog from './components/eli-dialog/eli-dialog.vue'
+import EliActionSheet from './components/eli-action-sheet/eli-action-sheet.vue'
 import EliPopup from './components/eli-popup/eli-popup.vue'
 import EliBacktop from './components/eli-backtop/eli-backtop.vue'
 import EliNavigationBar from './components/eli-navigation-bar/eli-navigation-bar.vue'
@@ -44,6 +56,16 @@ import EliSwitch from './components/eli-switch/eli-switch.vue'
 // 组件列表
 const components = [
   EliButton,
+  EliInput,
+  EliSearch,
+  EliTextarea,
+  EliPicker,
+  EliFormItem,
+  EliForm,
+  EliTabs,
+  EliBadge,
+  EliEmpty,
+  EliList,
   EliRmbButton,
   EliRmbBacktop,
   EliRmbRadio,
@@ -56,6 +78,8 @@ const components = [
   EliToast,
   EliLoading,
   EliPopup,
+  EliDialog,
+  EliActionSheet,
   EliBacktop,
   EliNavigationBar,
   EliRadio,
@@ -134,6 +158,16 @@ export function createEliteUI(options = {}) {
 // 导出单独组件 (按需引入)
 export {
   EliButton,
+  EliInput,
+  EliSearch,
+  EliTextarea,
+  EliPicker,
+  EliFormItem,
+  EliForm,
+  EliTabs,
+  EliBadge,
+  EliEmpty,
+  EliList,
   EliRmbButton,
   EliRmbBacktop,
   EliRmbRadio,
@@ -146,6 +180,8 @@ export {
   EliToast,
   EliLoading,
   EliPopup,
+  EliDialog,
+  EliActionSheet,
   EliBacktop,
   EliNavigationBar,
   EliRadio,

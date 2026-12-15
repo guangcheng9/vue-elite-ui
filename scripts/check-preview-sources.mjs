@@ -67,6 +67,49 @@ for (const [type, scenes] of Object.entries({
   }
 }
 
+for (const [type, key] of [['input', 'order'], ['search', 'keyword'], ['textarea', 'note']]) {
+  const state = { ...defaultPreviewRegistry[type].createState(), [key]: '00</script>$&\n运单' };
+  const source = buildPhonePreviewSource(type, state, files);
+  assert.ok(source.includes('00\\u003c/script>$&\\n运单'), `${type} must escape the live input in generated source`);
+  assert.match(source, /import \{ Eli(Input|Search|Textarea) \} from 'vue-elite-ui'/);
+  if (type === 'input') {
+    assert.match(source, /const password = ref\(''\)/);
+    assert.doesNotMatch(source, /state\.password/);
+  }
+  cases.push([type, state]);
+}
+
+for (const type of ['picker', 'form-item', 'form']) {
+  const state = defaultPreviewRegistry[type].createState()
+  if (type === 'form') Object.assign(state.model, { contact: '张</script>$&', payment: 0 })
+  if (type === 'form-item') state.contact = '张</script>$&'
+  if (type === 'picker') state.value = 0
+  const source = buildPhonePreviewSource(type, state, files)
+  if (type !== 'picker') assert.ok(source.includes('张\\u003c/script>$&'))
+  if (type === 'form') assert.ok(source.includes('"payment": 0') && source.includes('native-type="submit"'))
+  if (type === 'picker') assert.ok(source.includes('"value": 0'))
+  cases.push([type, state])
+}
+
+for (const scene of ['manual', 'client', 'server', 'more']) {
+  const state = { ...defaultPreviewRegistry.list.createState(), activeScene: scene, status: 1, autoLoad: scene === 'more' }
+  if (scene !== 'more') state.pages[scene] = 2
+  const source = buildPhonePreviewSource('list', state, files)
+  assert.ok(source.includes('"status": 1'))
+  assert.ok(source.includes(scene === 'more' ? '"autoLoad": true' : `"${scene}": 2`))
+  cases.push(['list', state])
+}
+
+for (const type of ['dialog', 'action-sheet']) {
+  const state = { ...defaultPreviewRegistry[type].createState(), activeScene: 'async', show: true, overlay: false, notice: '关</script>$&' }
+  const source = buildPhonePreviewSource(type, state, files)
+  assert.ok(source.includes('关\\u003c/script>$&'))
+  assert.ok(source.includes('"show": true') && source.includes('"overlay": false'))
+  assert.ok(source.includes('v-model:show="state.show"'))
+  assert.ok(source.includes(type === 'dialog' ? ':before-confirm=' : ':before-select='))
+  cases.push([type, state])
+}
+
 for (const [type, state] of cases) {
   const filename = `${type}.vue`;
   const source = buildPhonePreviewSource(type, state, files);

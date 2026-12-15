@@ -2,7 +2,28 @@ import { defineAsyncComponent, h } from 'vue'
 
 const examples = import.meta.env ? import.meta.glob('./dataExamples/*.vue') : {}
 const raw = import.meta.env ? import.meta.glob('./dataExamples/*', { query: '?raw', import: 'default', eager: true }) : {}
+// Text controls use the same live SFC and snapshot pipeline as the data pickers.
 const definitions = {
+  input: ['Input', [['order', '运单号'], ['unit', '前后缀'], ['password', '密码输入']],
+    { order: '001206', weight: '32.5', clearable: true, readonly: false }],
+  search: ['Search', [['order', '运单搜索'], ['action', '自定义操作']],
+    { keyword: '', submitted: '', showCancel: false, clearable: true, notice: '' }],
+  textarea: ['Textarea', [['note', '发货备注'], ['count', '自定义计数']],
+    { note: '请在到达前联系收货人。', autosize: true, showCount: true, readonly: false }],
+  picker: ['Picker', [['settlement', '结算方式'], ['mapped', '接口重试'], ['empty', '空数据']], { value: '', mapped: '' }],
+  'form-item': ['FormItem', [['contact', '独立字段'], ['error', '外部错误']], { contact: '', code: 'YD-1026', required: true }],
+  form: ['Form', [['shipping', '发货单'], ['retry', '附件重试']], {
+    model: { contact: '', payment: '', region: ['140000', '140100', '140105'], date: '2026-12-18' },
+  }],
+  tabs: ['Tabs', [['orders', '运单状态'], ['scroll', '横向滚动']], { selected: 0, section: '装车信息', stretch: true }],
+  badge: ['Badge', [['count', '未读数量'], ['dot', '圆点提醒'], ['text', '文字徽标']], { count: 102, showZero: false, hidden: false }],
+  empty: ['Empty', [['orders', '暂无运单'], ['filter', '无匹配结果']], { filtered: true }],
+  list: ['List', [['none', '不分页'], ['manual', '分页 · 页面控制'], ['client', '前端分页'], ['server', '后端分页'], ['more', '追加与重试']],
+    { status: 0, pages: { manual: 1, client: 1, server: 1 }, autoLoad: false }],
+  dialog: ['Dialog', [['remove', '删除确认'], ['notice', '单按钮提示'], ['async', '异步重试']],
+    { show: false, overlay: false, notice: '', failed: false }],
+  'action-sheet': ['ActionSheet', [['order', '运单操作'], ['custom', '自定义选项'], ['async', '异步选择']],
+    { show: false, overlay: true, notice: '' }],
   'city-picker': ['CityPicker', [['offline', '默认区划'], ['mapped', '接口与字段映射']], { path: [], custom: [], searchable: true }],
   'rongmeibao-city-picker': ['RmbCityPicker', [['address', '收货地址'], ['freight', '运费筛选'], ['mine', '矿区四级联动']], { paths: { address: [], freight: [], mine: [] } }],
   upload: ['Upload', [['image', '图片'], ['video', '视频'], ['file', '附件']], { simulate: false }],
@@ -12,7 +33,11 @@ const definitions = {
   'date-picker': ['DatePicker', [['date', '日期'], ['datetime', '日期时间'], ['range', '日期区间']], { dates: { date: '', datetime: '2026-12-14 08:30', range: [] }, weekdays: false }],
   'rongmeibao-date-picker': ['RmbDatePicker', [['delivery', '装车时间'], ['receipt', '卸车时间'], ['quotation', '行情筛选']], { dates: { delivery: '2026-12-14 08:30', receipt: '', quotation: [] } }],
 }
-const flags = { searchable: '搜索', simulate: '模拟失败与重试', marked: '按月标记', weekdays: '禁选周末', disabled: '禁用' }
+const flags = {
+  clearable: '可清空', showCancel: '显示取消', autosize: '自动增高', showCount: '字数统计', readonly: '只读',
+  overlay: '点遮罩关闭', stretch: '等分宽度', showZero: '显示零值', hidden: '隐藏徽标', autoLoad: '自动加载',
+  required: '必填', searchable: '搜索', simulate: '模拟失败与重试', marked: '按月标记', weekdays: '禁选周末', disabled: '禁用',
+}
 export function dataPreviews(business) {
   return Object.fromEntries(Object.entries(definitions).filter(([type]) => type.startsWith('rongmeibao-') === business)
     .map(([type, [name, scenes, initial]]) => {
@@ -22,8 +47,16 @@ export function dataPreviews(business) {
       return [type, {
         theme: business ? 'rongmeibao' : 'default', liveExample: true, createState,
         scenes: scenes.map(([key, label]) => ({ key, label })),
-        controls: Object.entries(flags).filter(([key]) => key in createState()).map(([key, label]) => ({
-          kind: 'toggle', key, label, when: state => key !== 'searchable' || state.activeScene === 'offline',
+        controls: Object.entries(flags).filter(([key]) => key in createState() && !(type === 'badge' && key === 'disabled')).map(([key, label]) => ({
+          kind: 'toggle', key, label: key === 'disabled' && type === 'dialog' ? '禁用确认'
+            : key === 'disabled' && type === 'action-sheet' ? '禁用选项' : label, when: state => {
+            if (type === 'dialog' && key === 'disabled') return state.activeScene !== 'notice'
+            if (key === 'searchable') return state.activeScene === 'offline'
+            if (key === 'autoLoad') return state.activeScene === 'more'
+            if (key === 'showZero') return state.activeScene === 'count'
+            if (key === 'disabled' && type === 'empty') return state.activeScene === 'filter'
+            return true
+          },
         })),
         render: state => h(component, { state }), toSourceState: state => state,
       }]

@@ -110,6 +110,7 @@
 
 | 参数         | 说明         | 类型                                                                     | 默认值      |
 | ------------ | ------------ | ------------------------------------------------------------------------ | ----------- |
+| nativeType   | 原生类型，表单提交请显式指定 `submit` | `'button' \| 'submit' \| 'reset'` | `'button'` |
 | type         | 按钮类型     | `'default' \| 'primary' \| 'success' \| 'warning' \| 'danger' \| 'info'` | `'default'` |
 | size         | 尺寸         | `'large' \| 'medium' \| 'small' \| 'mini'`                               | `'medium'`  |
 | plain        | 朴素按钮     | `boolean`                                                                | `false`     |

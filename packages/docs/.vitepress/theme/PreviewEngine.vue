@@ -42,7 +42,7 @@
           <span class="phone-preview__more">•••</span>
         </div>
 
-        <div :class="[contentClass, { 'eli-theme-dark': isDark && descriptor.liveExample }]">
+        <div :class="[contentClass, { 'eli-theme-dark': mounted && isDark && descriptor.liveExample }]">
           <div v-if="activeControls.length" class="phone-preview__controls">
             <template v-for="control in activeControls" :key="control.key">
               <ControlGroup
@@ -84,7 +84,7 @@
 </template>
 
 <script setup>
-import { computed, defineComponent, h, onUnmounted, reactive, ref, watch } from "vue";
+import { computed, defineComponent, h, onMounted, onUnmounted, reactive, ref, watch } from "vue";
 import { useData } from "vitepress";
 import { buildPhonePreviewSource } from "./phonePreviewSource.js";
 import {
@@ -163,6 +163,10 @@ const props = defineProps({
 });
 
 const { isDark } = useData();
+// VitePress restores the browser theme before hydration. Apply it after mount
+// so the generated light HTML and the initial Vue render have the same class.
+const mounted = ref(false);
+onMounted(() => { mounted.value = true; });
 const sourceVisible = ref(false);
 const currentPreviewId = ref(props.previewId);
 const state = reactive(createPreviewState(props.previewId));
@@ -238,7 +242,7 @@ function replaceState(nextId) {
 }
 
 function updateState(key, value) {
-  if (key === "activeScene" && state.activeScene !== value && descriptor.liveExample) {
+  if (key === "activeScene" && state.activeScene !== value && descriptor.value.liveExample) {
     state.notice = "";
     if ("alpha" in state) state.alpha = 0;
   }

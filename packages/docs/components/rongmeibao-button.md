@@ -116,6 +116,7 @@
 | 参数 | 说明 | 类型 | 默认值 |
 | ---- | ---- | ---- | ------ |
 | variant | 荣煤宝按钮预设 | `'primary' \| 'primary-solid' \| 'secondary' \| 'text' \| 'group-left' \| 'group-right' \| 'footer'` | `'secondary'` |
+| nativeType | 原生按钮类型，透传给 [Button](./button)，可选 `button`、`submit`、`reset` | `string` | `'button'` |
 | type | 底层按钮类型覆盖 | `string` | `''` |
 | size | 尺寸 | `'large' \| 'medium' \| 'small' \| 'mini'` | `''` |
 | plain | 是否使用朴素模式 | `boolean` | `undefined` |

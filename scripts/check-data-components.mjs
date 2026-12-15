@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict'
+import { flush, mount } from './component-host.mjs'
 import { File } from 'node:buffer'
 import { createRequire } from 'node:module'
 import * as ui from '../packages/vue-elite-ui/dist/vue-elite-ui.es.js'
@@ -6,54 +7,13 @@ import { requestData } from '../packages/vue-elite-ui/components/shared/data.js'
 import { clampTime, isDay } from '../packages/vue-elite-ui/components/eli-calendar/date.js'
 
 const require = createRequire(new URL('../packages/docs/package.json', import.meta.url))
-const { createRenderer, createSSRApp, h, nextTick, reactive, ref } = require('vue')
+const { createSSRApp, h } = require('vue')
 const { renderToString } = require('vue/server-renderer')
-const flush = async () => { await new Promise(resolve => setImmediate(resolve)); await nextTick() }
 function pending() {
   let resolve, reject
   const promise = new Promise((ok, fail) => { resolve = ok; reject = fail })
   return { promise, resolve, reject }
 }
-function element(type, text = '') {
-  return { type, text, children: [], props: {}, addEventListener() {}, removeEventListener() {}, focus() {} }
-}
-function remove(node) {
-  const siblings = node.parent?.children
-  if (siblings?.includes(node)) siblings.splice(siblings.indexOf(node), 1)
-}
-const renderer = createRenderer({
-  createElement: type => element(type), createText: text => element('#text', text), createComment: text => element('#comment', text),
-  setText: (node, text) => { node.text = text },
-  setElementText: (node, text) => { node.children = []; node.text = text },
-  patchProp: (node, key, prev, next) => { node.props[key] = next },
-  parentNode: node => node.parent, nextSibling: node => node.parent?.children[node.parent.children.indexOf(node) + 1],
-  insert(node, parent, anchor) {
-    remove(node)
-    node.parent = parent
-    const index = parent.children.indexOf(anchor)
-    parent.children.splice(index < 0 ? parent.children.length : index, 0, node)
-  }, remove,
-})
-function mount(component, initial, config = {}) {
-  const root = element('root'), props = reactive(initial), instance = ref()
-  const app = renderer.createApp({ render: () => h(component, {
-    ref: instance, 'onUpdate:modelValue': v => { props.modelValue = v }, ...props,
-  }) })
-  app.provide(ui.ELITE_UI_CONFIG_KEY, ui.createConfig(config))
-  app.mount(root)
-  const walk = node => [node, ...node.children.flatMap(walk)]
-  const all = () => walk(root)
-  const button = name => all().find(n => n.type === 'button' && !n.props['aria-haspopup'] && (walk(n).map(child => child.text).join('').trim() === name || n.props['aria-label'] === name))
-  const text = () => all().map(n => n.text).join(' ')
-  const click = async name => {
-    const target = button(name)
-    assert.ok(target && !target.props.disabled, `Expected enabled button: ${name}`)
-    target.props.onClick({})
-    await flush()
-  }
-  return { props, instance, all, button, text, click, unmount: () => app.unmount() }
-}
-
 for (const key of ['CityPicker', 'Calendar', 'DatePicker', 'Upload']) {
   for (const prefix of ['Eli', 'EliRmb']) {
     const component = ui[prefix + key]

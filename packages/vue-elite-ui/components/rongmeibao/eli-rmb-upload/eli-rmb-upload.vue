@@ -7,6 +7,6 @@ export default createBusinessComponent({
   name: 'EliRmbUpload', key: 'rmbUpload', base: EliUpload, presets,
   extra: 'uploadProps',
   allowed: ['maxCount', 'maxSize', 'mediaType', 'accept', 'capture', 'multiple', 'disabled'],
-  methods: ['choose', 'add'],
+  methods: ['choose', 'add', 'getStatus'],
 })
 </script>

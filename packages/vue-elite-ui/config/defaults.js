@@ -12,6 +12,18 @@ export const defaultConfig = {
   zIndex: 1000,
 
   // 组件默认配置
+  input: { clearable: false, readonly: false, disabled: false },
+  search: { clearable: true, showCancel: false, readonly: false, disabled: false },
+  textarea: { rows: 3, autosize: false, showCount: false, readonly: false, disabled: false },
+  picker: { disabled: false },
+  formItem: { required: false },
+  form: { focusOnError: true },
+  tabs: { stretch: true },
+  badge: { max: 99, showZero: false },
+  empty: { description: '暂无数据' },
+  list: { pageSize: 10, pageStyle: 'pager', autoLoad: false },
+  dialog: { showCancel: true, cancelText: '取消', confirmText: '确定', closeOnClickOverlay: false },
+  actionSheet: { cancelText: '取消', closeOnClickOverlay: true },
   cityPicker: { levels: 3, searchable: true, lazy: false, remoteSearch: false, disabled: false },
   calendar: { mode: 'single', disabled: false },
   datePicker: { mode: 'date', disabled: false },

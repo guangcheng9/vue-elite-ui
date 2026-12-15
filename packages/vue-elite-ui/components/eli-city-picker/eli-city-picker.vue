@@ -3,8 +3,9 @@
     <PickerSheet :visible="visible" :text="text" :disabled="options.disabled" :title="options.title || '选择地区'"
       :placeholder="options.placeholder || '请选择地区'" :valid="valid" @open="open" @cancel="cancel" @confirm="confirm">
       <template v-if="$slots.trigger" #trigger="slot"><slot name="trigger" v-bind="slot" /></template>
-      <input v-if="options.searchable" v-model.trim="keyword" type="search" :class="bem('search')"
-        placeholder="输入地名搜索" aria-label="搜索地区" @input="$emit('search', $event.target.value)" />
+      <EliInput v-if="options.searchable" :model-value="queryText" type="search" :class="bem('search')"
+        :disabled="false" :readonly="false" clearable @keydown.enter="!$event.isComposing && $event.preventDefault()"
+        placeholder="输入地名搜索" aria-label="搜索地区" @update:model-value="onSearch" />
       <div v-if="loading" :class="bem('status')" role="status">正在加载地区…</div>
       <div v-else-if="error" :class="bem('status')" role="alert">地区加载失败 <button type="button" @click="reload">重试</button></div>
       <div v-else-if="keyword" :class="bem('results')">
@@ -33,12 +34,13 @@ import { computed, ref, watch } from 'vue'
 import { createNamespace } from '../../utils/bem.js'
 import { dataProps, requestData, useListSource, useOptions } from '../shared/data.js'
 import { pickerEvents, pickerProps, usePicker } from '../shared/picker.js'
+import EliInput from '../eli-input/eli-input.vue'
 import PickerSheet from '../shared/PickerSheet.vue'
 import { defaultRegions, normalize, resolvePath, searchPaths } from './regions.js'
 
 const { name, bem } = createNamespace('city-picker')
 export default {
-  name, components: { PickerSheet },
+  name, components: { PickerSheet, EliInput },
   props: {
     ...pickerProps, ...dataProps,
     modelValue: { type: Array, default: () => [] },
@@ -52,15 +54,20 @@ export default {
   setup(props, { emit, expose }) {
     const options = useOptions('cityPicker', props)
     const { visible, open, cancel, commit } = usePicker(options, emit)
-    const keyword = ref('')
+    const queryText = ref('')
+    const keyword = computed(() => queryText.value.trim())
+    function onSearch(value) {
+      queryText.value = value
+      emit('search', value)
+    }
     const draft = ref([])
     const levels = computed(() => options.value.levels ?? 3)
     const all = computed(() => options.value.allLevels || [])
     watch([visible, () => props.modelValue], () => {
       draft.value = [...(props.modelValue || [])]
-      keyword.value = ''
+      queryText.value = ''
     }, { immediate: true, deep: true })
-    watch(() => options.value.searchable, enabled => { if (!enabled) keyword.value = '' })
+    watch(() => options.value.searchable, enabled => { if (!enabled) queryText.value = '' })
     const remote = computed(() => options.value.data == null && options.value.dataSource != null
       && !Array.isArray(options.value.dataSource))
     const lazy = computed(() => remote.value && options.value.lazy)
@@ -126,7 +133,7 @@ export default {
     }
     function chooseResult(path) {
       draft.value = path.map(node => node.value)
-      keyword.value = ''
+      queryText.value = ''
     }
     function confirm() {
       if (!valid.value) return
@@ -134,7 +141,7 @@ export default {
       commit(path.map(item => item.value), path)
     }
     expose({ open, cancel, reload })
-    return { bem, options, visible, open, cancel, confirm, valid, keyword, current, text, select,
+    return { bem, options, visible, open, cancel, confirm, valid, keyword, queryText, onSearch, current, text, select,
       results, chooseResult, nodes, columns, loading, error, reload }
   },
 }
@@ -142,7 +149,7 @@ export default {
 
 <style scoped>
 .eli-city-picker { min-width: 0; }
-.eli-city-picker__search { display: block; box-sizing: border-box; color: inherit; font: inherit; width: calc(100% - 2rem); padding: .625rem .875rem; margin: .75rem 1rem; border: 1px solid var(--eli-color-border); border-radius: var(--eli-radius-lg); background: var(--eli-color-bg-page); }
+.eli-city-picker__search { width: calc(100% - 2rem); margin: .75rem 1rem; background: var(--eli-color-bg-page); }
 .eli-city-picker__columns, .eli-city-picker__results, .eli-city-picker__status { height: var(--eli-city-picker-height, 19rem); }
 .eli-city-picker__columns { display: flex; }
 .eli-city-picker__column { flex: 1; min-width: 0; }

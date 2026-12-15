@@ -112,8 +112,7 @@ Do not claim the RongMeiBao component is complete unless both the wrapper and th
 
 Before handoff, audit every required base component, wrapper, docs, preview, source-viewer, demo, and verification item.
 
-- If any required item is unfinished, name it explicitly and ask the user whether to continue now or defer it to a later phase.
-- Deferring work is allowed only after the unfinished item is visible to the user.
+- Report any unfinished items and keep the affected feature status current in `docs/`.
 - Do not treat build success as completion when docs, interactive preview, or visual verification is still missing.
 
 ## Output Checklist
@@ -126,7 +125,7 @@ Before finishing, confirm all of these are true:
 - Users can still override parameters and styles intentionally.
 - Docs explain the business component directly.
 - Preview examples use the wrapper API.
-- Any unfinished required item has been confirmed with the user for immediate continuation or later-phase work.
+- The feature design and current status reflect both the base component and the wrapper.
 
 ## Reference
 
@@ -137,3 +136,13 @@ Read `references/rongmeibao-component-checklist.md` when you need a condensed im
 - CityPicker, Upload, Calendar and DatePicker use the shared wrapper in `components/shared/business.js`. Keep the import, allowed overrides, exposed methods and preset table in the individual `eli-rmb-*` directory.
 - Keep model updates, request lifecycle, response transforms and defaults in the base component. Test omitted sources separately from explicit empty arrays and failed requests. Use only local or simulated uploads in docs.
 - Maintain the live examples and source snapshots in `packages/docs/.vitepress/theme/dataExamples/` and the two preview registries. Verify with `node scripts/check-preview-sources.mjs` and `node scripts/check-data-components.mjs` after rebuilding the library.
+
+## 业务组件变更
+
+按[功能设计与状态同步](../vue-elite-ui-component-dev/SKILL.md#功能设计与状态同步)在同一份功能设计中说明基础组件、业务预设和示例的变化，在 `docs/` 按实际交付范围同步状态。[荣煤宝顶部导航栏](../../docs/plans/2026-12-14-荣煤宝单选框、复选框、标签、顶部导航栏规划.md)提供 `extend` 插槽，[运单搜索示例](../../docs/plans/2026-12-15-输入框搜索框与多行文本.md)通过该插槽组合搜索框，查询逻辑由页面处理。
+
+[表单接入](../../docs/plans/2026-12-15-通用选择器与表单校验.md)中 `EliRmbButton` 将 `native-type` 传给基础按钮。`EliRmbUpload` 通过 `methods` 显式转发 `getStatus()`。上传模型只包含成功文件，是否拦截上传中或失败的提交由页面决定。
+
+运单页可以组合通用 `EliTabs`、`EliBadge`、`EliEmpty` 和 `EliList`。顶部页面导航沿用 `EliRmbNavigationBar`。分页模式、运单行样式和接口字段由页面选择，已有分页逻辑可直接使用 `pagination=true`。参见[运单列表与分页](../../docs/plans/2026-12-15-运单列表与分页.md)。
+
+运单操作可直接组合 [EliActionSheet](../../packages/docs/components/action-sheet.md) 和 [EliDialog](../../packages/docs/components/dialog.md)。选项权限、危险操作的二次确认、接口请求与刷新列表由业务页面串联。明确有品牌预设需求后再考虑业务封装。

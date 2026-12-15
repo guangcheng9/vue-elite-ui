@@ -64,6 +64,10 @@
   --eli-font-size-xxl: 1.375rem;
 
   /* ========== 组件尺寸 ========== */
+  --eli-input-height: 2.75rem;
+  --eli-input-radius: var(--eli-radius-lg);
+  --eli-input-padding: var(--eli-spacing-md);
+  --eli-input-line-height: 1.5rem;
   --eli-button-height-mini: 1.5rem;
   --eli-button-height-small: 2rem;
   --eli-button-height-medium: 2.5rem;
@@ -73,11 +77,22 @@
   --eli-tag-height-medium: 1.375rem;
   --eli-tag-height-large: 1.75rem;
 
+  --eli-tabs-height: 2.75rem;
+  --eli-badge-size: 1.125rem;
+  --eli-badge-bg: var(--eli-color-danger-dark);
+  --eli-badge-color: #ffffff;
+  --eli-empty-image-size: 7rem;
+  --eli-form-gap: 1rem;
+  --eli-form-item-gap: .375rem;
+  --eli-picker-max-height: 19rem;
   --eli-city-picker-height: 19rem;
   --eli-calendar-day-height: 2.75rem;
   --eli-upload-size: 5.5rem;
   --eli-loading-size: 1.875rem;
   --eli-popup-center-min-width: 17.5rem;
+  --eli-dialog-width: 20rem;
+  --eli-action-sheet-item-height: 3.25rem;
+  --eli-action-sheet-danger: var(--eli-color-danger-dark);
   --eli-popup-close-size: 1.5rem;
   --eli-backtop-size: 2.75rem;
   --eli-backtop-bg: rgba(26, 26, 46, 0.88);

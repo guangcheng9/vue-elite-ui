@@ -1,6 +1,6 @@
 <script setup>
 import { computed } from 'vue'
-import { EliRmbNavigationBar } from 'vue-elite-ui'
+import { EliRmbNavigationBar, EliSearch } from 'vue-elite-ui'
 import 'vue-elite-ui/style.css'
 
 const { state } = defineProps({ state: { type: Object, required: true } })
@@ -14,6 +14,9 @@ const actions = computed(() => [
   { key: 'share', label: '分享' },
   { key: 'help', label: '帮助', disabled: state.disabled },
 ])
+const orders = Array.from({ length: 16 }, (_, i) => `运单 ${String(i + 1).padStart(3, '0')} · ${tabs[(i + 1) % 6 + 1].label}`)
+const records = computed(() => (advanced.value || layout.value) && state.extended && state.submitted
+  ? orders.filter(item => item.includes(state.submitted)) : orders)
 function onScroll(event) {
   state.alpha = Math.min(1, event.target.scrollTop / 100)
 }
@@ -45,7 +48,8 @@ function onScroll(event) {
           </template>
           <template v-if="(advanced || layout) && state.extended" #extend>
             <div class="filters">
-              <input type="search" v-model="state.search" aria-label="搜索运单" placeholder="输入运单号" />
+              <EliSearch v-model="state.search" aria-label="搜索运单" placeholder="输入运单号"
+                @search="state.submitted = $event.trim()" @clear="state.submitted = ''" />
               <div class="actions">
                 <button type="button" @click="state.notice = '已请求选择煤种'">全部煤种</button>
                 <button type="button" @click="state.notice = '已请求选择地区'">全部地区</button>
@@ -54,7 +58,8 @@ function onScroll(event) {
           </template>
         </EliRmbNavigationBar>
         <div class="records">
-          <div v-for="i in 16" :key="i">运单 {{ String(i).padStart(3, '0') }} · {{ tabs[i % 6 + 1].label }}</div>
+          <div v-for="item in records" :key="item">{{ item }}</div>
+          <div v-if="!records.length" role="status">没有匹配的运单</div>
         </div>
       </div>
     </div>
@@ -70,8 +75,8 @@ function onScroll(event) {
 .scroll { height: 100%; overflow: auto; }
 .inverse { background: #131b2d; }
 .filters, .records { padding: 0.75rem; display: grid; gap: 0.75rem; }
-input, .records > div { width: 100%; min-width: 0; padding: 0.75rem; border-radius: 0.5rem; color: var(--eli-color-text-primary); background: var(--eli-color-bg-card); box-sizing: border-box; }
-input::placeholder { color: var(--eli-color-text-regular); opacity: 0.8; }
+.records > div { width: 100%; min-width: 0; padding: 0.75rem; border-radius: 0.5rem; color: var(--eli-color-text-primary); background: var(--eli-color-bg-card); box-sizing: border-box; }
+.filters { --eli-color-primary: var(--eli-rmb-color-primary); }
 .inverse .records > div { background: #243049; color: white; }
 </style>
 

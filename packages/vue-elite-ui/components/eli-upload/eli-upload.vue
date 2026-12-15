@@ -91,7 +91,12 @@ export default {
     }
     watch(close, node => node ? node.focus?.() : previousFocus?.focus?.(), { flush: 'post' })
     watch(() => [...files.entries], entries => { if (!entries.includes(active.value)) active.value = null })
-    expose({ choose, add: files.add })
+    function getStatus() {
+      const counts = { uploading: 0, failed: 0, done: 0 }
+      for (const entry of files.entries) counts[entry.status]++
+      return counts
+    }
+    expose({ choose, add: files.add, getStatus })
     return { bem, options, ...files, input, active, close, addLabel, onFiles, choose, url, kind, preview }
   },
 }

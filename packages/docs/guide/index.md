@@ -17,22 +17,47 @@ vue-elite-ui 是一个基于 **Vue 3** 的 Vue Web 组件库，提供精致、�
 
 | 组件   | 说明 |
 | ------ | ---- |
-| Button | 按钮 |
-| Tag    | 标签 |
+| [Button](/components/button) | 按钮 |
+| [Input](/components/input) | 输入框 |
+| [Search](/components/search) | 搜索框 |
+| [Textarea](/components/textarea) | 多行文本 |
+| [Picker](/components/picker) | 单列选择器 |
+| [FormItem](/components/form-item) | 字段标签与错误提示 |
+| [Form](/components/form) | 表单校验与提交 |
+| [Radio / RadioGroup](/components/radio) | 单选框与单选组 |
+| [Checkbox / CheckboxGroup](/components/checkbox) | 复选框与复选组 |
+| [Switch](/components/switch) | 开关 |
+| [Tabs](/components/tabs) | 标签页 |
+| [Badge](/components/badge) | 徽标 |
+| [Empty](/components/empty) | 空状态 |
+| [List](/components/list) | 列表 |
+| [Tag](/components/tag) | 标签 |
+| [CityPicker](/components/city-picker) | 城市选择器 |
+| [Upload](/components/upload) | 上传 |
+| [Calendar](/components/calendar) | 日历 |
+| [DatePicker](/components/date-picker) | 日期选择器 |
+| [NavigationBar](/components/navigation-bar) | 顶部导航栏 |
 
 ### 反馈组件
 
 | 组件    | 说明   |
 | ------- | ------ |
-| Toast   | 轻提示 |
-| Loading | 加载   |
-| Popup   | 弹出层 |
+| [Toast](/components/toast) | 轻提示 |
+| [Loading](/components/loading) | 加载 |
+| [Popup](/components/popup) | 弹出层 |
+| [Dialog](/components/dialog) | 对话框 |
+| [ActionSheet](/components/action-sheet) | 动作面板 |
+| [Backtop](/components/backtop) | 返回顶部 |
 
 ### 荣煤宝组件
 
 | 组件 | 说明 |
 | ---- | ---- |
-| RMB Button | 荣煤宝业务按钮 |
+| [RMB Button](/components/rongmeibao-button) | 荣煤宝业务按钮 |
+| [RMB CityPicker](/components/rongmeibao-city-picker) | 收货地址与矿区 |
+| [RMB Upload](/components/rongmeibao-upload) | 磅单、合同与凭证 |
+| [RMB Calendar](/components/rongmeibao-calendar) | 报价日与行情区间 |
+| [RMB DatePicker](/components/rongmeibao-date-picker) | 装卸车时间 |
 | [RMB Backtop](/components/rongmeibao-backtop) | 荣煤宝返回顶部 |
 | [RMB Radio / RadioGroup](/components/rongmeibao-radio) | 表单、行与可取消的单选筛选 |
 | [RMB Checkbox / CheckboxGroup](/components/rongmeibao-checkbox) | 协议、结算全选与多选筛选 |

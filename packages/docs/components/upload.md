@@ -112,4 +112,4 @@ async function upload({ file, signal, onProgress }) {
 
 更新事件为 `update:modelValue` 与 `change(files)`。任务事件包括 `progress(percent, file)`、`success(info, raw, file)`、`error(error, file)`、`reject(reason, file)`、`remove(rawOrFile, index)` 和 `preview(raw, url)`。`reject` 用于数量、类型、大小不符。选择器报错时 `error` 只传异常。
 
-可用 `trigger`、`file({ item })` 和 `tip({ count, maxCount })` 插槽。实例方法 `choose()` 打开选择器，`add(files)` 直接接收文件集合。`--eli-upload-size` 控制缩略图大小。文件选择能力取决于浏览器或宿主提供的 `chooseFiles`。
+可用 `trigger`、`file({ item })` 和 `tip({ count, maxCount })` 插槽。实例方法 `choose()` 打开选择器，`add(files)` 直接接收文件集合。`getStatus()` 返回当前队列的数量快照 `{ uploading, failed, done }`。`v-model` 仅含成功文件，提交前可用 `uploadRef.value.getStatus()` 检查是否还有上传中或失败的条目，参见[发货表单](./form)。`--eli-upload-size` 控制缩略图大小。文件选择能力取决于浏览器或宿主提供的 `chooseFiles`。

@@ -57,7 +57,7 @@ function handleAction(action) { console.log('由页面打开帮助', action.key)
 
 ## 搜索、筛选与标签组合
 
-`extend` 参与真实总高度和占位计算，可承载搜索、筛选、多排 tabs 或提示。复杂组合不要同时向内置 `tabs` 重复传入同一组内容。
+`extend` 参与真实总高度和占位计算，可承载搜索、筛选、多排 tabs 或提示。这里组合[基础搜索框](./search)，查询和分页交给页面处理。复杂组合不要同时向内置 `tabs` 重复传入同一组内容。
 
 ```vue
 <template>
@@ -65,8 +65,7 @@ function handleAction(action) { console.log('由页面打开帮助', action.key)
     v-model:active-tab="activeTab" @back="goBack" @layout-change="onLayout">
     <template #extend>
       <div class="search">
-        <input v-model="keyword" aria-label="搜索车牌或运单" placeholder="车牌号或运单号" />
-        <button type="button" @click="search">搜索</button>
+        <EliSearch v-model="keyword" aria-label="搜索车牌或运单" placeholder="车牌号或运单号" @search="search" />
       </div>
       <p v-if="showHint">请核对运单资料后继续</p>
     </template>
@@ -77,7 +76,7 @@ function handleAction(action) { console.log('由页面打开帮助', action.key)
 
 <script setup>
 import { ref } from 'vue';
-import { EliRmbNavigationBar } from 'vue-elite-ui';
+import { EliRmbNavigationBar, EliSearch } from 'vue-elite-ui';
 const keyword = ref('');
 const showHint = ref(false);
 const activeTab = ref('pending');
@@ -97,7 +96,6 @@ function onLayout({ height, placeholderHeight }) {
 
 <style scoped>
 .search { display: flex; gap: 0.75rem; padding: 0.75rem 1rem; }
-.search input { flex: 1; min-width: 0; }
 p { margin: 0; padding: 0 1rem 0.75rem; }
 </style>
 ```

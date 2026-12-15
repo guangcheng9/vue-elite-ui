@@ -1904,3 +1904,11 @@
 .phone-preview:has([data-eli-example]) .phone-preview__device { width: min(100%, 23.4375rem); min-width: 0; }
 .phone-preview:has([data-eli-example]) .rmb-preview__nav-item.is-active { color: var(--eli-color-primary); border-color: currentColor; background: var(--eli-color-bg-card); }
 .phone-preview__screen:has([data-eli-example]) .phone-preview__controls { flex-shrink: 0; }
+
+/* Match live preview controls to the theme used by their components. */
+.eli-theme-dark .phone-preview__controls,
+.eli-theme-dark .phone-preview__toggle:not(.is-on) {
+  background: var(--eli-color-bg-card);
+  border-color: var(--eli-color-border);
+  color: var(--eli-color-text-regular);
+}

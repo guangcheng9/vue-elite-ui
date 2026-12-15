@@ -54,8 +54,7 @@ Before the final response, audit every required item from this skill and any pai
 
 - Do not claim the component task is complete merely because implementation builds.
 - Explicitly separate completed items, incomplete items, and verification results.
-- If any required item is incomplete, ask the user whether to continue now or move it to a later phase.
-- Incomplete items may be deferred to a later phase only after they are named clearly for the user.
+- If any required item remains blocked, report the blocker and keep the matching status current in `docs/`.
 - Never omit known incomplete docs, preview, source-viewer, demo, export, config, theme, or verification work from the handoff.
 
 ## Handoff
@@ -65,4 +64,16 @@ Summarize:
 - What changed in component code
 - What shared entry/config/theme files changed
 - What verification ran
-- What must still be handled by docs sync or a later phase
+- Any remaining documentation or verification gaps
+
+## 实现与状态同步
+
+开始实现时按[功能设计与状态同步](../vue-elite-ui-component-dev/SKILL.md#功能设计与状态同步)将对应条目标为 `开发中`。实现完成后标为 `待验证`，并在同一份设计中校准实际新增、调整和兼容影响。详细调用方式写在组件使用文档中。
+
+输入类组件共享 `components/shared/text.js` 和 `text.css`。保留原生输入法合成行为、字符串模型、实际控件的无障碍属性和外层的样式覆盖。`EliSearch` 复用 `EliInput`。检查回车搜索、父表单、取消与清空的独立行为。见[输入框、搜索框与多行文本](../../docs/plans/2026-12-15-输入框搜索框与多行文本.md)。
+
+[选择器与表单](../../docs/plans/2026-12-15-通用选择器与表单校验.md)复用 `PickerSheet`、`usePicker` 和 `useListSource`。表单字段挂载时注册，卸载时移除。控件绑定页面模型，插槽 `attrs` 传给实际输入元素。检测模型、规则和字段集合变化，丢弃过期校验。表单操作按钮默认使用 `button`，提交按钮显式指定 `native-type="submit"`。
+
+[列表分页实现](../../packages/vue-elite-ui/components/eli-list/usePagination.js)中，`false` 和 `true` 原样展示数据，仅 `client` 切片。`server` 通过共享 `requestData` 接入页面接口，更新筛选时取消前一次请求，响应转换后再核对取消信号。追加成功才推进页码，失败重试原页。卸载时清理请求和观察器。
+
+[操作反馈共用逻辑](../../packages/vue-elite-ui/components/shared/feedback.js)配合 `EliPopup` 管理焦点、取消和前置检查。接管 `click-overlay` 时关闭 Popup 自带的遮罩关闭行为。拒绝遮罩关闭时把焦点留在面板内。等待时防止重复提交，外部关闭或卸载时中止 `signal`，避免旧结果影响新面板。操作按钮使用原生 `type="button"`。

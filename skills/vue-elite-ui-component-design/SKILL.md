@@ -49,18 +49,16 @@ Before proposing the design, inspect:
 - Before proposing `px`, `vw`, `vh`, or shipped `rpx` as part of the design, confirm why the default `rem` or container-relative approach is not enough and describe the tradeoff clearly.
 - Prefer exposing size customization through CSS variables or documented root-font-size guidance rather than component-specific unit props.
 
-## Output Format
+## 记录本次功能设计
 
-Produce a short design with these sections:
+按[功能设计与状态同步](../vue-elite-ui-component-dev/SKILL.md#功能设计与状态同步)在 `docs/plans/` 新建或更新本次功能设计，并在 `docs/` 同步当前状态。结合需求说明关键字段与默认值、触发条件、事件结果和兼容变化。只保留与本次修改相关的内容。
 
-1. Component goal
-2. Public API
-3. States and interactions
-4. File changes
-5. Docs, preview, and source-viewer updates
-6. Verification plan
-7. Assumptions
+若用户只要求设计，记录方案后停止，不实施代码。已明确要求开发时，沿用同一份设计进入实现。
 
-## Stop Rule
+## 交互参考
 
-Do not implement anything after presenting the design. Wait for explicit user approval such as "确认开发", "开始实现", or an equivalent instruction.
+[通用选择器与表单校验](../../docs/plans/2026-12-15-通用选择器与表单校验.md)涉及选择草稿、已确认值、外部错误和异步队列。表单设计应说明空值和零值的含义、校验触发时机、焦点去向、动态字段和页面负责的提交行为。
+
+[运单列表与分页](../../docs/plans/2026-12-15-运单列表与分页.md)把 `pagination` 与 `pageStyle` 分开。列清不分页、页面控制、前端分页、后端分页的数据边界，以及筛选重置、末页、错误重试、零值和按键操作。
+
+[对话框与动作面板](../../docs/plans/2026-12-15-对话框与动作面板.md)区分确认、选择、用户取消和页面主动关闭。写明遮罩默认行为、键盘焦点循环及恢复、禁用项、等待期间可用操作、失败重试，以及对迟到结果的处理。

@@ -20,6 +20,19 @@ const eliteUI = createEliteUI({
   zIndex: 1000,
 
   // 组件默认属性
+  input: { clearable: false, readonly: false, disabled: false },
+  search: { clearable: true, showCancel: false, readonly: false, disabled: false },
+  dialog: { showCancel: true, cancelText: '取消', confirmText: '确定', closeOnClickOverlay: false },
+  actionSheet: { cancelText: '取消', closeOnClickOverlay: true },
+  tabs: { stretch: true },
+  badge: { max: 99, showZero: false },
+  empty: { description: '暂无数据' },
+  list: { pageSize: 10, pageStyle: 'pager', autoLoad: false },
+  picker: { disabled: false },
+  formItem: { required: false },
+  form: { focusOnError: true },
+  textarea: { rows: 3, autosize: false, showCount: false, readonly: false, disabled: false },
+
   button: {
     type: "primary",
     size: "medium",
@@ -87,6 +100,46 @@ app.use(eliteUI);
 | plain | 朴素按钮 | `boolean` | `false`     |
 | disabled | 禁用状态 | `boolean` | `false` |
 | loading | 加载状态 | `boolean` | `false` |
+
+### 输入组件默认配置
+
+| 配置对象 | 默认值 |
+| --- | --- |
+| [input](../components/input) | `clearable=false`、`readonly=false`、`disabled=false` |
+| [search](../components/search) | `clearable=true`、`showCancel=false`、`readonly=false`、`disabled=false` |
+| [textarea](../components/textarea) | `rows=3`、`autosize=false`、`showCount=false`、`readonly=false`、`disabled=false` |
+
+搜索框使用自己的配置，内部输入框不会继承 `input` 的禁用或只读状态。`v-model`、`maxlength` 和业务文案在使用处传入。显式 `false` 可关闭全局启用的开关。
+
+### 选择与表单默认配置
+
+| 配置对象 | 默认值 | 使用说明 |
+| --- | --- | --- |
+| [picker](../components/picker) | `disabled=false` | 可统一设置 `dataSource`、`fields`、`transformResponse`。页面指定新数据时请一起传入对应映射 |
+| [formItem](../components/form-item) | `required=false` | 页面显式传入 `false` 可覆盖全局默认值。规则中的 `required: true` 仍生效 |
+| [form](../components/form) | `focusOnError=true` | 校验失败后自动聚焦并滚动至第一个错误字段 |
+
+`model`、`rules`、错误消息和提交动作由页面提供。按钮默认执行普通点击，需要提交时显式设置 `native-type="submit"`。
+
+### 列表浏览默认配置
+
+| 配置对象 | 默认值 | 使用说明 |
+| --- | --- | --- |
+| [tabs](../components/tabs) | `stretch=true` | 标签默认平分剩余宽度，放不下时可以横向滚动 |
+| [badge](../components/badge) | `max=99`、`showZero=false` | 大数字显示上限加号，默认隐藏数字零 |
+| [empty](../components/empty) | `description='暂无数据'` | 同时用于 List 的默认空状态 |
+| [list](../components/list) | `pageSize=10`、`pageStyle='pager'`、`autoLoad=false` | 分页时每页 10 条，默认上一页与下一页。仅在 `more` 模式下可自动追加 |
+
+`pagination` 默认关闭。每个列表自行选择页面控制、前端切片或后端请求，并传入自己的数据、条件和接口适配器。
+
+### 操作反馈默认配置
+
+| 配置对象 | 默认值 | 适用范围 |
+| --- | --- | --- |
+| [dialog](../components/dialog) | `showCancel=true`、`cancelText='取消'`、`confirmText='确定'`、`closeOnClickOverlay=false` | 居中确认或单按钮提示，默认点遮罩不关闭 |
+| [actionSheet](../components/action-sheet) | `cancelText='取消'`、`closeOnClickOverlay=true` | 底部操作面板，默认允许遮罩取消 |
+
+显式传入 `false` 可关闭全局启用的开关。前置函数、动作列表、标题和显隐状态由使用页面提供。两个组件的遮罩策略分别配置，异步处理期间都暂停用户取消。
 
 ### Radio 与 Switch 默认配置
 

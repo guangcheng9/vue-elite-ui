@@ -1,6 +1,6 @@
 ---
 name: vue-elite-ui-component-dev
-description: Use when adding, changing, reviewing, or removing a Vue Elite UI component in this repository. This is the project-level entry skill for component work and coordinates a Superpowers-style workflow: inspect existing patterns, design first, wait for user approval before implementation, keep component code and docs synchronized, and verify build readiness before handoff.
+description: Use when designing, implementing, or reviewing Vue Elite UI components. Keep one feature design per request in docs/plans and sync development and release status in docs.
 ---
 
 # Vue Elite UI Component Development
@@ -33,10 +33,19 @@ Use this skill as the entry point for component work in this repository. It is i
    - Use `skills/vue-elite-ui-component-implementation/SKILL.md` after the design is approved and code changes should be made.
    - Use `skills/vue-elite-ui-docs-sync/SKILL.md` when docs, sidebar, phone preview, source-viewer output, or API table alignment are part of the request.
    - Use `skills/vue-elite-ui-rongmeibao-component-pattern/SKILL.md` whenever the task adds or changes a `荣煤宝` / `RMB` business component, or when a business component must be layered on top of a base component.
-   - Use `skills/vue-elite-ui-release-readiness/SKILL.md` when the user asks about progress, quality gates, release preparation, or what to do next.
+   - Use `skills/vue-elite-ui-release-readiness/SKILL.md` when the user asks about current feature status, verification, or release preparation.
 3. If the user asks for end-to-end component delivery on a RongMeiBao business component, combine the design, `vue-elite-ui-rongmeibao-component-pattern`, implementation, docs-sync, and release-readiness skills in that order.
 4. For non-RongMeiBao components, combine the design, implementation, docs-sync, and release-readiness skills in that order.
 5. If the user asks only for analysis or planning, stop after the design or release-readiness skill and do not implement code.
+
+## 功能设计与状态同步
+
+- 每次具体需求在 [docs/plans/](../../docs/plans/) 留一份 `YYYY-MM-DD-功能简介.md`。同一需求从设计到开发完成更新原文件，保留创建日期。独立的新需求单独记录。只整理文档或 Skill 时无需新增功能记录。
+- 标题只写功能名。设计时写清本次要新增、修改或修复什么，按需说明关键交互、接口、边界和兼容影响。实现后按实际行为修订原设计。省略排期、开发顺序、进度流水和测试日志，不另建汇总或验收文档。
+- [待上线记录](../../docs/待上线记录.md) 和 [上线记录](../../docs/上线记录.md) 是全项目长期文档，覆盖通用组件、业务组件、已有功能修改和文档站。跨日期、跨版本更新原文件，保留历史。日期文件名用于 `docs/plans/` 的单次设计。
+- 在待上线记录中按功能同步设计链接、开发状态、开发完成时间、上线状态和上线时间。尚在设计、开发、验证中或受阻的条目单列在“进行中”，不计入待上线数量。没有进行中事项时省略该节。
+- 通过约定验证后填实际开发完成时间，标记 `已完成`、`待上线`，上线时间填 `—`。已有组件的修改独立记录，不重复统计为新增组件，不覆盖首次完成时间。
+- 发布并核实后，在上线记录中保留原开发完成时间，补充实际上线时间、渠道、版本和依据。只移走待上线记录中已发布的变更。时间使用北京时间，证据只到日期时只写日期。上线情况不明时单列为 `待核实`。
 
 ## Repository Conventions
 
