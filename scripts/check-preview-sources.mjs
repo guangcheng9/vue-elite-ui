@@ -91,16 +91,19 @@ for (const type of ['picker', 'form-item', 'form']) {
   cases.push([type, state])
 }
 
-for (const [type, changes] of [
-  ['cell', { activeScene: 'switch', notify: false, disabled: true }],
-  ['cell-group', { activeScene: 'receipt', expanded: true, inset: false, border: false }],
+for (const [type, changes, binding] of [
+  ['cell', { activeScene: 'switch', notify: false, disabled: true }, 'v-model="state.notify"'],
+  ['cell-group', { activeScene: 'receipt', expanded: true, inset: false, border: false }, ':border="state.border"'],
+  ['divider', { activeScene: 'vertical', dashed: true, accent: true, compact: true }, 'v-bind="options" vertical'],
+  ['skeleton', { activeScene: 'orders', loading: true, animated: false, avatar: false, title: true }, ':avatar="state.avatar"'],
+  ['skeleton', { activeScene: 'custom', loading: false }, ':loading="state.loading"'],
 ]) {
   const state = { ...defaultPreviewRegistry[type].createState(), ...changes }
   const source = buildPhonePreviewSource(type, state, files)
   for (const [key, value] of Object.entries(changes)) {
     assert.ok(source.includes(JSON.stringify(key) + ': ' + JSON.stringify(value)))
   }
-  assert.ok(source.includes(type === 'cell' ? 'v-model="state.notify"' : ':border="state.border"'))
+  assert.ok(source.includes(binding))
   cases.push([type, state])
 }
 

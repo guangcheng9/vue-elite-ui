@@ -83,6 +83,13 @@
   --eli-cell-group-inset: var(--eli-spacing-lg);
   --eli-cell-group-radius: var(--eli-radius-xl);
 
+  --eli-divider-vertical-height: 1rem;
+  --eli-skeleton-bg: var(--eli-color-border);
+  --eli-skeleton-avatar-size: 2.5rem;
+  --eli-skeleton-title-height: 1rem;
+  --eli-skeleton-row-height: .875rem;
+  --eli-skeleton-gap: var(--eli-spacing-md);
+
   --eli-tabs-height: 2.75rem;
   --eli-badge-size: 1.125rem;
   --eli-badge-bg: var(--eli-color-danger-dark);

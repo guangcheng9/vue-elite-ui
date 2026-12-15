@@ -43,6 +43,7 @@
   --eli-color-border: #2e2e48;
   --eli-color-border-light: #3a3a58;
   --eli-color-divider: #2a2a42;
+  --eli-skeleton-bg: var(--eli-color-border-light);
   --eli-navigation-bar-bg: #22223a;
   --eli-navigation-bar-color: #f0f0f5;
   --eli-navigation-bar-subtitle-color: #8e8ea0;

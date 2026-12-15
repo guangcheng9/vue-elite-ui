@@ -61,6 +61,8 @@ export default defineConfig({
             { text: 'Empty 空状态', link: '/components/empty' },
             { text: 'Cell 单元格', link: '/components/cell' },
             { text: 'CellGroup 单元格组', link: '/components/cell-group' },
+            { text: 'Divider 分割线', link: '/components/divider' },
+            { text: 'Skeleton 骨架屏', link: '/components/skeleton' },
             { text: 'List 列表', link: '/components/list' },
             { text: 'Tag 标签', link: '/components/tag' },
             { text: 'CityPicker 城市选择器', link: '/components/city-picker' },

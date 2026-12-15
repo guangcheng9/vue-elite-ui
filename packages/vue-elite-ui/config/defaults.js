@@ -23,6 +23,8 @@ export const defaultConfig = {
   empty: { description: '暂无数据' },
   cell: { border: true, disabled: false },
   cellGroup: { inset: false, border: true },
+  divider: { dashed: false, contentPosition: 'center' },
+  skeleton: { rows: 3, animated: true },
   list: { pageSize: 10, pageStyle: 'pager', autoLoad: false },
   dialog: { showCancel: true, cancelText: '取消', confirmText: '确定', closeOnClickOverlay: false },
   actionSheet: { cancelText: '取消', closeOnClickOverlay: true },
