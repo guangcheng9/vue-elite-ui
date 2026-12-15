@@ -21,6 +21,8 @@ import EliForm from './components/eli-form/eli-form.vue'
 import EliTabs from './components/eli-tabs/eli-tabs.vue'
 import EliBadge from './components/eli-badge/eli-badge.vue'
 import EliEmpty from './components/eli-empty/eli-empty.vue'
+import EliCell from './components/eli-cell/eli-cell.vue'
+import EliCellGroup from './components/eli-cell-group/eli-cell-group.vue'
 import EliList from './components/eli-list/eli-list.vue'
 import EliCityPicker from './components/eli-city-picker/eli-city-picker.vue'
 import EliRmbCityPicker from './components/rongmeibao/eli-rmb-city-picker/eli-rmb-city-picker.vue'
@@ -65,6 +67,8 @@ const components = [
   EliTabs,
   EliBadge,
   EliEmpty,
+  EliCell,
+  EliCellGroup,
   EliList,
   EliRmbButton,
   EliRmbBacktop,
@@ -167,6 +171,8 @@ export {
   EliTabs,
   EliBadge,
   EliEmpty,
+  EliCell,
+  EliCellGroup,
   EliList,
   EliRmbButton,
   EliRmbBacktop,

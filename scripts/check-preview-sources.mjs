@@ -91,6 +91,19 @@ for (const type of ['picker', 'form-item', 'form']) {
   cases.push([type, state])
 }
 
+for (const [type, changes] of [
+  ['cell', { activeScene: 'switch', notify: false, disabled: true }],
+  ['cell-group', { activeScene: 'receipt', expanded: true, inset: false, border: false }],
+]) {
+  const state = { ...defaultPreviewRegistry[type].createState(), ...changes }
+  const source = buildPhonePreviewSource(type, state, files)
+  for (const [key, value] of Object.entries(changes)) {
+    assert.ok(source.includes(JSON.stringify(key) + ': ' + JSON.stringify(value)))
+  }
+  assert.ok(source.includes(type === 'cell' ? 'v-model="state.notify"' : ':border="state.border"'))
+  cases.push([type, state])
+}
+
 for (const scene of ['manual', 'client', 'server', 'more']) {
   const state = { ...defaultPreviewRegistry.list.createState(), activeScene: scene, status: 1, autoLoad: scene === 'more' }
   if (scene !== 'more') state.pages[scene] = 2

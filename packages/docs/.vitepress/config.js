@@ -59,6 +59,8 @@ export default defineConfig({
             { text: 'Tabs 标签页', link: '/components/tabs' },
             { text: 'Badge 徽标', link: '/components/badge' },
             { text: 'Empty 空状态', link: '/components/empty' },
+            { text: 'Cell 单元格', link: '/components/cell' },
+            { text: 'CellGroup 单元格组', link: '/components/cell-group' },
             { text: 'List 列表', link: '/components/list' },
             { text: 'Tag 标签', link: '/components/tag' },
             { text: 'CityPicker 城市选择器', link: '/components/city-picker' },

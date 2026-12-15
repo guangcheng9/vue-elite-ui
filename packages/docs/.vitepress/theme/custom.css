@@ -1905,6 +1905,18 @@
 .phone-preview:has([data-eli-example]) .rmb-preview__nav-item.is-active { color: var(--eli-color-primary); border-color: currentColor; background: var(--eli-color-bg-card); }
 .phone-preview__screen:has([data-eli-example]) .phone-preview__controls { flex-shrink: 0; }
 
+/* Let cells use the full width of the simulated screen. */
+.phone-preview__content--cell,
+.phone-preview__content--cell-group { padding-inline: 0; container-type: inline-size; }
+.phone-preview__content--cell .phone-preview__controls,
+.phone-preview__content--cell-group .phone-preview__controls { margin-inline: 1rem; }
+@container (max-width: 15rem) {
+  [data-eli-example="cell"], [data-eli-example="cell-group"] {
+    --eli-cell-padding-x: .625rem;
+    --eli-cell-group-inset: .5rem;
+  }
+}
+
 /* Match live preview controls to the theme used by their components. */
 .eli-theme-dark .phone-preview__controls,
 .eli-theme-dark .phone-preview__toggle:not(.is-on) {

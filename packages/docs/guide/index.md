@@ -30,6 +30,8 @@ vue-elite-ui 是一个基于 **Vue 3** 的 Vue Web 组件库，提供精致、�
 | [Tabs](/components/tabs) | 标签页 |
 | [Badge](/components/badge) | 徽标 |
 | [Empty](/components/empty) | 空状态 |
+| [Cell](/components/cell) | 单元格 |
+| [CellGroup](/components/cell-group) | 单元格组 |
 | [List](/components/list) | 列表 |
 | [Tag](/components/tag) | 标签 |
 | [CityPicker](/components/city-picker) | 城市选择器 |

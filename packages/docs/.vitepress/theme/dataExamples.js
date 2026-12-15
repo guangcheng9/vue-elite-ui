@@ -18,6 +18,8 @@ const definitions = {
   tabs: ['Tabs', [['orders', '运单状态'], ['scroll', '横向滚动']], { selected: 0, section: '装车信息', stretch: true }],
   badge: ['Badge', [['count', '未读数量'], ['dot', '圆点提醒'], ['text', '文字徽标']], { count: 102, showZero: false, hidden: false }],
   empty: ['Empty', [['orders', '暂无运单'], ['filter', '无匹配结果']], { filtered: true }],
+  cell: ['Cell', [['address', '收货地址'], ['switch', '消息开关']], { alternate: false, notify: true }],
+  'cell-group': ['CellGroup', [['order', '运单详情'], ['receipt', '签收信息']], { inset: true, border: true, expanded: false }],
   list: ['List', [['none', '不分页'], ['manual', '分页 · 页面控制'], ['client', '前端分页'], ['server', '后端分页'], ['more', '追加与重试']],
     { status: 0, pages: { manual: 1, client: 1, server: 1 }, autoLoad: false }],
   dialog: ['Dialog', [['remove', '删除确认'], ['notice', '单按钮提示'], ['async', '异步重试']],
@@ -35,6 +37,7 @@ const definitions = {
 }
 const flags = {
   clearable: '可清空', showCancel: '显示取消', autosize: '自动增高', showCount: '字数统计', readonly: '只读',
+  inset: '卡片模式', border: '分隔线',
   overlay: '点遮罩关闭', stretch: '等分宽度', showZero: '显示零值', hidden: '隐藏徽标', autoLoad: '自动加载',
   required: '必填', searchable: '搜索', simulate: '模拟失败与重试', marked: '按月标记', weekdays: '禁选周末', disabled: '禁用',
 }
@@ -47,7 +50,7 @@ export function dataPreviews(business) {
       return [type, {
         theme: business ? 'rongmeibao' : 'default', liveExample: true, createState,
         scenes: scenes.map(([key, label]) => ({ key, label })),
-        controls: Object.entries(flags).filter(([key]) => key in createState() && !(type === 'badge' && key === 'disabled')).map(([key, label]) => ({
+        controls: Object.entries(flags).filter(([key]) => key in createState() && !(['badge', 'cell-group'].includes(type) && key === 'disabled')).map(([key, label]) => ({
           kind: 'toggle', key, label: key === 'disabled' && type === 'dialog' ? '禁用确认'
             : key === 'disabled' && type === 'action-sheet' ? '禁用选项' : label, when: state => {
             if (type === 'dialog' && key === 'disabled') return state.activeScene !== 'notice'
