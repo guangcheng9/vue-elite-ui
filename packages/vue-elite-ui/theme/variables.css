@@ -93,6 +93,11 @@
   --eli-image-size: 5.5rem;
   --eli-image-preview-bg: #101116;
   --eli-image-preview-color: #ffffff;
+  --eli-dropdown-height: 2.75rem;
+  --eli-dropdown-panel-max-height: 16rem;
+  --eli-dropdown-active-color: var(--eli-color-primary);
+  --eli-pull-refresh-height: 3rem;
+  --eli-swipe-cell-duration: .18s;
   --eli-tabs-height: 2.75rem;
   --eli-badge-size: 1.125rem;
   --eli-badge-bg: var(--eli-color-danger-dark);

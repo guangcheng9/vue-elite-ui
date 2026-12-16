@@ -28,6 +28,14 @@ const definitions = {
     { contain: false, right: false, lazy: false, recovered: false }],
   'image-preview': ['ImagePreview', [['proofs', '运单凭证'], ['upload', '上传联动'], ['error', '异常状态']],
     { show: false, index: 0, loop: false, emptyGallery: false, notice: '' }],
+  'dropdown-menu': ['DropdownMenu', [['orders', '运单查询'], ['simple', '单选与多选']],
+    { keyword: '', submitted: '', status: '全部', city: [], sort: 0, cargo: [], page: 1, closeOnClickOutside: true }],
+  'dropdown-item': ['DropdownItem', [['options', '选项筛选'], ['custom', '重量范围'], ['empty', '空选项']],
+    { payment: 0, modes: [], weight: 0 }],
+  'pull-refresh': ['PullRefresh', [['orders', '更新运单'], ['retry', '失败重试']],
+    { latest: 1208, failed: false }],
+  'swipe-cell': ['SwipeCell', [['both', '两侧操作'], ['right', '仅右侧']],
+    { orders: ['YD-1206', 'YD-1207', 'YD-1208'], marked: [], closeOnClickOutside: true }],
   list: ['List', [['none', '不分页'], ['manual', '分页 · 页面控制'], ['client', '前端分页'], ['server', '后端分页'], ['more', '追加与重试']],
     { status: 0, pages: { manual: 1, client: 1, server: 1 }, autoLoad: false }],
   dialog: ['Dialog', [['remove', '删除确认'], ['notice', '单按钮提示'], ['async', '异步重试']],
@@ -44,6 +52,7 @@ const definitions = {
   'rongmeibao-date-picker': ['RmbDatePicker', [['delivery', '装车时间'], ['receipt', '卸车时间'], ['quotation', '行情筛选']], { dates: { delivery: '2026-12-14 08:30', receipt: '', quotation: [] } }],
 }
 const flags = {
+  closeOnClickOutside: '点击外部收起',
   clearable: '可清空', showCancel: '显示取消', autosize: '自动增高', showCount: '字数统计', readonly: '只读',
   dashed: '虚线', accent: '主题色', compact: '紧凑间距',
   loading: '加载中', animated: '动画', avatar: '头像', title: '标题',

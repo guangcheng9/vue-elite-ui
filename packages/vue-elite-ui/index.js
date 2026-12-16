@@ -28,6 +28,10 @@ import EliSkeleton from './components/eli-skeleton/eli-skeleton.vue'
 import EliImage from './components/eli-image/eli-image.vue'
 import EliImagePreview from './components/eli-image-preview/eli-image-preview.vue'
 import EliList from './components/eli-list/eli-list.vue'
+import EliDropdownMenu from './components/eli-dropdown-menu/eli-dropdown-menu.vue'
+import EliDropdownItem from './components/eli-dropdown-item/eli-dropdown-item.vue'
+import EliPullRefresh from './components/eli-pull-refresh/eli-pull-refresh.vue'
+import EliSwipeCell from './components/eli-swipe-cell/eli-swipe-cell.vue'
 import EliCityPicker from './components/eli-city-picker/eli-city-picker.vue'
 import EliRmbCityPicker from './components/rongmeibao/eli-rmb-city-picker/eli-rmb-city-picker.vue'
 import EliUpload from './components/eli-upload/eli-upload.vue'
@@ -78,6 +82,10 @@ const components = [
   EliImage,
   EliImagePreview,
   EliList,
+  EliDropdownMenu,
+  EliDropdownItem,
+  EliPullRefresh,
+  EliSwipeCell,
   EliRmbButton,
   EliRmbBacktop,
   EliRmbRadio,
@@ -186,6 +194,10 @@ export {
   EliImage,
   EliImagePreview,
   EliList,
+  EliDropdownMenu,
+  EliDropdownItem,
+  EliPullRefresh,
+  EliSwipeCell,
   EliRmbButton,
   EliRmbBacktop,
   EliRmbRadio,

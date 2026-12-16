@@ -36,6 +36,10 @@ vue-elite-ui 是一个基于 **Vue 3** 的 Vue Web 组件库，提供精致、�
 | [Skeleton](/components/skeleton) | 骨架屏 |
 | [Image](/components/image) | 图片 |
 | [ImagePreview](/components/image-preview) | 图片预览 |
+| [DropdownMenu](/components/dropdown-menu) | 下拉筛选菜单 |
+| [DropdownItem](/components/dropdown-item) | 下拉筛选项 |
+| [PullRefresh](/components/pull-refresh) | 下拉刷新 |
+| [SwipeCell](/components/swipe-cell) | 滑动单元格 |
 | [List](/components/list) | 列表 |
 | [Tag](/components/tag) | 标签 |
 | [CityPicker](/components/city-picker) | 城市选择器 |

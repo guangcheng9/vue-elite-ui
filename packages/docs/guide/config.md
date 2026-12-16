@@ -33,6 +33,10 @@ const eliteUI = createEliteUI({
   skeleton: { rows: 3, animated: true },
   image: { fit: 'cover', lazy: false },
   imagePreview: { loop: false, maxZoom: 4 },
+  dropdownMenu: { closeOnClickOutside: true, disabled: false },
+  dropdownItem: { disabled: false },
+  pullRefresh: { threshold: 64, successDuration: 600, disabled: false },
+  swipeCell: { closeOnClickOutside: true, disabled: false },
   list: { pageSize: 10, pageStyle: 'pager', autoLoad: false },
   picker: { disabled: false },
   formItem: { required: false },
@@ -140,6 +144,10 @@ app.use(eliteUI);
 | [skeleton](../components/skeleton) | `rows=3`、`animated=true` | 默认三行占位，系统要求减少动态效果时停用动画 |
 | [image](../components/image) | `fit='cover'`、`lazy=false` | 默认铺满并裁剪，按需启用浏览器懒加载 |
 | [imagePreview](../components/image-preview) | `loop=false`、`maxZoom=4` | 到达首尾时停止切换，最多放大至适配尺寸的 4 倍 |
+| [dropdownMenu](../components/dropdown-menu) | `closeOnClickOutside=true`、`disabled=false` | 点击菜单外部收起面板，整组禁用时所有项一起关闭 |
+| [dropdownItem](../components/dropdown-item) | `disabled=false` | 单项禁用，选项和选中值由页面提供 |
+| [pullRefresh](../components/pull-refresh) | `threshold=64`、`successDuration=600`、`disabled=false` | 手势阈值按 CSS 像素计算，成功提示时长按毫秒计算 |
+| [swipeCell](../components/swipe-cell) | `closeOnClickOutside=true`、`disabled=false` | 点击外部收起，展开另一行时始终关闭当前行 |
 | [list](../components/list) | `pageSize=10`、`pageStyle='pager'`、`autoLoad=false` | 分页时每页 10 条，默认上一页与下一页。仅在 `more` 模式下可自动追加 |
 
 `pagination` 默认关闭。每个列表自行选择页面控制、前端切片或后端请求，并传入自己的数据、条件和接口适配器。

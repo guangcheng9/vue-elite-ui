@@ -92,6 +92,12 @@ for (const type of ['picker', 'form-item', 'form']) {
 }
 
 for (const [type, changes, binding] of [
+  ['dropdown-menu', { activeScene: 'orders', page: 2, sort: 1, submitted: '1206' }, 'v-model:page="state.page"'],
+  ['dropdown-menu', { activeScene: 'simple', disabled: true }, 'v-model="state.cargo"'],
+  ['dropdown-item', { activeScene: 'custom', weight: 30 }, '@input="setValue('],
+  ['dropdown-item', { activeScene: 'options', payment: 0 }, 'v-model="state.payment"'],
+  ['pull-refresh', { activeScene: 'retry', latest: 1210, failed: true }, 'if (signal.aborted) return'],
+  ['swipe-cell', { activeScene: 'right', closeOnClickOutside: false }, 'v-for="order in state.orders"'],
   ['image', { activeScene: 'crop', contain: true, lazy: true }, ':lazy="state.lazy"'],
   ['image', { activeScene: 'error', recovered: true }, '#error="{ retry }"'],
   ['image-preview', { activeScene: 'proofs', show: true, index: 2, loop: true }, 'v-model:index="state.index"'],
