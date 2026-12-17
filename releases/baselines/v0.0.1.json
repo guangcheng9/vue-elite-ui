@@ -1,0 +1,103 @@
+{
+  "schemaVersion": 1,
+  "version": "v0.0.1",
+  "status": "confirmed",
+  "sourceCommit": "e798ae7fdc057b260eeeca749f74265560c22f46",
+  "components": [
+    "EliBacktop",
+    "EliButton",
+    "EliCalendar",
+    "EliCheckbox",
+    "EliCheckboxGroup",
+    "EliCityPicker",
+    "EliDatePicker",
+    "EliLoading",
+    "EliNavigationBar",
+    "EliPopup",
+    "EliRadio",
+    "EliRadioGroup",
+    "EliRmbBacktop",
+    "EliRmbButton",
+    "EliRmbCalendar",
+    "EliRmbCheckbox",
+    "EliRmbCheckboxGroup",
+    "EliRmbCityPicker",
+    "EliRmbDatePicker",
+    "EliRmbNavigationBar",
+    "EliRmbRadio",
+    "EliRmbRadioGroup",
+    "EliRmbTag",
+    "EliRmbUpload",
+    "EliSwitch",
+    "EliTag",
+    "EliToast",
+    "EliUpload"
+  ],
+  "pages": [
+    "components/backtop",
+    "components/button",
+    "components/calendar",
+    "components/checkbox",
+    "components/city-picker",
+    "components/date-picker",
+    "components/loading",
+    "components/navigation-bar",
+    "components/popup",
+    "components/radio",
+    "components/rongmeibao-backtop",
+    "components/rongmeibao-button",
+    "components/rongmeibao-calendar",
+    "components/rongmeibao-checkbox",
+    "components/rongmeibao-city-picker",
+    "components/rongmeibao-date-picker",
+    "components/rongmeibao-navigation-bar",
+    "components/rongmeibao-radio",
+    "components/rongmeibao-tag",
+    "components/rongmeibao-upload",
+    "components/switch",
+    "components/tag",
+    "components/toast",
+    "components/upload",
+    "guide/config",
+    "guide/index",
+    "guide/install",
+    "guide/quickstart",
+    "guide/rongmeibao",
+    "guide/rules",
+    "guide/theme",
+    "guide/unit",
+    "index"
+  ],
+  "releasedFeatures": [
+    "business-data-components"
+  ],
+  "sourceIdentifiedBy": "用户提供候选提交并授权本地核对",
+  "sourceIdentifiedAt": "2026-12-16",
+  "confirmedBy": "用户授权的首次发布线上审计",
+  "confirmedAt": "2026-12-17T07:25:32.414Z",
+  "onlineVerified": true,
+  "deploymentDate": "2026-12-17",
+  "evidence": [
+    {
+      "type": "user-supplied-source-commit",
+      "value": "e798ae7fdc057b260eeeca749f74265560c22f46"
+    },
+    {
+      "type": "git-commit",
+      "value": "2026-12-14T15:23:29+08:00 荣煤宝组件增加单选框、复选框、标签、顶部导航栏"
+    },
+    {
+      "type": "source-inventory",
+      "value": "该提交导出 20 个组件；packages/docs 下有 25 个 Markdown 路由；与后续新增功能提交顺序相符。"
+    },
+    {
+      "type": "project-online-component-route-audit",
+      "value": "2026-12-16：读取线上首页 VitePress __VP_HASH_MAP__ 后与项目组件文档路由对照，项目46条、线上24条、共同24条、项目独有22条、线上独有0条；线上页面映射到28个组件导出。指南和首页不参与组件导出对应。实际 registry 已发布包导出证据缺失，结果 package-unverified；见 releases/audits/v0.0.1-live-route-check.json。 相对 e798 候选多出的8个路由是 calendar、city-picker、date-picker、rongmeibao-calendar、rongmeibao-city-picker、rongmeibao-date-picker、rongmeibao-upload、upload；对应8个映射导出待真实包证据核实。"
+    },
+    {
+      "type": "first-release-docs-deployment-audit",
+      "value": "releases/audits/v0.0.1-first-deploy-2026-12-17.json；站点 http://veui.rongmeibao.com:18765/；审计结果 verified；包 28 exports SHA-256 43c0dd632632c415f60e1e13d3cb1dbd4f10eaf72e0344a0ad353ba4ff7e66fa；组件文档 24 routes、总路由 33；文档站 SHA-256 fe1ee756ff9f5f6a180c96cc049e2915655054f7c4f9aaed43f3e33e54dccdf5；scopeHash 0b344fc85e34278fad5d474de3cad2dea869d976f573283db01080d0ee495256。证据来自本地已审核 tgz 与部署后 HTTP 审计，不代表 npm registry 发布。"
+    }
+  ],
+  "notes": "首次正式发布已完成：以 e798ae7 原始基线加 business-data-components 功能集合，发布范围为28个组件导出、24个组件文档路由、33个总页面。2026-12-17部署后核验线上路由集合及 GitHub 仓库链接与冻结制品一致，onlineVerified=true。组件 tgz 仅本地交付，未发布 npm/GitHub。正文内容未做逐字节线上比对。"
+}

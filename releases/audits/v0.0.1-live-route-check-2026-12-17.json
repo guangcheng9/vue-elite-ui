@@ -1,0 +1,721 @@
+{
+  "schemaVersion": 2,
+  "baseline": "v0.0.1",
+  "sourceCandidate": "e798ae7fdc057b260eeeca749f74265560c22f46",
+  "generatedAt": "2026-12-17T02:28:33.643Z",
+  "baselineReconciliation": {
+    "sourceCandidateComponentCount": 20,
+    "status": "package-unverified",
+    "sourceCandidateComponentRouteCount": 16,
+    "onlineComponentRoutesBeyondSourceCandidate": [
+      {
+        "page": "components/calendar",
+        "components": [
+          "EliCalendar"
+        ]
+      },
+      {
+        "page": "components/city-picker",
+        "components": [
+          "EliCityPicker"
+        ]
+      },
+      {
+        "page": "components/date-picker",
+        "components": [
+          "EliDatePicker"
+        ]
+      },
+      {
+        "page": "components/rongmeibao-calendar",
+        "components": [
+          "EliRmbCalendar"
+        ]
+      },
+      {
+        "page": "components/rongmeibao-city-picker",
+        "components": [
+          "EliRmbCityPicker"
+        ]
+      },
+      {
+        "page": "components/rongmeibao-date-picker",
+        "components": [
+          "EliRmbDatePicker"
+        ]
+      },
+      {
+        "page": "components/rongmeibao-upload",
+        "components": [
+          "EliRmbUpload"
+        ]
+      },
+      {
+        "page": "components/upload",
+        "components": [
+          "EliUpload"
+        ]
+      }
+    ],
+    "onlineComponentExportsBeyondSourceCandidate": [
+      "EliCalendar",
+      "EliCityPicker",
+      "EliDatePicker",
+      "EliRmbCalendar",
+      "EliRmbCityPicker",
+      "EliRmbDatePicker",
+      "EliRmbUpload",
+      "EliUpload"
+    ],
+    "sourceCandidateComponentsMissingFromOnlineDocs": [],
+    "sourceCandidateMatchesOnlineDocs": false,
+    "interpretation": "此差异仅比较线上首页发布目录/项目显式路由映射与历史源码候选，不是已发布包证据，也不代表路由错误；必须以 registry tarball 导出清单完成包对应核验。"
+  },
+  "onlineInventorySource": {
+    "requestedUrl": "http://veui.rongmeibao.com:18765/",
+    "finalUrl": "http://veui.rongmeibao.com:18765/",
+    "homepageHttpStatus": 200,
+    "method": "single homepage GET; parse VitePress window.__VP_HASH_MAP__ route inventory"
+  },
+  "projectInventorySource": {
+    "docsDirectory": "packages/docs/components",
+    "componentExportPackage": "vue-elite-ui",
+    "packageVersionInWorkspace": "0.1.0",
+    "note": "工作区 package.json 只用于识别包名；不作为已发布组件包的证据。"
+  },
+  "result": "package-unverified",
+  "routeStatus": "aligned-subset",
+  "counts": {
+    "projectComponentRoutes": 46,
+    "onlineComponentRoutes": 24,
+    "routesPresentInBoth": 24,
+    "projectOnlyNotYetOnline": 22,
+    "onlineOnlyNotInProject": 0,
+    "projectComponentExportsMapped": 50,
+    "onlineComponentExportsMapped": 28,
+    "projectComponentDocsWithoutMapping": 0,
+    "onlineComponentDocsWithoutMapping": 0,
+    "nonComponentPagesIgnored": 9
+  },
+  "projectRoutes": [
+    "components/action-sheet",
+    "components/backtop",
+    "components/badge",
+    "components/button",
+    "components/calendar",
+    "components/cell",
+    "components/cell-group",
+    "components/checkbox",
+    "components/city-picker",
+    "components/date-picker",
+    "components/dialog",
+    "components/divider",
+    "components/dropdown-item",
+    "components/dropdown-menu",
+    "components/empty",
+    "components/form",
+    "components/form-item",
+    "components/image",
+    "components/image-preview",
+    "components/input",
+    "components/list",
+    "components/loading",
+    "components/navigation-bar",
+    "components/picker",
+    "components/popup",
+    "components/pull-refresh",
+    "components/radio",
+    "components/rongmeibao-backtop",
+    "components/rongmeibao-button",
+    "components/rongmeibao-calendar",
+    "components/rongmeibao-checkbox",
+    "components/rongmeibao-city-picker",
+    "components/rongmeibao-date-picker",
+    "components/rongmeibao-navigation-bar",
+    "components/rongmeibao-radio",
+    "components/rongmeibao-tag",
+    "components/rongmeibao-upload",
+    "components/search",
+    "components/skeleton",
+    "components/swipe-cell",
+    "components/switch",
+    "components/tabs",
+    "components/tag",
+    "components/textarea",
+    "components/toast",
+    "components/upload"
+  ],
+  "onlineRoutes": [
+    "components/backtop",
+    "components/button",
+    "components/calendar",
+    "components/checkbox",
+    "components/city-picker",
+    "components/date-picker",
+    "components/loading",
+    "components/navigation-bar",
+    "components/popup",
+    "components/radio",
+    "components/rongmeibao-backtop",
+    "components/rongmeibao-button",
+    "components/rongmeibao-calendar",
+    "components/rongmeibao-checkbox",
+    "components/rongmeibao-city-picker",
+    "components/rongmeibao-date-picker",
+    "components/rongmeibao-navigation-bar",
+    "components/rongmeibao-radio",
+    "components/rongmeibao-tag",
+    "components/rongmeibao-upload",
+    "components/switch",
+    "components/tag",
+    "components/toast",
+    "components/upload"
+  ],
+  "routesPresentInBoth": [
+    "components/backtop",
+    "components/button",
+    "components/calendar",
+    "components/checkbox",
+    "components/city-picker",
+    "components/date-picker",
+    "components/loading",
+    "components/navigation-bar",
+    "components/popup",
+    "components/radio",
+    "components/rongmeibao-backtop",
+    "components/rongmeibao-button",
+    "components/rongmeibao-calendar",
+    "components/rongmeibao-checkbox",
+    "components/rongmeibao-city-picker",
+    "components/rongmeibao-date-picker",
+    "components/rongmeibao-navigation-bar",
+    "components/rongmeibao-radio",
+    "components/rongmeibao-tag",
+    "components/rongmeibao-upload",
+    "components/switch",
+    "components/tag",
+    "components/toast",
+    "components/upload"
+  ],
+  "projectOnlyNotYetOnline": [
+    "components/action-sheet",
+    "components/badge",
+    "components/cell",
+    "components/cell-group",
+    "components/dialog",
+    "components/divider",
+    "components/dropdown-item",
+    "components/dropdown-menu",
+    "components/empty",
+    "components/form",
+    "components/form-item",
+    "components/image",
+    "components/image-preview",
+    "components/input",
+    "components/list",
+    "components/picker",
+    "components/pull-refresh",
+    "components/search",
+    "components/skeleton",
+    "components/swipe-cell",
+    "components/tabs",
+    "components/textarea"
+  ],
+  "onlineOnlyNotInProject": [],
+  "projectDocs": [
+    {
+      "page": "components/action-sheet",
+      "components": [
+        "EliActionSheet"
+      ]
+    },
+    {
+      "page": "components/backtop",
+      "components": [
+        "EliBacktop"
+      ]
+    },
+    {
+      "page": "components/badge",
+      "components": [
+        "EliBadge"
+      ]
+    },
+    {
+      "page": "components/button",
+      "components": [
+        "EliButton"
+      ]
+    },
+    {
+      "page": "components/calendar",
+      "components": [
+        "EliCalendar"
+      ]
+    },
+    {
+      "page": "components/cell",
+      "components": [
+        "EliCell"
+      ]
+    },
+    {
+      "page": "components/cell-group",
+      "components": [
+        "EliCellGroup"
+      ]
+    },
+    {
+      "page": "components/checkbox",
+      "components": [
+        "EliCheckbox",
+        "EliCheckboxGroup"
+      ]
+    },
+    {
+      "page": "components/city-picker",
+      "components": [
+        "EliCityPicker"
+      ]
+    },
+    {
+      "page": "components/date-picker",
+      "components": [
+        "EliDatePicker"
+      ]
+    },
+    {
+      "page": "components/dialog",
+      "components": [
+        "EliDialog"
+      ]
+    },
+    {
+      "page": "components/divider",
+      "components": [
+        "EliDivider"
+      ]
+    },
+    {
+      "page": "components/dropdown-item",
+      "components": [
+        "EliDropdownItem"
+      ]
+    },
+    {
+      "page": "components/dropdown-menu",
+      "components": [
+        "EliDropdownMenu"
+      ]
+    },
+    {
+      "page": "components/empty",
+      "components": [
+        "EliEmpty"
+      ]
+    },
+    {
+      "page": "components/form",
+      "components": [
+        "EliForm"
+      ]
+    },
+    {
+      "page": "components/form-item",
+      "components": [
+        "EliFormItem"
+      ]
+    },
+    {
+      "page": "components/image",
+      "components": [
+        "EliImage"
+      ]
+    },
+    {
+      "page": "components/image-preview",
+      "components": [
+        "EliImagePreview"
+      ]
+    },
+    {
+      "page": "components/input",
+      "components": [
+        "EliInput"
+      ]
+    },
+    {
+      "page": "components/list",
+      "components": [
+        "EliList"
+      ]
+    },
+    {
+      "page": "components/loading",
+      "components": [
+        "EliLoading"
+      ]
+    },
+    {
+      "page": "components/navigation-bar",
+      "components": [
+        "EliNavigationBar"
+      ]
+    },
+    {
+      "page": "components/picker",
+      "components": [
+        "EliPicker"
+      ]
+    },
+    {
+      "page": "components/popup",
+      "components": [
+        "EliPopup"
+      ]
+    },
+    {
+      "page": "components/pull-refresh",
+      "components": [
+        "EliPullRefresh"
+      ]
+    },
+    {
+      "page": "components/radio",
+      "components": [
+        "EliRadio",
+        "EliRadioGroup"
+      ]
+    },
+    {
+      "page": "components/rongmeibao-backtop",
+      "components": [
+        "EliRmbBacktop"
+      ]
+    },
+    {
+      "page": "components/rongmeibao-button",
+      "components": [
+        "EliRmbButton"
+      ]
+    },
+    {
+      "page": "components/rongmeibao-calendar",
+      "components": [
+        "EliRmbCalendar"
+      ]
+    },
+    {
+      "page": "components/rongmeibao-checkbox",
+      "components": [
+        "EliRmbCheckbox",
+        "EliRmbCheckboxGroup"
+      ]
+    },
+    {
+      "page": "components/rongmeibao-city-picker",
+      "components": [
+        "EliRmbCityPicker"
+      ]
+    },
+    {
+      "page": "components/rongmeibao-date-picker",
+      "components": [
+        "EliRmbDatePicker"
+      ]
+    },
+    {
+      "page": "components/rongmeibao-navigation-bar",
+      "components": [
+        "EliRmbNavigationBar"
+      ]
+    },
+    {
+      "page": "components/rongmeibao-radio",
+      "components": [
+        "EliRmbRadio",
+        "EliRmbRadioGroup"
+      ]
+    },
+    {
+      "page": "components/rongmeibao-tag",
+      "components": [
+        "EliRmbTag"
+      ]
+    },
+    {
+      "page": "components/rongmeibao-upload",
+      "components": [
+        "EliRmbUpload"
+      ]
+    },
+    {
+      "page": "components/search",
+      "components": [
+        "EliSearch"
+      ]
+    },
+    {
+      "page": "components/skeleton",
+      "components": [
+        "EliSkeleton"
+      ]
+    },
+    {
+      "page": "components/swipe-cell",
+      "components": [
+        "EliSwipeCell"
+      ]
+    },
+    {
+      "page": "components/switch",
+      "components": [
+        "EliSwitch"
+      ]
+    },
+    {
+      "page": "components/tabs",
+      "components": [
+        "EliTabs"
+      ]
+    },
+    {
+      "page": "components/tag",
+      "components": [
+        "EliTag"
+      ]
+    },
+    {
+      "page": "components/textarea",
+      "components": [
+        "EliTextarea"
+      ]
+    },
+    {
+      "page": "components/toast",
+      "components": [
+        "EliToast"
+      ]
+    },
+    {
+      "page": "components/upload",
+      "components": [
+        "EliUpload"
+      ]
+    }
+  ],
+  "onlineDocs": [
+    {
+      "page": "components/backtop",
+      "components": [
+        "EliBacktop"
+      ]
+    },
+    {
+      "page": "components/button",
+      "components": [
+        "EliButton"
+      ]
+    },
+    {
+      "page": "components/calendar",
+      "components": [
+        "EliCalendar"
+      ]
+    },
+    {
+      "page": "components/checkbox",
+      "components": [
+        "EliCheckbox",
+        "EliCheckboxGroup"
+      ]
+    },
+    {
+      "page": "components/city-picker",
+      "components": [
+        "EliCityPicker"
+      ]
+    },
+    {
+      "page": "components/date-picker",
+      "components": [
+        "EliDatePicker"
+      ]
+    },
+    {
+      "page": "components/loading",
+      "components": [
+        "EliLoading"
+      ]
+    },
+    {
+      "page": "components/navigation-bar",
+      "components": [
+        "EliNavigationBar"
+      ]
+    },
+    {
+      "page": "components/popup",
+      "components": [
+        "EliPopup"
+      ]
+    },
+    {
+      "page": "components/radio",
+      "components": [
+        "EliRadio",
+        "EliRadioGroup"
+      ]
+    },
+    {
+      "page": "components/rongmeibao-backtop",
+      "components": [
+        "EliRmbBacktop"
+      ]
+    },
+    {
+      "page": "components/rongmeibao-button",
+      "components": [
+        "EliRmbButton"
+      ]
+    },
+    {
+      "page": "components/rongmeibao-calendar",
+      "components": [
+        "EliRmbCalendar"
+      ]
+    },
+    {
+      "page": "components/rongmeibao-checkbox",
+      "components": [
+        "EliRmbCheckbox",
+        "EliRmbCheckboxGroup"
+      ]
+    },
+    {
+      "page": "components/rongmeibao-city-picker",
+      "components": [
+        "EliRmbCityPicker"
+      ]
+    },
+    {
+      "page": "components/rongmeibao-date-picker",
+      "components": [
+        "EliRmbDatePicker"
+      ]
+    },
+    {
+      "page": "components/rongmeibao-navigation-bar",
+      "components": [
+        "EliRmbNavigationBar"
+      ]
+    },
+    {
+      "page": "components/rongmeibao-radio",
+      "components": [
+        "EliRmbRadio",
+        "EliRmbRadioGroup"
+      ]
+    },
+    {
+      "page": "components/rongmeibao-tag",
+      "components": [
+        "EliRmbTag"
+      ]
+    },
+    {
+      "page": "components/rongmeibao-upload",
+      "components": [
+        "EliRmbUpload"
+      ]
+    },
+    {
+      "page": "components/switch",
+      "components": [
+        "EliSwitch"
+      ]
+    },
+    {
+      "page": "components/tag",
+      "components": [
+        "EliTag"
+      ]
+    },
+    {
+      "page": "components/toast",
+      "components": [
+        "EliToast"
+      ]
+    },
+    {
+      "page": "components/upload",
+      "components": [
+        "EliUpload"
+      ]
+    }
+  ],
+  "unmappedProjectDocs": [],
+  "unmappedOnlineDocs": [],
+  "nonComponentPagesIgnored": [
+    "guide_config.md",
+    "guide_index.md",
+    "guide_install.md",
+    "guide_quickstart.md",
+    "guide_rongmeibao.md",
+    "guide_rules.md",
+    "guide_theme.md",
+    "guide_unit.md",
+    "index.md"
+  ],
+  "packageVerification": {
+    "status": "unverified",
+    "reason": "没有提供从实际已发布 registry tarball 核验的组件导出证据。",
+    "packageName": null,
+    "evidenceFile": null,
+    "version": null,
+    "registry": null,
+    "integrity": null,
+    "tarballSha256": null,
+    "components": [],
+    "onlineDocComponents": [
+      "EliBacktop",
+      "EliButton",
+      "EliCalendar",
+      "EliCheckbox",
+      "EliCheckboxGroup",
+      "EliCityPicker",
+      "EliDatePicker",
+      "EliLoading",
+      "EliNavigationBar",
+      "EliPopup",
+      "EliRadio",
+      "EliRadioGroup",
+      "EliRmbBacktop",
+      "EliRmbButton",
+      "EliRmbCalendar",
+      "EliRmbCheckbox",
+      "EliRmbCheckboxGroup",
+      "EliRmbCityPicker",
+      "EliRmbDatePicker",
+      "EliRmbNavigationBar",
+      "EliRmbRadio",
+      "EliRmbRadioGroup",
+      "EliRmbTag",
+      "EliRmbUpload",
+      "EliSwitch",
+      "EliTag",
+      "EliToast",
+      "EliUpload"
+    ],
+    "onlineDocsMissingFromPackage": [],
+    "packageComponentsWithoutOnlineDocs": [],
+    "matchesOnlineDocs": false
+  },
+  "limitations": [
+    "线上路由清单只读取首页 HTML 中的 VitePress __VP_HASH_MAP__；没有逐个请求、猜测或探测组件/待发布/指南路由。",
+    "指南页和首页不参与组件文档路由与组件包导出的对应检查。",
+    "项目有而线上没有的组件文档路由视为尚未上线/待分步发布，不作为线上范围错误。",
+    "组件包对应关系只有在提供确切已发布 registry tarball 证据时才会验证；源码导出清单或工作区包不证明已发布。",
+    "路由及导出集合相符不证明线上渲染内容与本地 Markdown 源码逐字节一致。"
+  ]
+}

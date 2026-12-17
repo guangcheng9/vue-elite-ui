@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "releaseId": "v0.0.1",
+  "kind": "scope",
+  "reviewHash": "ca477781c312d632c875c78e09a87b34ed8c2bfb4f3f612a2d51a5c6b3250f2b",
+  "approvedBy": "用户",
+  "confirmation": "按上述 28 导出 / 24 组件页范围重建 v0.0.1 候选，并将 GitHub 链接修改纳入候选；部署 SSH 按之前项目配置。",
+  "approvedAt": "2026-12-17T06:26:03.476Z"
+}

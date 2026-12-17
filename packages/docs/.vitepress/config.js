@@ -108,7 +108,7 @@ export default defineConfig({
     },
 
     socialLinks: [
-      { icon: 'github', link: 'https://github.com' },
+      { icon: 'github', link: 'https://github.com/guangcheng9/vue-elite-ui' },
     ],
 
     footer: {

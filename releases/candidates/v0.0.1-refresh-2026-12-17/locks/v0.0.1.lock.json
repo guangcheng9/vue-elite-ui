@@ -1,0 +1,413 @@
+{
+  "schemaVersion": 1,
+  "releaseId": "v0.0.1",
+  "version": "0.0.1",
+  "rebuildBaseline": true,
+  "baseline": {
+    "version": "v0.0.1",
+    "sourceCommit": "e798ae7fdc057b260eeeca749f74265560c22f46",
+    "releasedFeatures": [],
+    "candidateCommit": null,
+    "onlineVerified": false
+  },
+  "sourceHead": "769909301877f21a51764555ff0ac1789c5bcde7",
+  "candidateCommit": "a9f61f235aacf145aea4438b20c808a9556dfb2f",
+  "candidateTree": "97de2674f774bbea8c6ebd831be8ec1bbacb9ec6",
+  "cumulativeFeatures": [
+    "business-data-components"
+  ],
+  "selectedFeatures": [
+    {
+      "id": "business-data-components",
+      "title": "城市、上传、日历与日期选择器",
+      "sourceCommit": "3334153de99a0bf36a46812d5c5c6b526ba2cf83",
+      "components": [
+        "EliCityPicker",
+        "EliUpload",
+        "EliCalendar",
+        "EliDatePicker",
+        "EliRmbCityPicker",
+        "EliRmbUpload",
+        "EliRmbCalendar",
+        "EliRmbDatePicker"
+      ],
+      "modifiedComponents": [],
+      "pages": [
+        "components/city-picker",
+        "components/upload",
+        "components/calendar",
+        "components/date-picker",
+        "components/rongmeibao-city-picker",
+        "components/rongmeibao-upload",
+        "components/rongmeibao-calendar",
+        "components/rongmeibao-date-picker"
+      ],
+      "modifiedPages": [
+        "guide/config",
+        "guide/rongmeibao"
+      ],
+      "componentDocs": [
+        {
+          "page": "components/city-picker",
+          "components": [
+            "EliCityPicker"
+          ]
+        },
+        {
+          "page": "components/upload",
+          "components": [
+            "EliUpload"
+          ]
+        },
+        {
+          "page": "components/calendar",
+          "components": [
+            "EliCalendar"
+          ]
+        },
+        {
+          "page": "components/date-picker",
+          "components": [
+            "EliDatePicker"
+          ]
+        },
+        {
+          "page": "components/rongmeibao-city-picker",
+          "components": [
+            "EliRmbCityPicker"
+          ]
+        },
+        {
+          "page": "components/rongmeibao-upload",
+          "components": [
+            "EliRmbUpload"
+          ]
+        },
+        {
+          "page": "components/rongmeibao-calendar",
+          "components": [
+            "EliRmbCalendar"
+          ]
+        },
+        {
+          "page": "components/rongmeibao-date-picker",
+          "components": [
+            "EliRmbDatePicker"
+          ]
+        }
+      ],
+      "acceptance": [
+        "scripts/check-data-components.mjs",
+        "scripts/check-preview-sources.mjs"
+      ]
+    }
+  ],
+  "inheritedComponents": [
+    "EliButton",
+    "EliRmbButton",
+    "EliRmbBacktop",
+    "EliRmbRadio",
+    "EliRmbRadioGroup",
+    "EliRmbCheckbox",
+    "EliRmbCheckboxGroup",
+    "EliRmbTag",
+    "EliRmbNavigationBar",
+    "EliTag",
+    "EliToast",
+    "EliLoading",
+    "EliPopup",
+    "EliBacktop",
+    "EliNavigationBar",
+    "EliRadio",
+    "EliRadioGroup",
+    "EliCheckbox",
+    "EliCheckboxGroup",
+    "EliSwitch"
+  ],
+  "components": [
+    "EliBacktop",
+    "EliButton",
+    "EliCalendar",
+    "EliCheckbox",
+    "EliCheckboxGroup",
+    "EliCityPicker",
+    "EliDatePicker",
+    "EliLoading",
+    "EliNavigationBar",
+    "EliPopup",
+    "EliRadio",
+    "EliRadioGroup",
+    "EliRmbBacktop",
+    "EliRmbButton",
+    "EliRmbCalendar",
+    "EliRmbCheckbox",
+    "EliRmbCheckboxGroup",
+    "EliRmbCityPicker",
+    "EliRmbDatePicker",
+    "EliRmbNavigationBar",
+    "EliRmbRadio",
+    "EliRmbRadioGroup",
+    "EliRmbTag",
+    "EliRmbUpload",
+    "EliSwitch",
+    "EliTag",
+    "EliToast",
+    "EliUpload"
+  ],
+  "pages": [
+    "components/backtop",
+    "components/button",
+    "components/calendar",
+    "components/checkbox",
+    "components/city-picker",
+    "components/date-picker",
+    "components/loading",
+    "components/navigation-bar",
+    "components/popup",
+    "components/radio",
+    "components/rongmeibao-backtop",
+    "components/rongmeibao-button",
+    "components/rongmeibao-calendar",
+    "components/rongmeibao-checkbox",
+    "components/rongmeibao-city-picker",
+    "components/rongmeibao-date-picker",
+    "components/rongmeibao-navigation-bar",
+    "components/rongmeibao-radio",
+    "components/rongmeibao-tag",
+    "components/rongmeibao-upload",
+    "components/switch",
+    "components/tag",
+    "components/toast",
+    "components/upload",
+    "guide/config",
+    "guide/index",
+    "guide/install",
+    "guide/quickstart",
+    "guide/rongmeibao",
+    "guide/rules",
+    "guide/theme",
+    "guide/unit",
+    "index"
+  ],
+  "componentDocs": [
+    {
+      "page": "components/backtop",
+      "components": [
+        "EliBacktop"
+      ]
+    },
+    {
+      "page": "components/button",
+      "components": [
+        "EliButton"
+      ]
+    },
+    {
+      "page": "components/calendar",
+      "components": [
+        "EliCalendar"
+      ]
+    },
+    {
+      "page": "components/checkbox",
+      "components": [
+        "EliCheckbox",
+        "EliCheckboxGroup"
+      ]
+    },
+    {
+      "page": "components/city-picker",
+      "components": [
+        "EliCityPicker"
+      ]
+    },
+    {
+      "page": "components/date-picker",
+      "components": [
+        "EliDatePicker"
+      ]
+    },
+    {
+      "page": "components/loading",
+      "components": [
+        "EliLoading"
+      ]
+    },
+    {
+      "page": "components/navigation-bar",
+      "components": [
+        "EliNavigationBar"
+      ]
+    },
+    {
+      "page": "components/popup",
+      "components": [
+        "EliPopup"
+      ]
+    },
+    {
+      "page": "components/radio",
+      "components": [
+        "EliRadio",
+        "EliRadioGroup"
+      ]
+    },
+    {
+      "page": "components/rongmeibao-backtop",
+      "components": [
+        "EliRmbBacktop"
+      ]
+    },
+    {
+      "page": "components/rongmeibao-button",
+      "components": [
+        "EliRmbButton"
+      ]
+    },
+    {
+      "page": "components/rongmeibao-calendar",
+      "components": [
+        "EliRmbCalendar"
+      ]
+    },
+    {
+      "page": "components/rongmeibao-checkbox",
+      "components": [
+        "EliRmbCheckbox",
+        "EliRmbCheckboxGroup"
+      ]
+    },
+    {
+      "page": "components/rongmeibao-city-picker",
+      "components": [
+        "EliRmbCityPicker"
+      ]
+    },
+    {
+      "page": "components/rongmeibao-date-picker",
+      "components": [
+        "EliRmbDatePicker"
+      ]
+    },
+    {
+      "page": "components/rongmeibao-navigation-bar",
+      "components": [
+        "EliRmbNavigationBar"
+      ]
+    },
+    {
+      "page": "components/rongmeibao-radio",
+      "components": [
+        "EliRmbRadio",
+        "EliRmbRadioGroup"
+      ]
+    },
+    {
+      "page": "components/rongmeibao-tag",
+      "components": [
+        "EliRmbTag"
+      ]
+    },
+    {
+      "page": "components/rongmeibao-upload",
+      "components": [
+        "EliRmbUpload"
+      ]
+    },
+    {
+      "page": "components/switch",
+      "components": [
+        "EliSwitch"
+      ]
+    },
+    {
+      "page": "components/tag",
+      "components": [
+        "EliTag"
+      ]
+    },
+    {
+      "page": "components/toast",
+      "components": [
+        "EliToast"
+      ]
+    },
+    {
+      "page": "components/upload",
+      "components": [
+        "EliUpload"
+      ]
+    }
+  ],
+  "excludedFeatures": [
+    "cell-and-cell-group",
+    "core-input-form-list-feedback",
+    "divider-and-skeleton",
+    "engineering-package-verification",
+    "filter-list-interactions",
+    "image-and-image-preview"
+  ],
+  "sourceFilesByFeature": {
+    "business-data-components": [
+      "docs/plans/2026-12-15-base-components.md",
+      "packages/docs/.vitepress/config.js",
+      "packages/docs/.vitepress/theme/custom.css",
+      "packages/docs/.vitepress/theme/dataExamples.js",
+      "packages/docs/.vitepress/theme/dataExamples/Calendar.vue",
+      "packages/docs/.vitepress/theme/dataExamples/CityPicker.vue",
+      "packages/docs/.vitepress/theme/dataExamples/DatePicker.vue",
+      "packages/docs/.vitepress/theme/dataExamples/RmbCalendar.vue",
+      "packages/docs/.vitepress/theme/dataExamples/RmbCityPicker.vue",
+      "packages/docs/.vitepress/theme/dataExamples/RmbDatePicker.vue",
+      "packages/docs/.vitepress/theme/dataExamples/RmbUpload.vue",
+      "packages/docs/.vitepress/theme/dataExamples/Upload.vue",
+      "packages/docs/.vitepress/theme/dataExamples/example.css",
+      "packages/docs/.vitepress/theme/phonePreviewSource.js",
+      "packages/docs/.vitepress/theme/previewRegistry/default.js",
+      "packages/docs/.vitepress/theme/previewRegistry/rongmeibao.js",
+      "packages/docs/components/calendar.md",
+      "packages/docs/components/city-picker.md",
+      "packages/docs/components/date-picker.md",
+      "packages/docs/components/rongmeibao-calendar.md",
+      "packages/docs/components/rongmeibao-city-picker.md",
+      "packages/docs/components/rongmeibao-date-picker.md",
+      "packages/docs/components/rongmeibao-upload.md",
+      "packages/docs/components/upload.md",
+      "packages/docs/guide/config.md",
+      "packages/docs/guide/rongmeibao.md",
+      "packages/vue-elite-ui/components/eli-calendar/date.js",
+      "packages/vue-elite-ui/components/eli-calendar/eli-calendar.vue",
+      "packages/vue-elite-ui/components/eli-city-picker/eli-city-picker.vue",
+      "packages/vue-elite-ui/components/eli-city-picker/regions.js",
+      "packages/vue-elite-ui/components/eli-city-picker/regions.json",
+      "packages/vue-elite-ui/components/eli-date-picker/eli-date-picker.vue",
+      "packages/vue-elite-ui/components/eli-upload/eli-upload.vue",
+      "packages/vue-elite-ui/components/eli-upload/transport.js",
+      "packages/vue-elite-ui/components/eli-upload/useFiles.js",
+      "packages/vue-elite-ui/components/rongmeibao/eli-rmb-calendar/eli-rmb-calendar.vue",
+      "packages/vue-elite-ui/components/rongmeibao/eli-rmb-calendar/rmb-calendar-presets.js",
+      "packages/vue-elite-ui/components/rongmeibao/eli-rmb-city-picker/eli-rmb-city-picker.vue",
+      "packages/vue-elite-ui/components/rongmeibao/eli-rmb-city-picker/rmb-city-picker-presets.js",
+      "packages/vue-elite-ui/components/rongmeibao/eli-rmb-date-picker/eli-rmb-date-picker.vue",
+      "packages/vue-elite-ui/components/rongmeibao/eli-rmb-date-picker/rmb-date-picker-presets.js",
+      "packages/vue-elite-ui/components/rongmeibao/eli-rmb-upload/eli-rmb-upload.vue",
+      "packages/vue-elite-ui/components/rongmeibao/eli-rmb-upload/rmb-upload-presets.js",
+      "packages/vue-elite-ui/components/shared/PickerSheet.vue",
+      "packages/vue-elite-ui/components/shared/business.js",
+      "packages/vue-elite-ui/components/shared/data.js",
+      "packages/vue-elite-ui/components/shared/picker.js",
+      "packages/vue-elite-ui/config/defaults.js",
+      "packages/vue-elite-ui/index.js",
+      "packages/vue-elite-ui/theme/variables.css",
+      "scripts/check-data-components.mjs",
+      "scripts/check-preview-sources.mjs",
+      "skills/vue-elite-ui-rongmeibao-component-pattern/SKILL.md"
+    ]
+  },
+  "featureCatalogSha256": "6a57a5f4ec63e2c333a6f2c679552106cbb90b21a7cbbcc6e72ace5844b5dac4",
+  "planSha256": "5c27e078b473c39bc074c51b8433d416d2b2c8b9fcc4faf63f41a026679cdb49",
+  "scopeHash": "0b344fc85e34278fad5d474de3cad2dea869d976f573283db01080d0ee495256",
+  "assembledAt": "2026-12-17T06:27:48.281Z",
+  "sourceDirectory": "output/releases/v0.0.1-refresh-2026-12-17/v0.0.1/source",
+  "status": "assembled"
+}

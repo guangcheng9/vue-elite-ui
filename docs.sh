@@ -10,7 +10,7 @@ set -euo pipefail
 # - 非交互环境（CI）设置 NO_PAUSE=1 可跳过等待
 
 ROOT_DIR="$(cd "$(dirname "$0")" && pwd)"
-DIST_DIR="$ROOT_DIR/packages/docs/.vitepress/dist"
+DIST_DIR="${DOCS_DIST_DIR:-$ROOT_DIR/packages/docs/.vitepress/dist}"
 PACKAGE_NAME="vue-elite-ui-docs-deploy.tar.gz"
 LOCAL_PACKAGE="$ROOT_DIR/$PACKAGE_NAME"
 REMOTE_PACKAGE="/tmp/$PACKAGE_NAME"
@@ -84,14 +84,16 @@ log "本地目录: $ROOT_DIR"
 log "远程目标: ${REMOTE}:${REMOTE_PATH}"
 log "日志文件: $LOG_FILE"
 
-log "==> 构建文档站"
-cd "$ROOT_DIR"
-# pnpm 输出也写入日志，便于回看
-pnpm build:docs 2>&1 | tee -a "$LOG_FILE"
-# tee 管道下拿上一级真实退出码
-if [[ "${PIPESTATUS[0]}" -ne 0 ]]; then
-  log "构建失败: pnpm build:docs 退出码 ${PIPESTATUS[0]}"
-  exit 1
+if [[ -n "${DOCS_DIST_DIR:-}" ]]; then
+  log "==> 使用冻结文档制品: $DIST_DIR"
+else
+  log "==> 构建文档站（仅限旧式全量部署，不用于已锁定版本）"
+  cd "$ROOT_DIR"
+  pnpm build:docs 2>&1 | tee -a "$LOG_FILE"
+  if [[ "${PIPESTATUS[0]}" -ne 0 ]]; then
+    log "构建失败: pnpm build:docs 退出码 ${PIPESTATUS[0]}"
+    exit 1
+  fi
 fi
 
 if [[ ! -f "$DIST_DIR/index.html" ]]; then
@@ -151,6 +153,7 @@ log "==> 上传压缩包到服务器"
 "${SCP_BASE[@]}" "$LOCAL_PACKAGE" "${REMOTE}:${REMOTE_PACKAGE}" 2>&1 | tee -a "$LOG_FILE"
 log "上传完成: ${REMOTE}:${REMOTE_PACKAGE}"
 
+log "==> 警告：将清空并覆盖活动站点目录（hidden .user.ini/.htaccess 保留）；本脚本不提供原子切换或自动回滚"
 log "==> 解压覆盖站点目录"
 remote "sudo bash -s" <<EOF 2>&1 | tee -a "$LOG_FILE"
 set -euo pipefail

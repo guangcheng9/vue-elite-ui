@@ -1,0 +1,283 @@
+{
+  "schemaVersion": 1,
+  "version": "v0.0.1",
+  "auditType": "baseline-scope-audit",
+  "generatedAt": "2026-12-16T14:29:01+08:00",
+  "source": {
+    "commit": "e798ae7fdc057b260eeeca749f74265560c22f46",
+    "commitVerifiedLocally": true,
+    "commitIsProvenOnline": false,
+    "note": "该提交是用户提供并经本地 Git 清单核对的源码候选，不等同于线上实际部署提交。"
+  },
+  "sourceInventory": {
+    "componentExports": {
+      "count": 20,
+      "items": [
+        "EliButton",
+        "EliRmbButton",
+        "EliRmbBacktop",
+        "EliRmbRadio",
+        "EliRmbRadioGroup",
+        "EliRmbCheckbox",
+        "EliRmbCheckboxGroup",
+        "EliRmbTag",
+        "EliRmbNavigationBar",
+        "EliTag",
+        "EliToast",
+        "EliLoading",
+        "EliPopup",
+        "EliBacktop",
+        "EliNavigationBar",
+        "EliRadio",
+        "EliRadioGroup",
+        "EliCheckbox",
+        "EliCheckboxGroup",
+        "EliSwitch"
+      ]
+    },
+    "routes": {
+      "count": 25,
+      "home": [
+        "index"
+      ],
+      "guide": [
+        "guide/config",
+        "guide/index",
+        "guide/install",
+        "guide/quickstart",
+        "guide/rongmeibao",
+        "guide/rules",
+        "guide/theme",
+        "guide/unit"
+      ],
+      "componentDocs": [
+        "components/backtop",
+        "components/button",
+        "components/checkbox",
+        "components/loading",
+        "components/navigation-bar",
+        "components/popup",
+        "components/radio",
+        "components/rongmeibao-backtop",
+        "components/rongmeibao-button",
+        "components/rongmeibao-checkbox",
+        "components/rongmeibao-navigation-bar",
+        "components/rongmeibao-radio",
+        "components/rongmeibao-tag",
+        "components/switch",
+        "components/tag",
+        "components/toast"
+      ],
+      "categoryCounts": {
+        "home": 1,
+        "guide": 8,
+        "componentDocs": 16
+      }
+    }
+  },
+  "componentToDocumentMapping": [
+    {
+      "page": "components/backtop",
+      "components": [
+        "EliBacktop"
+      ]
+    },
+    {
+      "page": "components/button",
+      "components": [
+        "EliButton"
+      ]
+    },
+    {
+      "page": "components/checkbox",
+      "components": [
+        "EliCheckbox",
+        "EliCheckboxGroup"
+      ]
+    },
+    {
+      "page": "components/loading",
+      "components": [
+        "EliLoading"
+      ]
+    },
+    {
+      "page": "components/navigation-bar",
+      "components": [
+        "EliNavigationBar"
+      ]
+    },
+    {
+      "page": "components/popup",
+      "components": [
+        "EliPopup"
+      ]
+    },
+    {
+      "page": "components/radio",
+      "components": [
+        "EliRadio",
+        "EliRadioGroup"
+      ]
+    },
+    {
+      "page": "components/rongmeibao-backtop",
+      "components": [
+        "EliRmbBacktop"
+      ]
+    },
+    {
+      "page": "components/rongmeibao-button",
+      "components": [
+        "EliRmbButton"
+      ]
+    },
+    {
+      "page": "components/rongmeibao-checkbox",
+      "components": [
+        "EliRmbCheckbox",
+        "EliRmbCheckboxGroup"
+      ]
+    },
+    {
+      "page": "components/rongmeibao-navigation-bar",
+      "components": [
+        "EliRmbNavigationBar"
+      ]
+    },
+    {
+      "page": "components/rongmeibao-radio",
+      "components": [
+        "EliRmbRadio",
+        "EliRmbRadioGroup"
+      ]
+    },
+    {
+      "page": "components/rongmeibao-tag",
+      "components": [
+        "EliRmbTag"
+      ]
+    },
+    {
+      "page": "components/switch",
+      "components": [
+        "EliSwitch"
+      ]
+    },
+    {
+      "page": "components/tag",
+      "components": [
+        "EliTag"
+      ]
+    },
+    {
+      "page": "components/toast",
+      "components": [
+        "EliToast"
+      ]
+    }
+  ],
+  "coverage": {
+    "componentExports": 20,
+    "componentDocs": 16,
+    "componentsMappedToDocs": 20,
+    "componentsWithoutDocs": [],
+    "docsWithoutComponent": [],
+    "explanation": [
+      "组件导出清单统计公开 API；文档路由统计页面，两者不是一对一数量关系。",
+      "Radio/RadioGroup、Checkbox/CheckboxGroup、RmbRadio/RmbRadioGroup、RmbCheckbox/RmbCheckboxGroup 分别共用一个组件文档页。",
+      "其余 12 个导出各有独立组件文档页，因此 16 个组件文档页覆盖 20 个组件导出。",
+      "首页和 8 个 guide 页面是站点页面，不对应单个组件。",
+      "因此 20 个组件、16 个组件文档页、8 个指南页、1 个首页合计 25 个路由。"
+    ]
+  },
+  "onlineVerification": {
+    "url": "http://veui.rongmeibao.com:18765/",
+    "checkedAt": "2026-12-16T08:19:34.774Z",
+    "method": "single homepage GET; parse VitePress window.__VP_HASH_MAP__ route inventory",
+    "scope": {
+      "projectComponentRoutes": 46,
+      "onlineComponentRoutes": 24,
+      "routesPresentInBoth": 24,
+      "projectOnlyNotYetOnline": 22,
+      "onlineOnlyNotInProject": 0,
+      "projectComponentExportsMapped": 50,
+      "onlineComponentExportsMapped": 28,
+      "guideAndHomeRoutesIgnored": 9,
+      "onlineRoutesBeyondSourceCandidate": 8,
+      "onlineComponentExportsBeyondSourceCandidate": 8
+    },
+    "packageVerification": {
+      "status": "unverified",
+      "reason": "没有提供从实际已发布 registry tarball 核验的组件导出证据。",
+      "onlineDocComponents": [
+        "EliBacktop",
+        "EliButton",
+        "EliCalendar",
+        "EliCheckbox",
+        "EliCheckboxGroup",
+        "EliCityPicker",
+        "EliDatePicker",
+        "EliLoading",
+        "EliNavigationBar",
+        "EliPopup",
+        "EliRadio",
+        "EliRadioGroup",
+        "EliRmbBacktop",
+        "EliRmbButton",
+        "EliRmbCalendar",
+        "EliRmbCheckbox",
+        "EliRmbCheckboxGroup",
+        "EliRmbCityPicker",
+        "EliRmbDatePicker",
+        "EliRmbNavigationBar",
+        "EliRmbRadio",
+        "EliRmbRadioGroup",
+        "EliRmbTag",
+        "EliRmbUpload",
+        "EliSwitch",
+        "EliTag",
+        "EliToast",
+        "EliUpload"
+      ]
+    },
+    "result": "package-unverified",
+    "findings": [
+      "线上组件文档路由通过首页 VitePress __VP_HASH_MAP__ 目录与项目 packages/docs/components 路由对照；不逐条探测基线/待发布 URL。",
+      "项目当前有46个组件文档路由，线上有24个；24个线上路由全部存在于项目中，另22个项目组件文档路由尚未上线，视为候选范围而非错误。",
+      "线上24个组件文档页按项目显式映射覆盖28个组件导出；首页和8个指南页不参与组件包对应检查。",
+      "相对 e798 源码候选的16个组件文档路由和20个导出，线上目录多8个组件文档路由及其8个映射导出；它们是组件页，不是指南页，也不构成路由错误。",
+      "尚未提供确切 registry 已发布 tarball 的 integrity、SHA-256 与组件导出清单，无法判断线上组件文档映射的28个导出是否均属于实际已发布包。",
+      "项目安装指南当前写明尚未发布公共 npm；若实际使用私有 registry，需提供准确 registry 和版本证据。"
+    ],
+    "baselineStatusRecommendation": "保留 source-identified/onlineVerified=false。先核实线上文档站对应的实际已发布包及其导出集合，再确认20组件的v0.0.1基线是否成立；项目未上线的组件页面可作为后续分步发布候选。",
+    "baselineReconciliation": {
+      "status": "package-unverified",
+      "sourceCandidateComponentCount": 20,
+      "sourceCandidateComponentRouteCount": 16,
+      "onlineComponentRoutesBeyondSourceCandidate": [
+        "components/calendar",
+        "components/city-picker",
+        "components/date-picker",
+        "components/rongmeibao-calendar",
+        "components/rongmeibao-city-picker",
+        "components/rongmeibao-date-picker",
+        "components/rongmeibao-upload",
+        "components/upload"
+      ],
+      "onlineComponentExportsBeyondSourceCandidate": [
+        "EliCalendar",
+        "EliCityPicker",
+        "EliDatePicker",
+        "EliRmbCalendar",
+        "EliRmbCityPicker",
+        "EliRmbDatePicker",
+        "EliRmbUpload",
+        "EliUpload"
+      ],
+      "sourceCandidateComponentsMissingFromOnlineDocs": [],
+      "sourceCandidateMatchesOnlineDocs": false,
+      "note": "路由清单来自线上首页；路由到组件的关系来自项目显式映射。差异不等于部署错误，且不证明实际 registry 包导出；需 tarball evidence。"
+    }
+  }
+}

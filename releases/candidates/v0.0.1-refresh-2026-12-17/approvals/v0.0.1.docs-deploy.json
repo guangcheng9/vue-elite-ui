@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "releaseId": "v0.0.1",
+  "kind": "docs-deploy",
+  "reviewHash": "907d27c8a415f4fffba2f17a2b6b3df255b700e8beb0274b99340e497c75f120",
+  "approvedBy": "用户",
+  "confirmation": "确认使用以上 SSH 目标，将该 v0.0.1 候选全量覆盖部署到线上，接受脚本权限修改且无自动回滚。",
+  "approvedAt": "2026-12-17T06:45:53.597Z"
+}

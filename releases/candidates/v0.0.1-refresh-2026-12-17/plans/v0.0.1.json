@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "releaseId": "v0.0.1",
+  "version": "0.0.1",
+  "baseline": "v0.0.1",
+  "rebuildBaseline": true,
+  "selectedFeatures": [
+    "business-data-components"
+  ],
+  "excludedFeatures": [
+    "cell-and-cell-group",
+    "core-input-form-list-feedback",
+    "divider-and-skeleton",
+    "engineering-package-verification",
+    "filter-list-interactions",
+    "image-and-image-preview"
+  ],
+  "sourceHead": "769909301877f21a51764555ff0ac1789c5bcde7",
+  "featureCatalogSha256": "6a57a5f4ec63e2c333a6f2c679552106cbb90b21a7cbbcc6e72ace5844b5dac4",
+  "status": "draft",
+  "createdAt": "2026-12-17T06:24:29.818Z",
+  "sourcePatches": [
+    {
+      "path": "packages/docs/.vitepress/config.js",
+      "after": "{ icon: 'github', link: 'https://github.com/guangcheng9/vue-elite-ui' },",
+      "before": "{ icon: 'github', link: 'https://github.com' },"
+    }
+  ]
+}

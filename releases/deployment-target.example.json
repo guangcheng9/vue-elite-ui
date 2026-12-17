@@ -1,0 +1,10 @@
+{
+  "host": "192.168.1.5",
+  "port": 22,
+  "user": "vm",
+  "webroot": "/www/wwwroot/veui.rongmeibao.com",
+  "siteUrl": "http://veui.rongmeibao.com:18765/",
+  "identityFile": "~/.ssh/id_ed25519",
+  "owner": "www",
+  "group": "www"
+}

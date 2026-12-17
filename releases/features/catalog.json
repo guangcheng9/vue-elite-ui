@@ -1,0 +1,504 @@
+{
+  "schemaVersion": 1,
+  "units": [
+    {
+      "id": "business-data-components",
+      "title": "城市、上传、日历与日期选择器",
+      "summary": "荣煤宝业务数据组件一次性提交，包含 8 个新组件、页面、预览示例和共享区划/日期数据；后续只允许作为一个原子单元选择。",
+      "sourceCommit": "3334153de99a0bf36a46812d5c5c6b526ba2cf83",
+      "components": [
+        "EliCityPicker",
+        "EliUpload",
+        "EliCalendar",
+        "EliDatePicker",
+        "EliRmbCityPicker",
+        "EliRmbUpload",
+        "EliRmbCalendar",
+        "EliRmbDatePicker"
+      ],
+      "pages": [
+        "components/city-picker",
+        "components/upload",
+        "components/calendar",
+        "components/date-picker",
+        "components/rongmeibao-city-picker",
+        "components/rongmeibao-upload",
+        "components/rongmeibao-calendar",
+        "components/rongmeibao-date-picker"
+      ],
+      "modifiedComponents": [],
+      "modifiedPages": [
+        "guide/config",
+        "guide/rongmeibao"
+      ],
+      "design": [
+        "docs/plans/2026-12-15-base-components.md"
+      ],
+      "acceptance": [
+        "scripts/check-data-components.mjs",
+        "scripts/check-preview-sources.mjs"
+      ],
+      "requiresUnits": [],
+      "requiresSourceUnits": [],
+      "atomic": true,
+      "atomicReason": "单个提交同时改动组件入口、公共配置、共享数据、预览注册表、主题样式和文档；选择时整体包含。",
+      "componentDocs": [
+        {
+          "page": "components/city-picker",
+          "components": [
+            "EliCityPicker"
+          ]
+        },
+        {
+          "page": "components/upload",
+          "components": [
+            "EliUpload"
+          ]
+        },
+        {
+          "page": "components/calendar",
+          "components": [
+            "EliCalendar"
+          ]
+        },
+        {
+          "page": "components/date-picker",
+          "components": [
+            "EliDatePicker"
+          ]
+        },
+        {
+          "page": "components/rongmeibao-city-picker",
+          "components": [
+            "EliRmbCityPicker"
+          ]
+        },
+        {
+          "page": "components/rongmeibao-upload",
+          "components": [
+            "EliRmbUpload"
+          ]
+        },
+        {
+          "page": "components/rongmeibao-calendar",
+          "components": [
+            "EliRmbCalendar"
+          ]
+        },
+        {
+          "page": "components/rongmeibao-date-picker",
+          "components": [
+            "EliRmbDatePicker"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "core-input-form-list-feedback",
+      "title": "输入、表单、列表与反馈组件",
+      "summary": "输入/搜索/文本域/选择器、表单、标签页、徽标、空状态、列表、对话框和动作面板，以及同一提交中的既有页面与上传调整。",
+      "sourceCommit": "000bad81a13b8f0f77623a9c00c3341e046a3d0e",
+      "components": [
+        "EliInput",
+        "EliSearch",
+        "EliTextarea",
+        "EliPicker",
+        "EliFormItem",
+        "EliForm",
+        "EliTabs",
+        "EliBadge",
+        "EliEmpty",
+        "EliList",
+        "EliDialog",
+        "EliActionSheet"
+      ],
+      "pages": [
+        "components/input",
+        "components/search",
+        "components/textarea",
+        "components/picker",
+        "components/form-item",
+        "components/form",
+        "components/tabs",
+        "components/badge",
+        "components/empty",
+        "components/list",
+        "components/dialog",
+        "components/action-sheet"
+      ],
+      "modifiedComponents": [
+        "EliButton",
+        "EliCityPicker",
+        "EliUpload",
+        "EliRmbUpload"
+      ],
+      "modifiedPages": [
+        "components/button",
+        "components/rongmeibao-button",
+        "components/rongmeibao-navigation-bar",
+        "components/upload",
+        "components/rongmeibao-upload",
+        "guide/config",
+        "guide/index"
+      ],
+      "design": [
+        "docs/plans/2026-12-15-输入框搜索框与多行文本.md",
+        "docs/plans/2026-12-15-通用选择器与表单校验.md",
+        "docs/plans/2026-12-15-运单列表与分页.md",
+        "docs/plans/2026-12-15-对话框与动作面板.md"
+      ],
+      "acceptance": [
+        "scripts/check-form-components.mjs",
+        "scripts/check-list-components.mjs",
+        "scripts/check-feedback-components.mjs",
+        "scripts/check-text-components.mjs"
+      ],
+      "requiresUnits": [
+        "business-data-components"
+      ],
+      "requiresSourceUnits": [
+        "business-data-components"
+      ],
+      "atomic": true,
+      "atomicReason": "单个提交同时引入 12 个组件并修改城市/上传实现、共用反馈模块、入口和预览索引；不能仅选其中部分。",
+      "componentDocs": [
+        {
+          "page": "components/input",
+          "components": [
+            "EliInput"
+          ]
+        },
+        {
+          "page": "components/search",
+          "components": [
+            "EliSearch"
+          ]
+        },
+        {
+          "page": "components/textarea",
+          "components": [
+            "EliTextarea"
+          ]
+        },
+        {
+          "page": "components/picker",
+          "components": [
+            "EliPicker"
+          ]
+        },
+        {
+          "page": "components/form-item",
+          "components": [
+            "EliFormItem"
+          ]
+        },
+        {
+          "page": "components/form",
+          "components": [
+            "EliForm"
+          ]
+        },
+        {
+          "page": "components/tabs",
+          "components": [
+            "EliTabs"
+          ]
+        },
+        {
+          "page": "components/badge",
+          "components": [
+            "EliBadge"
+          ]
+        },
+        {
+          "page": "components/empty",
+          "components": [
+            "EliEmpty"
+          ]
+        },
+        {
+          "page": "components/list",
+          "components": [
+            "EliList"
+          ]
+        },
+        {
+          "page": "components/dialog",
+          "components": [
+            "EliDialog"
+          ]
+        },
+        {
+          "page": "components/action-sheet",
+          "components": [
+            "EliActionSheet"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "engineering-package-verification",
+      "title": "工程检查与组件包验证",
+      "summary": "ESM/CJS 打包、静态检查、组件回归、CI、独立包安装与使用指南改进；同时包含多项已有和新组件行为修正。",
+      "sourceCommit": "0024d6935ee233ef8fe821d1e83dbec4f9f1593a",
+      "components": [],
+      "pages": [],
+      "modifiedComponents": [
+        "EliBacktop",
+        "EliBadge",
+        "EliButton",
+        "EliCalendar",
+        "EliCheckbox",
+        "EliCheckboxGroup",
+        "EliCityPicker",
+        "EliDatePicker",
+        "EliForm",
+        "EliInput",
+        "EliLoading",
+        "EliNavigationBar",
+        "EliPopup",
+        "EliRadio",
+        "EliRadioGroup",
+        "EliSwitch",
+        "EliTabs",
+        "EliTag",
+        "EliToast",
+        "EliUpload",
+        "EliRmbBacktop",
+        "EliRmbButton",
+        "EliRmbCheckbox",
+        "EliRmbCheckboxGroup",
+        "EliRmbNavigationBar",
+        "EliRmbRadio",
+        "EliRmbRadioGroup",
+        "EliRmbTag"
+      ],
+      "modifiedPages": [
+        "guide/install",
+        "guide/quickstart"
+      ],
+      "design": [
+        "docs/plans/2026-12-15-工程检查与组件包验证.md"
+      ],
+      "acceptance": [
+        "pnpm verify",
+        "pnpm test:package"
+      ],
+      "requiresUnits": [
+        "business-data-components",
+        "core-input-form-list-feedback"
+      ],
+      "requiresSourceUnits": [
+        "core-input-form-list-feedback"
+      ],
+      "atomic": true,
+      "atomicReason": "工程化变更与多类组件修正混在同一提交，未拆分前以一个发布单元处理。",
+      "componentDocs": []
+    },
+    {
+      "id": "cell-and-cell-group",
+      "title": "单元格与单元格组",
+      "summary": "EliCell、EliCellGroup 及各自文档、预览、配置与样式。",
+      "sourceCommit": "3c4f4668b2ed219562ee791e46a406af605a58db",
+      "components": [
+        "EliCell",
+        "EliCellGroup"
+      ],
+      "pages": [
+        "components/cell",
+        "components/cell-group"
+      ],
+      "modifiedComponents": [],
+      "modifiedPages": [
+        "guide/config",
+        "guide/index"
+      ],
+      "design": [
+        "docs/plans/2026-12-15-单元格与单元格组.md"
+      ],
+      "acceptance": [
+        "scripts/check-cell-components.mjs"
+      ],
+      "requiresUnits": [],
+      "requiresSourceUnits": [
+        "engineering-package-verification"
+      ],
+      "atomic": true,
+      "atomicReason": "两个组件共享组内状态及组合示例，按一个功能整体发布。",
+      "componentDocs": [
+        {
+          "page": "components/cell",
+          "components": [
+            "EliCell"
+          ]
+        },
+        {
+          "page": "components/cell-group",
+          "components": [
+            "EliCellGroup"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "divider-and-skeleton",
+      "title": "分割线与骨架屏",
+      "summary": "EliDivider、EliSkeleton 及文档、预览、主题变量和全局配置。",
+      "sourceCommit": "fba988c0e318d53132265a92c27cbef4408c2995",
+      "components": [
+        "EliDivider",
+        "EliSkeleton"
+      ],
+      "pages": [
+        "components/divider",
+        "components/skeleton"
+      ],
+      "modifiedComponents": [],
+      "modifiedPages": [
+        "guide/config",
+        "guide/index"
+      ],
+      "design": [
+        "docs/plans/2026-12-15-分割线与骨架屏.md"
+      ],
+      "acceptance": [
+        "scripts/check-display-components.mjs"
+      ],
+      "requiresUnits": [],
+      "requiresSourceUnits": [
+        "cell-and-cell-group"
+      ],
+      "atomic": true,
+      "atomicReason": "同一提交并入，且共享展示组件配置及预览注册。",
+      "componentDocs": [
+        {
+          "page": "components/divider",
+          "components": [
+            "EliDivider"
+          ]
+        },
+        {
+          "page": "components/skeleton",
+          "components": [
+            "EliSkeleton"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "image-and-image-preview",
+      "title": "图片与图片预览",
+      "summary": "EliImage、EliImagePreview，以及现有上传组件的图片预览集成。",
+      "sourceCommit": "d17042dbd0195b5f3f4d9a1e13f39f50e7b082cf",
+      "components": [
+        "EliImage",
+        "EliImagePreview"
+      ],
+      "pages": [
+        "components/image",
+        "components/image-preview"
+      ],
+      "modifiedComponents": [
+        "EliUpload",
+        "EliRmbUpload"
+      ],
+      "modifiedPages": [
+        "components/upload",
+        "components/rongmeibao-upload",
+        "guide/config",
+        "guide/index"
+      ],
+      "design": [
+        "docs/plans/2026-12-15-图片与图片预览.md"
+      ],
+      "acceptance": [
+        "scripts/check-image-components.mjs",
+        "scripts/check-preview-sources.mjs"
+      ],
+      "requiresUnits": [
+        "business-data-components",
+        "core-input-form-list-feedback"
+      ],
+      "requiresSourceUnits": [
+        "divider-and-skeleton"
+      ],
+      "atomic": true,
+      "atomicReason": "预览共享反馈模块并修改上传组件，因此必须连同引入上传/反馈实现的前置功能一起组合。",
+      "componentDocs": [
+        {
+          "page": "components/image",
+          "components": [
+            "EliImage"
+          ]
+        },
+        {
+          "page": "components/image-preview",
+          "components": [
+            "EliImagePreview"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "filter-list-interactions",
+      "title": "筛选与列表交互",
+      "summary": "EliDropdownMenu、EliDropdownItem、EliPullRefresh、EliSwipeCell 及示例、配置、文档与样式。",
+      "sourceCommit": "769909301877f21a51764555ff0ac1789c5bcde7",
+      "components": [
+        "EliDropdownMenu",
+        "EliDropdownItem",
+        "EliPullRefresh",
+        "EliSwipeCell"
+      ],
+      "pages": [
+        "components/dropdown-menu",
+        "components/dropdown-item",
+        "components/pull-refresh",
+        "components/swipe-cell"
+      ],
+      "modifiedComponents": [],
+      "modifiedPages": [
+        "guide/config",
+        "guide/index"
+      ],
+      "design": [
+        "docs/plans/2026-12-15-筛选与列表交互.md"
+      ],
+      "acceptance": [
+        "scripts/check-filter-interactions.mjs"
+      ],
+      "requiresUnits": [],
+      "requiresSourceUnits": [
+        "image-and-image-preview"
+      ],
+      "atomic": true,
+      "atomicReason": "互斥筛选菜单、下拉刷新与滑动单元格一次提交，入口和共享交互工具共同变更。",
+      "componentDocs": [
+        {
+          "page": "components/dropdown-menu",
+          "components": [
+            "EliDropdownMenu"
+          ]
+        },
+        {
+          "page": "components/dropdown-item",
+          "components": [
+            "EliDropdownItem"
+          ]
+        },
+        {
+          "page": "components/pull-refresh",
+          "components": [
+            "EliPullRefresh"
+          ]
+        },
+        {
+          "page": "components/swipe-cell",
+          "components": [
+            "EliSwipeCell"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "releaseId": "v0.0.1",
+  "version": "0.0.1",
+  "scopeHash": "0b344fc85e34278fad5d474de3cad2dea869d976f573283db01080d0ee495256",
+  "status": "docs-deployed-and-online-verified",
+  "package": {
+    "status": "local-only-not-published",
+    "sha256": "43c0dd632632c415f60e1e13d3cb1dbd4f10eaf72e0344a0ad353ba4ff7e66fa",
+    "path": "output/releases/v0.0.1-refresh-2026-12-17/v0.0.1/artifacts/package/vue-elite-ui-0.0.1.tgz"
+  },
+  "docsSite": {
+    "status": "deployed-and-verified",
+    "sha256": "fe1ee756ff9f5f6a180c96cc049e2915655054f7c4f9aaed43f3e33e54dccdf5",
+    "url": "http://veui.rongmeibao.com:18765/",
+    "componentPages": 24,
+    "totalPages": 33
+  },
+  "artifactsDirectory": "output/releases/v0.0.1-refresh-2026-12-17/v0.0.1/artifacts",
+  "onlineBaselineVerified": true,
+  "productionPublishEnabled": false,
+  "completedAt": "2026-12-17T07:25:32.414Z",
+  "auditEvidence": "releases/audits/v0.0.1-first-deploy-2026-12-17.json",
+  "publicationNote": "文档站已部署；npm/GitHub 包上传未执行，onlineVerified 仅表示首次发布文档站路由/组件范围核验完成。"
+}
