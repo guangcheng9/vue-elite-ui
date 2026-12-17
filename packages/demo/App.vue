@@ -1,6 +1,13 @@
+<script setup>
+import logoUrl from "../docs/public/logo.svg";
+</script>
+
 <template>
   <main class="demo-shell">
-    <h1>vue-elite-ui</h1>
+    <header class="demo-brand">
+      <img :src="logoUrl" alt="Vue Elite UI" class="demo-brand__logo" />
+      <h1>vue-elite-ui</h1>
+    </header>
     <p>精致的 Vue 3 Web 组件库</p>
     <section class="demo-section">
       <h2>Button</h2>
@@ -80,6 +87,18 @@ body {
   width: min(60rem, calc(100% - 3rem));
   margin: 0 auto;
   padding: 3rem 0;
+}
+
+.demo-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.demo-brand__logo {
+  width: 3rem;
+  height: 3rem;
+  flex-shrink: 0;
 }
 
 .demo-shell h1 {

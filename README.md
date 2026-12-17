@@ -1,5 +1,7 @@
 # vue-elite-ui
 
+<img src="./packages/docs/public/logo.svg" alt="Vue Elite UI" width="128" height="128" />
+
 🎨 一个精致的 Vue Web Vue 3 组件库，支持 H5 / Web / Capacitor 移动端适配。
 
 ## ✨ 特性

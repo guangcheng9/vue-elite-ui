@@ -13,7 +13,7 @@ export default defineConfig({
   ],
 
   themeConfig: {
-    logo: '/logo.svg',
+    logo: { src: '/logo.svg', alt: 'Vue Elite UI' },
 
     nav: [
       { text: '指南', link: '/guide/', activeMatch: '/guide/' },

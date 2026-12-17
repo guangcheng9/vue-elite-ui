@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="340" viewBox="0 0 1120 340">
+<rect width="1120" height="340" rx="24" fill="#F5F7FB"/>
+<style>text{font-family:Inter,"Segoe UI",sans-serif;fill:#18233F}.title{font-size:15px;font-weight:650}.sub{font-size:11px;fill:#65708A}</style>
+<g transform="translate(28 24)"><rect width="250" height="292" rx="20" fill="#fff" stroke="#E5E9F2"/><image href="option-a-prism-e.svg" x="67" y="36" width="116" height="116"/><text class="title" x="24" y="195">A · Prism E</text><text class="sub" x="24" y="220">深色底 · 渐变字母 · 品牌感强</text><text class="sub" x="24" y="242">适合导航栏与应用图标</text></g>
+<g transform="translate(302 24)"><rect width="250" height="292" rx="20" fill="#fff" stroke="#E5E9F2"/><image href="option-b-component-cube.svg" x="67" y="36" width="116" height="116"/><text class="title" x="24" y="195">B · Component Cube</text><text class="sub" x="24" y="220">立方体隐喻 · 代表组件积木</text><text class="sub" x="24" y="242">最直观表达 UI 组件库</text></g>
+<g transform="translate(576 24)"><rect width="250" height="292" rx="20" fill="#fff" stroke="#E5E9F2"/><image href="option-c-layered-ui.svg" x="67" y="36" width="116" height="116"/><text class="title" x="24" y="195">C · Layered UI</text><text class="sub" x="24" y="220">层叠卡片 · 传达灵活与组合</text><text class="sub" x="24" y="242">更现代、轻量的产品气质</text></g>
+<g transform="translate(850 24)"><rect width="250" height="292" rx="20" fill="#fff" stroke="#E5E9F2"/><image href="option-d-bracket-v.svg" x="67" y="36" width="116" height="116"/><text class="title" x="24" y="195">D · Bracket V</text><text class="sub" x="24" y="220">Vue 首字母 · 代码括号细节</text><text class="sub" x="24" y="242">开发者工具感更明显</text></g>
+</svg>

@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Vue Elite UI icon option B">
+<defs><linearGradient id="g" x1="20" y1="18" x2="106" y2="112" gradientUnits="userSpaceOnUse"><stop stop-color="#42D8D0"/><stop offset=".55" stop-color="#3989F5"/><stop offset="1" stop-color="#7357E8"/></linearGradient></defs>
+<rect x="4" y="4" width="120" height="120" rx="30" fill="#F4F7FF"/><path d="M64 18 105 41.5v45L64 110 23 86.5v-45L64 18Z" fill="url(#g)"/><path d="m64 18 41 23.5L64 65 23 41.5 64 18Z" fill="#fff" fill-opacity=".9"/><path d="M64 65v45L23 86.5v-45L64 65Z" fill="#fff" fill-opacity=".22"/><path d="M64 65 105 41.5v45L64 110V65Z" fill="#142A57" fill-opacity=".14"/><path d="M48 49h32v7H56v6h22v7H56v6h24v7H48V49Z" fill="#fff"/>
+</svg>

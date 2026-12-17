@@ -2,6 +2,7 @@ import DefaultTheme from 'vitepress/theme'
 import { AntDesignContainer } from '@vitepress-demo-preview/component'
 import '@vitepress-demo-preview/component/dist/style.css'
 import './custom.css'
+import HomePage from './HomePage.vue'
 import PhonePreview from './PhonePreview.vue'
 import RmbButtonPreview from './RmbButtonPreview.vue'
 
@@ -9,8 +10,8 @@ import RmbButtonPreview from './RmbButtonPreview.vue'
 export default {
   extends: DefaultTheme,
   enhanceApp({ app }) {
-    // 注册演示预览容器组件
     app.component('demo-preview', AntDesignContainer)
+    app.component('HomePage', HomePage)
     app.component('PhonePreview', PhonePreview)
     app.component('RmbButtonPreview', RmbButtonPreview)
   },
