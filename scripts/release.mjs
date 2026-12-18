@@ -575,9 +575,10 @@ async function verifyConsumer(tarPath, expectedComponents, source, consumerRoot)
   return { commonJsComponents: cjsNames, esmComponents: esmNames, ssr: 'passed', css: 'passed', installedPackage: realpathSync(join(distDir, '..')) }
 }
 
-function configureDocsSource(docsSource, packageTarball, auditFile) {
+function configureDocsSource(docsSource, packageTarball, auditFile, releaseVersion) {
   const packageJsonPath = join(docsSource, 'packages/docs/package.json')
   const packageJson = readJson(packageJsonPath)
+  packageJson.version = releaseVersion
   packageJson.dependencies = packageJson.dependencies || {}
   const docsDirectory = dirname(packageJsonPath)
   const relativeTarball = relative(docsDirectory, packageTarball).replaceAll('\\', '/')
@@ -714,19 +715,22 @@ async function build(options, data) {
   git(['clone', '--no-hardlinks', '--no-checkout', source, docsSource])
   git(['checkout', '--detach', lock.candidateCommit], docsSource)
   const auditFile = join(buildWork, 'docs-module-ids.jsonl')
-  configureDocsSource(docsSource, packageTarball, auditFile)
+  configureDocsSource(docsSource, packageTarball, auditFile, lock.version)
   pnpm(['install', '--offline', '--no-frozen-lockfile', '--ignore-scripts', '--prod=false'], docsSource, { env: { NODE_ENV: 'development' } })
   const docRequire = createRequire(join(docsSource, 'packages/docs/package.json'))
   const docsPackageEntry = realpathSync(docRequire.resolve('vue-elite-ui'))
   if (!isWithin(join(docsSource, 'node_modules/.pnpm'), docsPackageEntry) && !isWithin(join(docsSource, 'packages/docs/node_modules/.pnpm'), docsPackageEntry)) {
     throw new Error(`文档站没有解析已安装 tarball（实际解析到 ${docsPackageEntry}）`)
   }
+  if (readJson(join(docsSource, 'packages/docs/package.json')).version !== lock.version) throw new Error('文档站显示版本与 release lock 不一致')
   const docsPackageRoot = dirname(dirname(docsPackageEntry))
   if (readJson(join(docsPackageRoot, 'package.json')).version !== lock.version) throw new Error('文档构建使用的组件包版本与 release lock 不一致')
-  const docsBuildEnv = { RELEASE_MODULE_AUDIT_PATH: auditFile }
+  const docsBuildEnv = { RELEASE_MODULE_AUDIT_PATH: auditFile, VUE_ELITE_UI_DOCS_RELEASE_VERSION: lock.version }
   pnpm(['--filter', '@vue-elite-ui/docs', 'build'], docsSource, { env: { ...docsBuildEnv, NODE_ENV: 'development' } })
   const docsDist = join(docsSource, 'packages/docs/.vitepress/dist')
-  if (!existsSync(join(docsDist, 'index.html'))) throw new Error('文档站未生成 index.html')
+  const docsIndexPath = join(docsDist, 'index.html')
+  if (!existsSync(docsIndexPath)) throw new Error('文档站未生成 index.html')
+  if (!readFileSync(docsIndexPath, 'utf8').includes(`v${lock.version}`)) throw new Error(`文档首页版本标识未匹配 release lock：v${lock.version}`)
   const docsScope = verifyDocsScope(docsSource, docsDist, lock, data.units)
   const moduleIdLines = readFileSync(auditFile, 'utf8').split(/\r?\n/).filter(Boolean)
   const docsModuleIds = sortUnique(moduleIdLines.flatMap(line => JSON.parse(line)))
@@ -957,6 +961,3 @@ if (import.meta.url === invokedPath) {
 }
 
 export { compareVersions, expandSelection, normalizeVersion, parseComponentExports, validateCatalog, validatePlan }
-
-
-

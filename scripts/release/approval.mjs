@@ -64,9 +64,10 @@ export function scopeReview(root, planPath) {
 }
 export function deploymentTarget(root, path) {
   const value = json(inside(root, path))
-  const keys = ['host', 'port', 'user', 'webroot', 'siteUrl', 'identityFile', 'owner', 'group']
+  const keys = ['host', 'port', 'user', 'webroot', 'siteUrl', 'identityFile', 'deploymentMode']
   if (Object.keys(value).some(key => !keys.includes(key))) throw new Error('Unknown target field')
-  for (const key of ['host', 'user', 'owner', 'group']) if (!/^[A-Za-z0-9][A-Za-z0-9._-]*$/.test(value[key] || '')) throw new Error('Invalid target ' + key)
+  for (const key of ['host', 'user']) if (!/^[A-Za-z0-9][A-Za-z0-9._-]*$/.test(value[key] || '')) throw new Error('Invalid target ' + key)
+  if (!['overlay', 'replace'].includes(value.deploymentMode)) throw new Error('deploymentMode 必须为 overlay 或 replace')
   if (!Number.isInteger(value.port) || value.port < 1 || value.port > 65535) throw new Error('Invalid SSH port')
   if (!/^\/www\/wwwroot\/[A-Za-z0-9][A-Za-z0-9._-]*$/.test(value.webroot || '')) throw new Error('webroot 必须是宝塔站点的独立子目录')
   const url = new URL(value.siteUrl)
@@ -84,12 +85,13 @@ export function docsReview(root, lockPath, targetPath) {
   const artifactPath = inside(root, join(dirname(lock.sourceDirectory), 'artifacts/release-artifacts.json'))
   const manifest = json(artifactPath)
   if (lock.planSha256 !== scope.planSha256 || manifest.scopeHash !== lock.scopeHash) throw new Error('Lock/plan/artifact mismatch')
+  const target = deploymentTarget(root, targetPath)
   const review = { schemaVersion: 1, kind: 'docs-deploy', releaseId: lock.releaseId, version: lock.version,
     scopeReviewHash: scope.reviewHash, lockSha256: fileDigest(inside(root, lockPath)), manifestSha256: fileDigest(artifactPath),
     scopeHash: lock.scopeHash, packageSha256: manifest.package.sha256, siteSha256: manifest.docsSite.sha256,
     historicalBaseline: { status: baseline.status, onlineVerified: baseline.onlineVerified === true },
-    target: deploymentTarget(root, targetPath), scope,
-    actions: ['use-frozen-docs-site', 'legacy-docs.sh-full-webroot-overwrite', 'legacy-docs.sh-chown-chmod-and-sudo', 'legacy-generic-http-check'],
+    target, scope,
+    actions: ['use-frozen-docs-site', target.deploymentMode === 'replace' ? 'delete-existing-webroot-files-except-.user.ini-and-.htaccess' : 'overlay-existing-files-without-deleting', 'no-sudo-no-permission-mutation', 'generic-homepage-check-only'],
     doesNot: ['npm-publish', 'github-upload', 'atomic-cutover', 'automatic-rollback', 'confirm-historical-baseline'],
   }
   return { ...review, reviewHash: digest(review) }

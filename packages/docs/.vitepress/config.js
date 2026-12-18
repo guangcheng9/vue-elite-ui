@@ -1,6 +1,17 @@
+import { readFileSync } from 'node:fs'
 import { defineConfig } from 'vitepress'
 import { containerPreview, componentPreview } from '@vitepress-demo-preview/plugin'
 import { workspaceAliases } from '../../../scripts/workspace-aliases.mjs'
+
+const currentDocsRelease = JSON.parse(readFileSync(new URL('../../../releases/current-docs.json', import.meta.url), 'utf8'))
+const releaseVersion = process.env.VUE_ELITE_UI_DOCS_RELEASE_VERSION || currentDocsRelease.version
+
+if (!/^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?$/.test(releaseVersion)) {
+  throw new Error(`Invalid docs release version: ${releaseVersion}`)
+}
+if (!process.env.VUE_ELITE_UI_DOCS_RELEASE_VERSION && currentDocsRelease.status !== 'deployed-and-online-verified') {
+  throw new Error('releases/current-docs.json must point to a deployed and online-verified docs release')
+}
 
 export default defineConfig({
   vite: { resolve: { alias: workspaceAliases } },
@@ -13,6 +24,7 @@ export default defineConfig({
   ],
 
   themeConfig: {
+    releaseVersion: `v${releaseVersion}`,
     logo: { src: '/logo.svg', alt: 'Vue Elite UI' },
 
     nav: [

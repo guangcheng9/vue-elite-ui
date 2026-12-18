@@ -33,7 +33,7 @@ pnpm release:build --lock releases/locks/v0.0.2.lock.json
 pnpm release:verify --lock releases/locks/v0.0.2.lock.json
 ```
 
-`release:build` 只在 `output/releases/<版本>/` 生成组件 tarball 和文档站制品，并做隔离安装/路由范围检查；不会发布 npm 或部署生产站点。先检查 `--dry-run` 输出，依赖也会进入同一范围。基线范围偏差解决并完成人工确认前，只能生成和验收候选制品。`docs.sh` 的历史默认路径会全量构建并覆盖远端目录；选择性部署只能经 `release:review` 展示并获得单独目标确认后，通过 `release:deploy-docs` 将冻结制品交给该脚本。其全站覆盖、sudo/权限修改且无自动备份/回滚，目标未核实或风险不可接受时必须停止。更多边界见[发布 skill 操作参考](./skills/vue-elite-ui-release-readiness/references/selective-release.md)及[手动上线操作手册](./docs/releases/分步上线操作手册.md)。
+`release:build` 只在 `output/releases/<版本>/` 生成组件 tarball 和文档站制品，并做隔离安装/路由范围检查；不会发布 npm 或部署生产站点。先检查 `--dry-run` 输出，依赖也会进入同一范围。基线范围偏差解决并完成人工确认前，只能生成和验收候选制品。`docs.sh` 传入 `DOCS_DIST_DIR` 时使用冻结制品（未提供时才构建）并以 `overlay` 模式更新同名文件；不清理旧文件、不使用 sudo，也不修改属主、权限、ACL 或用户组。仅当发布审核清单明确标注 `replace` 并取得该目标的单独确认时，才会清理目标目录中的旧站点文件（保留 `.user.ini`、`.htaccess`）；目录不可写时脚本直接失败，权限修复须另行由服务器管理员处理。首页改版等不改变路由范围的更新用 `overlay`；精确范围发布用审核后的 `replace`，否则旧路由可能残留。更多边界见[发布 skill 操作参考](./skills/vue-elite-ui-release-readiness/references/selective-release.md)及[手动上线操作手册](./docs/releases/分步上线操作手册.md)。
 
 ### 组件文档路由与已发布包范围核验
 

@@ -1,5 +1,8 @@
 <script setup>
 import { computed, ref } from 'vue'
+import { useData } from 'vitepress'
+
+const { theme } = useData()
 
 const activePreview = ref('Button')
 const componentItems = [
@@ -48,7 +51,7 @@ const quickLinks = [
         <a href="/guide/rules">规范 <span>Rules</span></a>
       </nav>
       <div class="elite-nav__actions">
-        <span class="elite-version">v1.0.0</span>
+        <span class="elite-version">{{ theme.releaseVersion }}</span>
         <a class="elite-github" href="https://github.com/guangcheng9/vue-elite-ui" target="_blank" rel="noreferrer">GitHub <span>↗</span></a>
       </div>
     </header>

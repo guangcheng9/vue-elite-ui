@@ -7,6 +7,13 @@ description: Use to verify Vue Elite UI feature completion, create or validate a
 
 Announce at start: "I'm using the vue-elite-ui-release-readiness skill to verify the requested changes and their release status."
 
+## 文档站首页版本同步（强制）
+
+- 文档站“已上线版本”的唯一当前值保存在仓库根目录 `releases/current-docs.json`。该文件必须包含 `releaseId`、`version`、`status`、`siteUrl`、`deploymentDate` 和可核验 `evidence`；`version` 不带 `v`，`releaseId` 带 `v`。初始已核验线上版本为 `v0.0.1`。
+- VitePress 配置与首页徽标读取该状态文件；不要在 `HomePage.vue`、`packages/docs/package.json` 或根 `package.json` 手工写线上版本。package.json 版本属于包/工作区元数据，不等于文档站生产版本。
+- `release:build` 必须将冻结 lock 的 `version` 注入候选文档站构建，并检查生成后的首页 HTML 确实展示同一版本。候选站显示即将发布的版本；普通开发/预览构建显示 `current-docs.json` 中最近一次已线上核验的版本。
+- 只有在生产部署结束且独立线上审计通过后，才更新 `releases/current-docs.json`，并与该版本的部署结果、审计证据和 `docs/上线记录.md` 一起提交。候选构建、部署脚本成功退出、未核验的部分上线都不能推进当前版本指针。失败/部分部署时保留上一个已核验版本。
+- 每次发版 review/verify 都要核对三处一致：lock 版本、冻结站点 `index.html` 首页徽标、站点 release manifest 版本。上线后再核对线上首页徽标与 `current-docs.json`。不得将组件包上传状态误当作文档站版本状态。
 ## Goal
 
 Verify the requested scope against repository evidence and distinguish development completion from actual publication.
@@ -65,16 +72,16 @@ Review the areas affected by the requested change.
 2. 运行 `pnpm release:features` 查看基线和未选功能。先运行 `pnpm release:plan --version <新版本> --base v0.0.1 --select <功能ID,...> --dry-run` 审核累计范围和依赖，再不带 `--dry-run` 保存计划。非交互环境补选依赖时必须显式加 `--accept-dependencies`。
 3. 对计划运行 `pnpm release:check --plan <计划文件>`，再依次运行 `pnpm release:assemble --plan <计划文件>` 和 `pnpm release:build --lock <锁文件>`。只让冻结候选快照驱动构建；不要从开发工作区 `HEAD` 复制全量组件/文档，也不要人工改 dist。
 4. 运行 `pnpm release:verify --lock <锁文件>`。核对组件包导出、tarball 文件边界、隔离安装/SSR/CSS、文档路由、范围 hash 和明确的未选项。必须同时完成所选项正向验收与未选增强的基线行为/负向检查。
-5. 只有用户明确确认线上基线、候选范围和生产目标后，才进入正式发包/部署流程。构建成功、版本计划、源码提交或 `artifacts-verified` 不是已上线证据；不得自行运行 `npm publish` 或 `docs.sh`。当前 `docs.sh` 仍是全量重建并覆盖的旧入口，selective release 未提供经验证的原子生产部署适配器前不得用于选择性上线。
+5. 只有用户明确确认线上基线、候选范围和生产目标后，才进入正式发包/部署流程。构建成功、版本计划、源码提交或 `artifacts-verified` 不是已上线证据；不得自行运行 `npm publish` 或 `docs.sh`。`docs.sh` 默认 overlay；只有生产 review 目标中的 `deploymentMode` 明确选择并批准 `replace`，才可清理旧文件。选择性发布需用 replace 确保线上路由集合与锁定范围一致，首页-only 更新优先 overlay。脚本不提权或自动修复权限；写入检查失败即停止。
 6. 部分发布时保留同一 `releaseId`、scope hash 和阶段结果；仅重试失败目标，先核验已成功目标，不重复发包。只有包与站点都按相同清单成功后，才能更新[上线记录](../../docs/上线记录.md)并将功能转为已上线。
 
-当前 v0.0.1 基线需区分 `source-identified` 与 `onlineVerified`。如果线上范围尚未人工逐项比对，即使本地源清单与 commit 一致，也只允许候选构建和验收，不得声称基线或发布已确认。
+当前 v0.0.1 基线与线上部署事实见 `releases/baselines/v0.0.1.json`、`releases/current-docs.json` 和对应审计。来源核验与线上版本状态是不同概念：当前版本指针只由实际已部署且线上审计通过的文档站更新。
 
 ## 手动上线模式
 
 用户要求手动上线时，使用 [分步上线操作手册](../../docs/releases/分步上线操作手册.md) 做逐阶段发布核对。先只读核验线上审计、plan、lock、artifact manifest、tarball/site SHA-256、scopeHash、目标 registry 与服务器配置，并向用户列出精确范围和阻断项。当前 v0.0.1 原始历史包仍为 `package-unverified`。2026-12-17 已按明确选择的 `business-data-components` 在本地重建 28 个导出/24 个组件页，lock 映射与线上路由审计相符，并生成验收 `.tgz` 和文档站候选；详见 `docs/releases/本次上线说明.md`。这不证明历史 registry 来源、线上正文逐项一致或生产部署完成，基线 `onlineVerified` 仍为 false。
 
-该 skill 是人工发布核对流程，不是自动部署器。不要调用旧的全量覆盖 `docs.sh`；不要自动执行 `npm publish`、SSH/SCP 上传、生产目录写入、符号链接切换或回滚。即使用户要求“用 skill 上线”，也先给出将执行的具体目标、版本、tarball/hash 与站点制品/hash，并等待对相应生产动作和目标的明确授权；一次授权只覆盖明确说明的动作。每一步完成后核实远端结果并更新结果记录，失败标记 partial，只重试失败目标。
+该 skill 是人工发布核对流程，不是自动部署器。不要绕过 review/approval 自动执行 `npm publish`、SSH/SCP 上传、生产目录写入、符号链接切换或回滚。即使用户要求“用 skill 上线”，也先给出将执行的具体目标、版本、tarball/hash 与站点制品/hash，并等待对相应生产动作和目标的明确授权；一次授权只覆盖明确说明的动作。每一步完成后核实远端结果并更新结果记录，失败标记 partial，只重试失败目标。
 
 只有组件包与文档站均通过真实目标核验后，才手动新增下一版本基线。保持原始 `sourceCommit` 作为重放锚点，将 lock 的完整 `components`、`pages`、`cumulativeFeatures` 和两个目标的发布证据写入新基线；不要把隔离仓库中合成的 `candidateCommit` 冒充主仓库可达的源基线。该仓库暂无自动基线晋升命令，按操作手册的示例字段人工创建并 review。
 
@@ -100,7 +107,7 @@ After candidate `release:verify`, before production docs upload, run `pnpm relea
 
 ### Historical uploader and risk
 
-The previous deployment entrypoint is `docs.sh` (added 2026-08-06, commit `37eaad930eb780edb60fa97ce1bc0c27578e3d37`): SSH/SCP default `vm@192.168.1.5:22`, webroot `/www/wwwroot/veui.rongmeibao.com`, and default URL `http://veui.rongmeibao.com:8765`. The user's audited URL uses port `18765`, so the current target must be independently verified. The new `release:deploy-docs` adapter passes the frozen `docs-site` via `DOCS_DIST_DIR`, but still invokes this legacy script. It recursively changes ownership/permissions and clears the active webroot (except `.user.ini` and `.htaccess`) before extracting; there is no atomic switch or automatic backup/rollback. The script's success check is only a generic homepage/assets test. Never describe it as a safe/atomic deployment or claim route/manifest verification from its exit code.
+`docs.sh` 支持两种内容模式：`overlay` 只覆盖制品中的同名文件且不删除旧路由，适用于首页样式等路由范围不变的更新；`replace` 会清理目标目录中旧站点文件（保留 `.user.ini`、`.htaccess`），仅用于审核清单中明确标出的精确范围发布，并须设置 `DOCS_CONFIRM_REPLACE` 为精确 webroot。默认模式为 `overlay`。脚本默认不使用 sudo，不执行 `chown`、`chmod`、ACL 或 `usermod`；先检查部署用户对目标目录的写权限，不满足即失败并要求管理员另行配置权限。`DOCS_DIST_DIR` 指向冻结制品时不重建；未提供时仅执行普通 `pnpm build:docs`。`release:deploy-docs` 从审核目标读取 `deploymentMode`，把模式和是否清理写入 review hash 与用户确认清单。部署脚本退出码只表示通用首页/assets 检查通过，不代表线上 manifest、路由集合或逐页 hash 已审计；没有原子切换或自动回滚。
 
 If the target, access method, or rollback plan is unverified, stop and report the blocker instead of deploying. After any authorized run, independently verify the deployed route inventory and available release evidence, record `partial` on any uncertainty/failure, and do not retry blindly. See [the step-by-step release manual](../../docs/releases/分步上线操作手册.md#本次增加发布前确认与线上文档站自动上传流程).
 

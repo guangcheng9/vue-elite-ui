@@ -28,8 +28,8 @@ const env = {
   REMOTE_USER: target.user,
   REMOTE_PATH: target.webroot,
   SSH_KEY: identity,
-  SITE_OWNER: target.owner,
-  SITE_GROUP: target.group,
+  DOCS_DEPLOY_MODE: target.deploymentMode,
+  ...(target.deploymentMode === 'replace' ? { DOCS_CONFIRM_REPLACE: target.webroot } : {}),
   SITE_URL: target.siteUrl,
   NO_PAUSE: '1',
 }
@@ -37,9 +37,9 @@ const bash = process.env.DOCS_DEPLOY_BASH || (process.platform === 'win32' ? nul
 if (!bash) throw new Error('Windows 下需设置 DOCS_DEPLOY_BASH 指向 Git Bash；没有执行任何远端操作')
 console.log(`首次正式发布路径：${lock.releaseId}；部署前 onlineVerified=false 为预期，部署后必须通过独立线上核验才可确认基线。`)
 console.log(`部署授权已匹配 reviewHash=${review.reviewHash}`)
-console.log(`生产动作：以冻结 docs-site 全量覆盖 ${target.user}@${target.host}:${target.webroot}；docs.sh 会修改属主/权限并使用 sudo；无原子切换/自动回滚。`)
+console.log(`生产动作：以冻结 docs-site 按 ${target.deploymentMode} 模式部署到 ${target.user}@${target.host}:${target.webroot}；不使用 sudo、不修改权限。${target.deploymentMode === 'replace' ? 'replace 会删除目标目录中的旧站点文件。' : 'overlay 不删除旧文件。'}`)
 const deploy = spawnSync(bash, [join(root, 'docs.sh')], { cwd: root, env, stdio: 'inherit' })
 if (deploy.error) throw deploy.error
 if (deploy.status !== 0) throw new Error(`文档站部署命令失败/部分完成（退出码 ${deploy.status}）；必须人工检查线上状态后再重试`)
 console.log(`docs.sh 完成通用首页校验。发布范围：${review.scopeHash}；站点 hash：${review.siteSha256}`)
-console.log('注意：旧脚本不会校验 release-manifest 或逐路由哈希；上线记录仍需重新审计线上路由和 manifest。')
+console.log('注意：部署脚本不校验线上 release-manifest 或逐路由哈希；上线记录仍需独立审计线上路由和内容。')

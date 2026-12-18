@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "kind": "docs-homepage-refresh-deployment",
+  "releaseId": "v0.0.1",
+  "version": "0.0.1",
+  "deployedAt": "2026-12-18T09:20:39+08:00",
+  "verifiedAt": "2026-12-18T09:25:20+08:00",
+  "target": {
+    "ssh": "vm@192.168.1.5:22",
+    "webroot": "/www/wwwroot/veui.rongmeibao.com",
+    "siteUrl": "http://veui.rongmeibao.com:18765/"
+  },
+  "deployment": {
+    "mode": "overlay",
+    "scope": "当前线上文档路由范围与首页视觉改版；不删除站点旧文件",
+    "backupCreated": false,
+    "automaticRollback": false,
+    "sudoUsed": false,
+    "permissionsChanged": false
+  },
+  "artifact": {
+    "path": "output/releases/v0.0.1-refresh-2026-12-17/v0.0.1/artifacts/docs-site-home-refresh",
+    "sha256": "27aab69a0ec25819823e1044e4264ceba742e11ce025c8ea1e49dfe72a4407ee",
+    "fileCount": 131,
+    "indexHtmlSha256": "acd82ac7717bd67d1d5eebc3ee3761d22bf8970975f8f1e9cb7055976d2d95be"
+  },
+  "onlineVerification": {
+    "homepageHttpStatus": 200,
+    "homepageSha256MatchesArtifact": true,
+    "versionBadge": "v0.0.1",
+    "assets": [
+      {
+        "path": "assets/app.NxKUa4KS.js",
+        "httpStatus": 200,
+        "bytes": 1372,
+        "sha256MatchesArtifact": true
+      },
+      {
+        "path": "assets/style.mnWUUGLA.css",
+        "httpStatus": 200,
+        "bytes": 241602,
+        "sha256MatchesArtifact": true
+      },
+      {
+        "path": "assets/chunks/framework.C-RKKxCb.js",
+        "httpStatus": 200,
+        "bytes": 94959,
+        "sha256MatchesArtifact": true
+      }
+    ],
+    "routeAudit": {
+      "method": "single homepage GET; parse VitePress window.__VP_HASH_MAP__ route inventory",
+      "homepageHttpStatus": 200,
+      "totalSitePages": 33,
+      "projectComponentRoutes": 46,
+      "onlineComponentRoutes": 24,
+      "routesPresentInBoth": 24,
+      "projectOnlyNotYetOnline": 22,
+      "onlineOnlyNotInProject": 0,
+      "routeStatus": "aligned-subset",
+      "packageVerification": "unverified: registry tarball evidence not supplied for this audit"
+    },
+    "result": "homepage-assets-and-online-route-inventory-verified"
+  },
+  "limitations": [
+    "本次按用户要求未创建备份，无自动回滚；overlay 不删除旧文件。",
+    "组件包未发布至 npm；本次首页/路由审计不构成 registry 包导出核验。",
+    "无权限修改；部署用户对 webroot 已有写权限。"
+  ]
+}

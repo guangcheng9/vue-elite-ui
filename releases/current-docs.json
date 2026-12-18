@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "releaseId": "v0.0.1",
+  "version": "0.0.1",
+  "status": "deployed-and-online-verified",
+  "siteUrl": "http://veui.rongmeibao.com:18765/",
+  "deploymentDate": "2026-12-18",
+  "evidence": "releases/audits/v0.0.1-homepage-refresh-2026-12-18.json"
+}
